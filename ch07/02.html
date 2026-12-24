@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classification Based on Arguments and Return Values - Chapter 7</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+<script>
+  // apply the saved theme before the page is drawn, to avoid a flash
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the chapter menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">Programming in Java</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark mode">Dark</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapters">
+    <a class="home-link" href="../index.html">Home</a>
+    <ol class="chapters"><li><details><summary>1. Java Fundamentals</summary><ol><li><a href="../ch01/index.html">Your First Java Program</a></li><li><a href="../ch01/01.html">Tokens and Lexical Analysis</a></li><li><a href="../ch01/02.html">Keywords in Java</a></li><li><a href="../ch01/03.html">Whitespace and Formatting</a></li><li><a href="../ch01/04.html">Escape Sequences</a></li><li><a href="../ch01/05.html">Primitive Data Types</a></li><li><a href="../ch01/06.html">Variable Declarations, Scoping, and Lifetimes</a></li><li><a href="../ch01/07.html">Exam-Style Questions</a></li><li><a href="../ch01/08.html">Further Reading</a></li></ol></details></li><li><details><summary>2. Identifiers and Input Handling with Scanner</summary><ol><li><a href="../ch02/index.html">Rules for Forming Identifiers</a></li><li><a href="../ch02/01.html">The Scanner Class</a></li><li><a href="../ch02/02.html">Scanner Method Summary</a></li><li><a href="../ch02/03.html">Exam-Style Questions</a></li><li><a href="../ch02/04.html">Further Reading</a></li></ol></details></li><li><details><summary>3. Type Conversion, Casting, and Integer Overflow</summary><ol><li><a href="../ch03/index.html">Overview</a></li><li><a href="../ch03/01.html">Widening Primitive Conversions</a></li><li><a href="../ch03/02.html">Narrowing Primitive Conversions</a></li><li><a href="../ch03/03.html">Integral Overflow and Wrapping</a></li><li><a href="../ch03/04.html">Numeric Promotion in Expressions</a></li><li><a href="../ch03/05.html">Two Practical Follow-Ups</a></li><li><a href="../ch03/06.html">Common Mistakes to Avoid</a></li><li><a href="../ch03/07.html">Putting It Together</a></li><li><a href="../ch03/08.html">Summary</a></li><li><a href="../ch03/09.html">Exam-Style Questions</a></li><li><a href="../ch03/10.html">Further Reading</a></li></ol></details></li><li><details><summary>4. Operators in Java</summary><ol><li><a href="../ch04/index.html">The Operators We Cover</a></li><li><a href="../ch04/01.html">Arithmetic Operators</a></li><li><a href="../ch04/02.html">Relational Operators</a></li><li><a href="../ch04/03.html">Boolean Logical Operators</a></li><li><a href="../ch04/04.html">Assignment Operators</a></li><li><a href="../ch04/05.html">Bitwise and Shift Operators</a></li><li><a href="../ch04/06.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch04/07.html">Operator Precedence</a></li><li><a href="../ch04/08.html">Practice Questions</a></li><li><a href="../ch04/09.html">Exam-Style Questions</a></li><li><a href="../ch04/10.html">Further Reading</a></li></ol></details></li><li><details><summary>5. Control Statements and Selection</summary><ol><li><a href="../ch05/index.html">Introduction to Control Statements</a></li><li><a href="../ch05/01.html">The Simple if</a></li><li><a href="../ch05/02.html">if–else</a></li><li><a href="../ch05/03.html">The if–else–if Ladder</a></li><li><a href="../ch05/04.html">Nested if</a></li><li><a href="../ch05/05.html">The Grading Program in Other Forms</a></li><li><a href="../ch05/06.html">Logical Operators in Conditions</a></li><li><a href="../ch05/07.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch05/08.html">The switch Statement</a></li><li><a href="../ch05/09.html">Complete Sample Program: Simple Calculator</a></li><li><a href="../ch05/10.html">if–else vs. switch: When to Use Which</a></li><li><a href="../ch05/11.html">Common Mistakes</a></li><li><a href="../ch05/12.html">Summary</a></li><li><a href="../ch05/13.html">Exam-Style Questions</a></li><li><a href="../ch05/14.html">Further Reading</a></li></ol></details></li><li><details><summary>6. Loops in Java</summary><ol><li><a href="../ch06/index.html">Introduction to Loops</a></li><li><a href="../ch06/01.html">The while Loop</a></li><li><a href="../ch06/02.html">The do-while Loop</a></li><li><a href="../ch06/03.html">The for Loop</a></li><li><a href="../ch06/04.html">Enhanced for Loop</a></li><li><a href="../ch06/05.html">Infinite, Indefinite, and Sentinel-Controlled Loops</a></li><li><a href="../ch06/06.html">Nested Loops</a></li><li><a href="../ch06/07.html">Jump Statements in Loops</a></li><li><a href="../ch06/08.html">Classic Loop Programs</a></li><li><a href="../ch06/09.html">Choosing the Right Loop</a></li><li><a href="../ch06/10.html">Common Loop Errors</a></li><li><a href="../ch06/11.html">Chapter Summary</a></li><li><a href="../ch06/12.html">Review Questions</a></li><li><a href="../ch06/13.html">Exam-Style Questions</a></li><li><a href="../ch06/14.html">Further Reading</a></li></ol></details></li><li><details open><summary>7. Methods in Java</summary><ol><li><a href="../ch07/index.html">Introduction to Methods</a></li><li><a href="../ch07/01.html">General Syntax of a Method</a></li><li><a href="../ch07/02.html" aria-current="page">Classification Based on Arguments and Return Values</a></li><li><a href="../ch07/03.html">Method Declaration, Definition, and Calling</a></li><li><a href="../ch07/04.html">Parameters and Arguments</a></li><li><a href="../ch07/05.html">Static Methods</a></li><li><a href="../ch07/06.html">The return Statement</a></li><li><a href="../ch07/07.html">Method Overloading</a></li><li><a href="../ch07/08.html">Method Overloading and Type Promotion</a></li><li><a href="../ch07/09.html">Variable-Length Arguments (Varargs)</a></li><li><a href="../ch07/10.html">Recursion (Optional)</a></li><li><a href="../ch07/11.html">Methods and Arrays</a></li><li><a href="../ch07/12.html">Pass by Value in Java</a></li><li><a href="../ch07/13.html">Scope of Variables in Methods</a></li><li><a href="../ch07/14.html">The main() Method in Java 17</a></li><li><a href="../ch07/15.html">Practice Programs</a></li><li><a href="../ch07/16.html">Quick Revision</a></li><li><a href="../ch07/17.html">Review Questions</a></li><li><a href="../ch07/18.html">Exam-Style Questions</a></li><li><a href="../ch07/19.html">Further Reading</a></li></ol></details></li><li><details><summary>8. The Math Class in Java</summary><ol><li><a href="../ch08/index.html">Introduction to the Math Class</a></li><li><a href="../ch08/01.html">Mathematical Constants</a></li><li><a href="../ch08/02.html">Absolute Value, Minimum, and Maximum</a></li><li><a href="../ch08/03.html">Rounding Methods</a></li><li><a href="../ch08/04.html">Power and Root Methods</a></li><li><a href="../ch08/05.html">Exponential and Logarithmic Methods</a></li><li><a href="../ch08/06.html">Trigonometric Methods</a></li><li><a href="../ch08/07.html">Hyperbolic Methods</a></li><li><a href="../ch08/08.html">Random Number Generation</a></li><li><a href="../ch08/09.html">Other Useful Mathematical Methods</a></li><li><a href="../ch08/10.html">Integer Division, Remainders and Overflow</a></li><li><a href="../ch08/11.html">Applications of the Math Class</a></li><li><a href="../ch08/12.html">Important Notes and Common Mistakes</a></li><li><a href="../ch08/13.html">Chapter Summary</a></li><li><a href="../ch08/14.html">Review Questions</a></li><li><a href="../ch08/15.html">Exam-Style Questions</a></li><li><a href="../ch08/16.html">Further Reading</a></li></ol></details></li><li><details><summary>9. One-Dimensional Arrays in Java</summary><ol><li><a href="../ch09/index.html">Introduction to Arrays</a></li><li><a href="../ch09/01.html">Declaring and Creating Arrays</a></li><li><a href="../ch09/02.html">Initializing an Array</a></li><li><a href="../ch09/03.html">Accessing, Updating, and Traversing Arrays</a></li><li><a href="../ch09/04.html">Passing Arrays to Methods and Returning Arrays</a></li><li><a href="../ch09/05.html">Basic Array Processing</a></li><li><a href="../ch09/06.html">Swapping, Reversing, Shifting, and Rotating</a></li><li><a href="../ch09/07.html">Insertion and Deletion</a></li><li><a href="../ch09/08.html">Searching Arrays</a></li><li><a href="../ch09/09.html">Sorting Arrays</a></li><li><a href="../ch09/10.html">Copying, Comparing, and Extracting Arrays</a></li><li><a href="../ch09/11.html">Concatenation and Merging</a></li><li><a href="../ch09/12.html">Additional Array Problems</a></li><li><a href="../ch09/13.html">Common Mistakes</a></li><li><a href="../ch09/14.html">Chapter Summary</a></li><li><a href="../ch09/15.html">Review Questions</a></li><li><a href="../ch09/16.html">Exam-Style Questions</a></li><li><a href="../ch09/17.html">Further Reading</a></li></ol></details></li><li><details><summary>10. Two-Dimensional Arrays in Java</summary><ol><li><a href="../ch10/index.html">Introduction</a></li><li><a href="../ch10/01.html">Declaring and Creating a 2D Array</a></li><li><a href="../ch10/02.html">Initializing 2D Arrays</a></li><li><a href="../ch10/03.html">Accessing Elements and Dimensions</a></li><li><a href="../ch10/04.html">Traversing a 2D Array</a></li><li><a href="../ch10/05.html">Jagged Arrays</a></li><li><a href="../ch10/06.html">Common Matrix Operations</a></li><li><a href="../ch10/07.html">Passing and Returning 2D Arrays</a></li><li><a href="../ch10/08.html">Printing, Comparing, Copying and Sorting</a></li><li><a href="../ch10/09.html">The Shared-Row Problem</a></li><li><a href="../ch10/10.html">Case Study: Tic-Tac-Toe Board</a></li><li><a href="../ch10/11.html">Common Mistakes</a></li><li><a href="../ch10/12.html">Chapter Summary</a></li><li><a href="../ch10/13.html">Quick Check</a></li><li><a href="../ch10/14.html">Practice Problems</a></li><li><a href="../ch10/15.html">Exam-Style Questions</a></li><li><a href="../ch10/16.html">Further Reading</a></li></ol></details></li><li><details><summary>11. Strings and Characters in Java</summary><ol><li><a href="../ch11/index.html">Introduction to Strings</a></li><li><a href="../ch11/01.html">Immutability and the String Pool</a></li><li><a href="../ch11/02.html">Length, Characters and Indexes</a></li><li><a href="../ch11/03.html">Combining Strings</a></li><li><a href="../ch11/04.html">Comparing Strings</a></li><li><a href="../ch11/05.html">Extracting Substrings</a></li><li><a href="../ch11/06.html">Finding Characters and Substrings</a></li><li><a href="../ch11/07.html">Converting, Replacing and Splitting</a></li><li><a href="../ch11/08.html">Strings, Arrays and Numbers</a></li><li><a href="../ch11/09.html">The Character Class</a></li><li><a href="../ch11/10.html">Case Study: Palindromes</a></li><li><a href="../ch11/11.html">Case Study: Hexadecimal to Decimal</a></li><li><a href="../ch11/12.html">Command-Line Arguments</a></li><li><a href="../ch11/13.html">Quick Reference: Common String Methods</a></li><li><a href="../ch11/14.html">Common Mistakes</a></li><li><a href="../ch11/15.html">Chapter Summary</a></li><li><a href="../ch11/16.html">Quick Check</a></li><li><a href="../ch11/17.html">Practice Problems</a></li><li><a href="../ch11/18.html">Exam-Style Questions</a></li><li><a href="../ch11/19.html">Further Reading</a></li></ol></details></li></ol>
+    <div class="ad ad-sidebar ad-preview"><span>Advertisement</span></div>
+  </nav>
+  <div class="scrim" hidden></div>
+  <main class="content">
+    <p class="crumb">Chapter 7 &middot; Methods in Java</p><h2 id="classification-based-on-arguments-and-return-values">Classification Based on Arguments and Return Values</h2>
+<p>Methods can be classified into four categories depending on whether they accept arguments and whether they return a value.</p>
+<h3 id="type-1-no-arguments-and-no-return-value">Type 1: No Arguments and No Return Value</h3>
+<p>The method neither receives information nor returns a result.</p>
+<figure class="code java"><div class="code-cap">Listing 7.4: Type 1 Method</div><button class="copy" type="button">Copy</button><pre><code>static void display() {
+    System.out.println(&quot;Hello Students&quot;);
+}
+// Call:
+display();</code></pre></figure>
+<h3 id="type-2-arguments-but-no-return-value">Type 2: Arguments but No Return Value</h3>
+<p>The method receives information through parameters but does not return a result.</p>
+<figure class="code java"><div class="code-cap">Listing 7.5: Type 2 Method</div><button class="copy" type="button">Copy</button><pre><code>static void displaySum(int a, int b) {
+    int sum = a + b;
+    System.out.println(&quot;Sum = &quot; + sum);
+}
+// Call:
+displaySum(10, 20);  // Sum = 30</code></pre></figure>
+<h3 id="type-3-no-arguments-but-returns-a-value">Type 3: No Arguments but Returns a Value</h3>
+<figure class="code java"><div class="code-cap">Listing 7.6: Type 3 Method</div><button class="copy" type="button">Copy</button><pre><code>static int getNumber() {
+    return 100;
+}
+// Call:
+int n = getNumber();
+System.out.println(n);  // 100</code></pre></figure>
+<h3 id="type-4-arguments-and-return-value">Type 4: Arguments and Return Value</h3>
+<figure class="code java"><div class="code-cap">Listing 7.7: Type 4 Method</div><button class="copy" type="button">Copy</button><pre><code>static int multiply(int a, int b) {
+    return a * b;
+}
+// Call:
+int result = multiply(5, 4);
+System.out.println(&quot;Product = &quot; + result); // 20</code></pre></figure>
+<div class="table-wrap"><table>
+<caption>Four Categories of Methods</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Type</strong></th>
+<th style="text-align: left;"><strong>Arguments</strong></th>
+<th style="text-align: left;"><strong>Return value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Type 1</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Type 2</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Type 3</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Type 4</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+</tbody>
+</table></div>
+<div class="ad ad-content ad-preview"><span>Advertisement</span></div><nav class="pager"><a class="prev" href="01.html">&larr; General Syntax of a Method</a><a class="next" href="03.html">Method Declaration, Definition, and Calling &rarr;</a></nav>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

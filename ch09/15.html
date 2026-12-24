@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Questions - Chapter 9</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+<script>
+  // apply the saved theme before the page is drawn, to avoid a flash
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the chapter menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">Programming in Java</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark mode">Dark</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapters">
+    <a class="home-link" href="../index.html">Home</a>
+    <ol class="chapters"><li><details><summary>1. Java Fundamentals</summary><ol><li><a href="../ch01/index.html">Your First Java Program</a></li><li><a href="../ch01/01.html">Tokens and Lexical Analysis</a></li><li><a href="../ch01/02.html">Keywords in Java</a></li><li><a href="../ch01/03.html">Whitespace and Formatting</a></li><li><a href="../ch01/04.html">Escape Sequences</a></li><li><a href="../ch01/05.html">Primitive Data Types</a></li><li><a href="../ch01/06.html">Variable Declarations, Scoping, and Lifetimes</a></li><li><a href="../ch01/07.html">Exam-Style Questions</a></li><li><a href="../ch01/08.html">Further Reading</a></li></ol></details></li><li><details><summary>2. Identifiers and Input Handling with Scanner</summary><ol><li><a href="../ch02/index.html">Rules for Forming Identifiers</a></li><li><a href="../ch02/01.html">The Scanner Class</a></li><li><a href="../ch02/02.html">Scanner Method Summary</a></li><li><a href="../ch02/03.html">Exam-Style Questions</a></li><li><a href="../ch02/04.html">Further Reading</a></li></ol></details></li><li><details><summary>3. Type Conversion, Casting, and Integer Overflow</summary><ol><li><a href="../ch03/index.html">Overview</a></li><li><a href="../ch03/01.html">Widening Primitive Conversions</a></li><li><a href="../ch03/02.html">Narrowing Primitive Conversions</a></li><li><a href="../ch03/03.html">Integral Overflow and Wrapping</a></li><li><a href="../ch03/04.html">Numeric Promotion in Expressions</a></li><li><a href="../ch03/05.html">Two Practical Follow-Ups</a></li><li><a href="../ch03/06.html">Common Mistakes to Avoid</a></li><li><a href="../ch03/07.html">Putting It Together</a></li><li><a href="../ch03/08.html">Summary</a></li><li><a href="../ch03/09.html">Exam-Style Questions</a></li><li><a href="../ch03/10.html">Further Reading</a></li></ol></details></li><li><details><summary>4. Operators in Java</summary><ol><li><a href="../ch04/index.html">The Operators We Cover</a></li><li><a href="../ch04/01.html">Arithmetic Operators</a></li><li><a href="../ch04/02.html">Relational Operators</a></li><li><a href="../ch04/03.html">Boolean Logical Operators</a></li><li><a href="../ch04/04.html">Assignment Operators</a></li><li><a href="../ch04/05.html">Bitwise and Shift Operators</a></li><li><a href="../ch04/06.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch04/07.html">Operator Precedence</a></li><li><a href="../ch04/08.html">Practice Questions</a></li><li><a href="../ch04/09.html">Exam-Style Questions</a></li><li><a href="../ch04/10.html">Further Reading</a></li></ol></details></li><li><details><summary>5. Control Statements and Selection</summary><ol><li><a href="../ch05/index.html">Introduction to Control Statements</a></li><li><a href="../ch05/01.html">The Simple if</a></li><li><a href="../ch05/02.html">if–else</a></li><li><a href="../ch05/03.html">The if–else–if Ladder</a></li><li><a href="../ch05/04.html">Nested if</a></li><li><a href="../ch05/05.html">The Grading Program in Other Forms</a></li><li><a href="../ch05/06.html">Logical Operators in Conditions</a></li><li><a href="../ch05/07.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch05/08.html">The switch Statement</a></li><li><a href="../ch05/09.html">Complete Sample Program: Simple Calculator</a></li><li><a href="../ch05/10.html">if–else vs. switch: When to Use Which</a></li><li><a href="../ch05/11.html">Common Mistakes</a></li><li><a href="../ch05/12.html">Summary</a></li><li><a href="../ch05/13.html">Exam-Style Questions</a></li><li><a href="../ch05/14.html">Further Reading</a></li></ol></details></li><li><details><summary>6. Loops in Java</summary><ol><li><a href="../ch06/index.html">Introduction to Loops</a></li><li><a href="../ch06/01.html">The while Loop</a></li><li><a href="../ch06/02.html">The do-while Loop</a></li><li><a href="../ch06/03.html">The for Loop</a></li><li><a href="../ch06/04.html">Enhanced for Loop</a></li><li><a href="../ch06/05.html">Infinite, Indefinite, and Sentinel-Controlled Loops</a></li><li><a href="../ch06/06.html">Nested Loops</a></li><li><a href="../ch06/07.html">Jump Statements in Loops</a></li><li><a href="../ch06/08.html">Classic Loop Programs</a></li><li><a href="../ch06/09.html">Choosing the Right Loop</a></li><li><a href="../ch06/10.html">Common Loop Errors</a></li><li><a href="../ch06/11.html">Chapter Summary</a></li><li><a href="../ch06/12.html">Review Questions</a></li><li><a href="../ch06/13.html">Exam-Style Questions</a></li><li><a href="../ch06/14.html">Further Reading</a></li></ol></details></li><li><details><summary>7. Methods in Java</summary><ol><li><a href="../ch07/index.html">Introduction to Methods</a></li><li><a href="../ch07/01.html">General Syntax of a Method</a></li><li><a href="../ch07/02.html">Classification Based on Arguments and Return Values</a></li><li><a href="../ch07/03.html">Method Declaration, Definition, and Calling</a></li><li><a href="../ch07/04.html">Parameters and Arguments</a></li><li><a href="../ch07/05.html">Static Methods</a></li><li><a href="../ch07/06.html">The return Statement</a></li><li><a href="../ch07/07.html">Method Overloading</a></li><li><a href="../ch07/08.html">Method Overloading and Type Promotion</a></li><li><a href="../ch07/09.html">Variable-Length Arguments (Varargs)</a></li><li><a href="../ch07/10.html">Recursion (Optional)</a></li><li><a href="../ch07/11.html">Methods and Arrays</a></li><li><a href="../ch07/12.html">Pass by Value in Java</a></li><li><a href="../ch07/13.html">Scope of Variables in Methods</a></li><li><a href="../ch07/14.html">The main() Method in Java 17</a></li><li><a href="../ch07/15.html">Practice Programs</a></li><li><a href="../ch07/16.html">Quick Revision</a></li><li><a href="../ch07/17.html">Review Questions</a></li><li><a href="../ch07/18.html">Exam-Style Questions</a></li><li><a href="../ch07/19.html">Further Reading</a></li></ol></details></li><li><details><summary>8. The Math Class in Java</summary><ol><li><a href="../ch08/index.html">Introduction to the Math Class</a></li><li><a href="../ch08/01.html">Mathematical Constants</a></li><li><a href="../ch08/02.html">Absolute Value, Minimum, and Maximum</a></li><li><a href="../ch08/03.html">Rounding Methods</a></li><li><a href="../ch08/04.html">Power and Root Methods</a></li><li><a href="../ch08/05.html">Exponential and Logarithmic Methods</a></li><li><a href="../ch08/06.html">Trigonometric Methods</a></li><li><a href="../ch08/07.html">Hyperbolic Methods</a></li><li><a href="../ch08/08.html">Random Number Generation</a></li><li><a href="../ch08/09.html">Other Useful Mathematical Methods</a></li><li><a href="../ch08/10.html">Integer Division, Remainders and Overflow</a></li><li><a href="../ch08/11.html">Applications of the Math Class</a></li><li><a href="../ch08/12.html">Important Notes and Common Mistakes</a></li><li><a href="../ch08/13.html">Chapter Summary</a></li><li><a href="../ch08/14.html">Review Questions</a></li><li><a href="../ch08/15.html">Exam-Style Questions</a></li><li><a href="../ch08/16.html">Further Reading</a></li></ol></details></li><li><details open><summary>9. One-Dimensional Arrays in Java</summary><ol><li><a href="../ch09/index.html">Introduction to Arrays</a></li><li><a href="../ch09/01.html">Declaring and Creating Arrays</a></li><li><a href="../ch09/02.html">Initializing an Array</a></li><li><a href="../ch09/03.html">Accessing, Updating, and Traversing Arrays</a></li><li><a href="../ch09/04.html">Passing Arrays to Methods and Returning Arrays</a></li><li><a href="../ch09/05.html">Basic Array Processing</a></li><li><a href="../ch09/06.html">Swapping, Reversing, Shifting, and Rotating</a></li><li><a href="../ch09/07.html">Insertion and Deletion</a></li><li><a href="../ch09/08.html">Searching Arrays</a></li><li><a href="../ch09/09.html">Sorting Arrays</a></li><li><a href="../ch09/10.html">Copying, Comparing, and Extracting Arrays</a></li><li><a href="../ch09/11.html">Concatenation and Merging</a></li><li><a href="../ch09/12.html">Additional Array Problems</a></li><li><a href="../ch09/13.html">Common Mistakes</a></li><li><a href="../ch09/14.html">Chapter Summary</a></li><li><a href="../ch09/15.html" aria-current="page">Review Questions</a></li><li><a href="../ch09/16.html">Exam-Style Questions</a></li><li><a href="../ch09/17.html">Further Reading</a></li></ol></details></li><li><details><summary>10. Two-Dimensional Arrays in Java</summary><ol><li><a href="../ch10/index.html">Introduction</a></li><li><a href="../ch10/01.html">Declaring and Creating a 2D Array</a></li><li><a href="../ch10/02.html">Initializing 2D Arrays</a></li><li><a href="../ch10/03.html">Accessing Elements and Dimensions</a></li><li><a href="../ch10/04.html">Traversing a 2D Array</a></li><li><a href="../ch10/05.html">Jagged Arrays</a></li><li><a href="../ch10/06.html">Common Matrix Operations</a></li><li><a href="../ch10/07.html">Passing and Returning 2D Arrays</a></li><li><a href="../ch10/08.html">Printing, Comparing, Copying and Sorting</a></li><li><a href="../ch10/09.html">The Shared-Row Problem</a></li><li><a href="../ch10/10.html">Case Study: Tic-Tac-Toe Board</a></li><li><a href="../ch10/11.html">Common Mistakes</a></li><li><a href="../ch10/12.html">Chapter Summary</a></li><li><a href="../ch10/13.html">Quick Check</a></li><li><a href="../ch10/14.html">Practice Problems</a></li><li><a href="../ch10/15.html">Exam-Style Questions</a></li><li><a href="../ch10/16.html">Further Reading</a></li></ol></details></li><li><details><summary>11. Strings and Characters in Java</summary><ol><li><a href="../ch11/index.html">Introduction to Strings</a></li><li><a href="../ch11/01.html">Immutability and the String Pool</a></li><li><a href="../ch11/02.html">Length, Characters and Indexes</a></li><li><a href="../ch11/03.html">Combining Strings</a></li><li><a href="../ch11/04.html">Comparing Strings</a></li><li><a href="../ch11/05.html">Extracting Substrings</a></li><li><a href="../ch11/06.html">Finding Characters and Substrings</a></li><li><a href="../ch11/07.html">Converting, Replacing and Splitting</a></li><li><a href="../ch11/08.html">Strings, Arrays and Numbers</a></li><li><a href="../ch11/09.html">The Character Class</a></li><li><a href="../ch11/10.html">Case Study: Palindromes</a></li><li><a href="../ch11/11.html">Case Study: Hexadecimal to Decimal</a></li><li><a href="../ch11/12.html">Command-Line Arguments</a></li><li><a href="../ch11/13.html">Quick Reference: Common String Methods</a></li><li><a href="../ch11/14.html">Common Mistakes</a></li><li><a href="../ch11/15.html">Chapter Summary</a></li><li><a href="../ch11/16.html">Quick Check</a></li><li><a href="../ch11/17.html">Practice Problems</a></li><li><a href="../ch11/18.html">Exam-Style Questions</a></li><li><a href="../ch11/19.html">Further Reading</a></li></ol></details></li></ol>
+    <div class="ad ad-sidebar ad-preview"><span>Advertisement</span></div>
+  </nav>
+  <div class="scrim" hidden></div>
+  <main class="content">
+    <p class="crumb">Chapter 9 &middot; One-Dimensional Arrays in Java</p><h2 id="review-questions">Review Questions</h2>
+<h3 class="unnumbered" id="a.-short-answer-questions">A. Short-Answer Questions</h3>
+<ol>
+<li><p>What is an array? State any four characteristics.</p></li>
+<li><p>Explain the difference between array declaration and creation.</p></li>
+<li><p>What are the default values of <code>int</code>, <code>boolean</code>, and <code>String</code> array elements?</p></li>
+<li><p>Why does an array index begin at 0?</p></li>
+<li><p>Explain the difference between an index-based loop and a for-each loop.</p></li>
+<li><p>What is the difference between array capacity and logical count?</p></li>
+<li><p>Why must an insertion loop start copying from the last used element rather than from the insertion point?</p></li>
+<li><p>Why does binary search require a sorted array?</p></li>
+<li><p>Compare linear search and binary search.</p></li>
+<li><p>How are two arrays compared for equal contents? Why does <code>==</code> not do this?</p></li>
+</ol>
+<h3 class="unnumbered" id="b.-predict-the-output">B. Predict the Output</h3>
+<ol>
+<li><figure class="code java"><button class="copy" type="button">Copy</button><pre><code>int[] a = {4, 7, 2};
+System.out.println(a[1]);
+System.out.println(a.length);</code></pre></figure></li>
+<li><figure class="code java"><button class="copy" type="button">Copy</button><pre><code>int[] a = {2, 4, 6, 8};
+for (int i = a.length - 1; i &gt;= 0; i--)
+    System.out.print(a[i] + &quot; &quot;);</code></pre></figure></li>
+<li><figure class="code java"><button class="copy" type="button">Copy</button><pre><code>int[] a = {3, 1, 2};
+int t = a[0];
+a[0] = a[2];
+a[2] = t;
+for (int x : a)
+    System.out.print(x + &quot; &quot;);</code></pre></figure></li>
+<li><figure class="code java"><button class="copy" type="button">Copy</button><pre><code>int[] a = {5, 2, 5, 7, 5};
+System.out.println(countOf(a, 5));</code></pre></figure></li>
+</ol>
+<h3 class="unnumbered" id="c.-programming-exercises">C. Programming Exercises</h3>
+<ol>
+<li><p>Read 10 integers and print them in reverse order.</p></li>
+<li><p>Find the sum, average, largest, and smallest values in an array.</p></li>
+<li><p>Find the second largest distinct value.</p></li>
+<li><p>Reverse an array in place without using another array.</p></li>
+<li><p>Rotate an array left by two positions.</p></li>
+<li><p>Insert a value into a partly filled array at a specified index.</p></li>
+<li><p>Delete an element at a specified index.</p></li>
+<li><p>Write methods <code>indexOf</code>, <code>lastIndexOf</code>, and <code>countOf</code>.</p></li>
+<li><p>Implement linear search and binary search.</p></li>
+<li><p>Implement bubble sort, selection sort, and insertion sort.</p></li>
+<li><p>Merge two sorted arrays into one sorted array.</p></li>
+<li><p>Move all zeros to the end while preserving the order of non-zero elements.</p></li>
+<li><p>Check whether an array is a palindrome.</p></li>
+<li><p>Count the pairs in a sorted array whose sum equals a given value.</p></li>
+<li><p>Find all equilibrium indexes of an array.</p></li>
+</ol>
+<h3 class="unnumbered" id="d.-quick-check">D. Quick Check</h3>
+<ol>
+<li><p>Why does an insertion loop start copying at the right-hand end?</p></li>
+<li><p>After inserting at index <code>count</code>, how many elements are shifted?</p></li>
+<li><p>What does linear search return when a key is not found?</p></li>
+<li><p>What is the time complexity of binary search?</p></li>
+<li><p>Which simple sorting algorithm is efficient on an already sorted array?</p></li>
+<li><p>What must be true before binary search can be used on an array?</p></li>
+</ol>
+<h3 class="unnumbered" id="answers-to-parts-b-and-d">Answers to Parts B and D</h3>
+<p><strong>Part B (Predict the Output)</strong></p>
+<ol>
+<li><p><code>7</code> and <code>3</code></p></li>
+<li><p><code>8 6 4 2</code></p></li>
+<li><p><code>2 1 3</code></p></li>
+<li><p><code>3</code></p></li>
+</ol>
+<p><strong>Part D (Quick Check)</strong></p>
+<ol>
+<li><p>Copying from the left would overwrite elements before they have been moved; starting at the last element moves each value into a slot that has already been copied.</p></li>
+<li><p>None. The loop starts at <code>count</code> and runs while <code>i &gt; pos</code>, which is false at once, so the new value is simply stored at the end.</p></li>
+<li><p><code>-1</code>.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math>.</p></li>
+<li><p>Insertion sort. Bubble sort is also fast on sorted input when it stops after a pass with no swaps.</p></li>
+<li><p>The array must already be sorted in ascending order.</p></li>
+</ol>
+<div class="ad ad-content ad-preview"><span>Advertisement</span></div><nav class="pager"><a class="prev" href="14.html">&larr; Chapter Summary</a><a class="next" href="16.html">Exam-Style Questions &rarr;</a></nav>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

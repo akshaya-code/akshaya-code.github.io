@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting Arrays - Chapter 9</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+<script>
+  // apply the saved theme before the page is drawn, to avoid a flash
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the chapter menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">Programming in Java</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark mode">Dark</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapters">
+    <a class="home-link" href="../index.html">Home</a>
+    <ol class="chapters"><li><details><summary>1. Java Fundamentals</summary><ol><li><a href="../ch01/index.html">Your First Java Program</a></li><li><a href="../ch01/01.html">Tokens and Lexical Analysis</a></li><li><a href="../ch01/02.html">Keywords in Java</a></li><li><a href="../ch01/03.html">Whitespace and Formatting</a></li><li><a href="../ch01/04.html">Escape Sequences</a></li><li><a href="../ch01/05.html">Primitive Data Types</a></li><li><a href="../ch01/06.html">Variable Declarations, Scoping, and Lifetimes</a></li><li><a href="../ch01/07.html">Exam-Style Questions</a></li><li><a href="../ch01/08.html">Further Reading</a></li></ol></details></li><li><details><summary>2. Identifiers and Input Handling with Scanner</summary><ol><li><a href="../ch02/index.html">Rules for Forming Identifiers</a></li><li><a href="../ch02/01.html">The Scanner Class</a></li><li><a href="../ch02/02.html">Scanner Method Summary</a></li><li><a href="../ch02/03.html">Exam-Style Questions</a></li><li><a href="../ch02/04.html">Further Reading</a></li></ol></details></li><li><details><summary>3. Type Conversion, Casting, and Integer Overflow</summary><ol><li><a href="../ch03/index.html">Overview</a></li><li><a href="../ch03/01.html">Widening Primitive Conversions</a></li><li><a href="../ch03/02.html">Narrowing Primitive Conversions</a></li><li><a href="../ch03/03.html">Integral Overflow and Wrapping</a></li><li><a href="../ch03/04.html">Numeric Promotion in Expressions</a></li><li><a href="../ch03/05.html">Two Practical Follow-Ups</a></li><li><a href="../ch03/06.html">Common Mistakes to Avoid</a></li><li><a href="../ch03/07.html">Putting It Together</a></li><li><a href="../ch03/08.html">Summary</a></li><li><a href="../ch03/09.html">Exam-Style Questions</a></li><li><a href="../ch03/10.html">Further Reading</a></li></ol></details></li><li><details><summary>4. Operators in Java</summary><ol><li><a href="../ch04/index.html">The Operators We Cover</a></li><li><a href="../ch04/01.html">Arithmetic Operators</a></li><li><a href="../ch04/02.html">Relational Operators</a></li><li><a href="../ch04/03.html">Boolean Logical Operators</a></li><li><a href="../ch04/04.html">Assignment Operators</a></li><li><a href="../ch04/05.html">Bitwise and Shift Operators</a></li><li><a href="../ch04/06.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch04/07.html">Operator Precedence</a></li><li><a href="../ch04/08.html">Practice Questions</a></li><li><a href="../ch04/09.html">Exam-Style Questions</a></li><li><a href="../ch04/10.html">Further Reading</a></li></ol></details></li><li><details><summary>5. Control Statements and Selection</summary><ol><li><a href="../ch05/index.html">Introduction to Control Statements</a></li><li><a href="../ch05/01.html">The Simple if</a></li><li><a href="../ch05/02.html">if–else</a></li><li><a href="../ch05/03.html">The if–else–if Ladder</a></li><li><a href="../ch05/04.html">Nested if</a></li><li><a href="../ch05/05.html">The Grading Program in Other Forms</a></li><li><a href="../ch05/06.html">Logical Operators in Conditions</a></li><li><a href="../ch05/07.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch05/08.html">The switch Statement</a></li><li><a href="../ch05/09.html">Complete Sample Program: Simple Calculator</a></li><li><a href="../ch05/10.html">if–else vs. switch: When to Use Which</a></li><li><a href="../ch05/11.html">Common Mistakes</a></li><li><a href="../ch05/12.html">Summary</a></li><li><a href="../ch05/13.html">Exam-Style Questions</a></li><li><a href="../ch05/14.html">Further Reading</a></li></ol></details></li><li><details><summary>6. Loops in Java</summary><ol><li><a href="../ch06/index.html">Introduction to Loops</a></li><li><a href="../ch06/01.html">The while Loop</a></li><li><a href="../ch06/02.html">The do-while Loop</a></li><li><a href="../ch06/03.html">The for Loop</a></li><li><a href="../ch06/04.html">Enhanced for Loop</a></li><li><a href="../ch06/05.html">Infinite, Indefinite, and Sentinel-Controlled Loops</a></li><li><a href="../ch06/06.html">Nested Loops</a></li><li><a href="../ch06/07.html">Jump Statements in Loops</a></li><li><a href="../ch06/08.html">Classic Loop Programs</a></li><li><a href="../ch06/09.html">Choosing the Right Loop</a></li><li><a href="../ch06/10.html">Common Loop Errors</a></li><li><a href="../ch06/11.html">Chapter Summary</a></li><li><a href="../ch06/12.html">Review Questions</a></li><li><a href="../ch06/13.html">Exam-Style Questions</a></li><li><a href="../ch06/14.html">Further Reading</a></li></ol></details></li><li><details><summary>7. Methods in Java</summary><ol><li><a href="../ch07/index.html">Introduction to Methods</a></li><li><a href="../ch07/01.html">General Syntax of a Method</a></li><li><a href="../ch07/02.html">Classification Based on Arguments and Return Values</a></li><li><a href="../ch07/03.html">Method Declaration, Definition, and Calling</a></li><li><a href="../ch07/04.html">Parameters and Arguments</a></li><li><a href="../ch07/05.html">Static Methods</a></li><li><a href="../ch07/06.html">The return Statement</a></li><li><a href="../ch07/07.html">Method Overloading</a></li><li><a href="../ch07/08.html">Method Overloading and Type Promotion</a></li><li><a href="../ch07/09.html">Variable-Length Arguments (Varargs)</a></li><li><a href="../ch07/10.html">Recursion (Optional)</a></li><li><a href="../ch07/11.html">Methods and Arrays</a></li><li><a href="../ch07/12.html">Pass by Value in Java</a></li><li><a href="../ch07/13.html">Scope of Variables in Methods</a></li><li><a href="../ch07/14.html">The main() Method in Java 17</a></li><li><a href="../ch07/15.html">Practice Programs</a></li><li><a href="../ch07/16.html">Quick Revision</a></li><li><a href="../ch07/17.html">Review Questions</a></li><li><a href="../ch07/18.html">Exam-Style Questions</a></li><li><a href="../ch07/19.html">Further Reading</a></li></ol></details></li><li><details><summary>8. The Math Class in Java</summary><ol><li><a href="../ch08/index.html">Introduction to the Math Class</a></li><li><a href="../ch08/01.html">Mathematical Constants</a></li><li><a href="../ch08/02.html">Absolute Value, Minimum, and Maximum</a></li><li><a href="../ch08/03.html">Rounding Methods</a></li><li><a href="../ch08/04.html">Power and Root Methods</a></li><li><a href="../ch08/05.html">Exponential and Logarithmic Methods</a></li><li><a href="../ch08/06.html">Trigonometric Methods</a></li><li><a href="../ch08/07.html">Hyperbolic Methods</a></li><li><a href="../ch08/08.html">Random Number Generation</a></li><li><a href="../ch08/09.html">Other Useful Mathematical Methods</a></li><li><a href="../ch08/10.html">Integer Division, Remainders and Overflow</a></li><li><a href="../ch08/11.html">Applications of the Math Class</a></li><li><a href="../ch08/12.html">Important Notes and Common Mistakes</a></li><li><a href="../ch08/13.html">Chapter Summary</a></li><li><a href="../ch08/14.html">Review Questions</a></li><li><a href="../ch08/15.html">Exam-Style Questions</a></li><li><a href="../ch08/16.html">Further Reading</a></li></ol></details></li><li><details open><summary>9. One-Dimensional Arrays in Java</summary><ol><li><a href="../ch09/index.html">Introduction to Arrays</a></li><li><a href="../ch09/01.html">Declaring and Creating Arrays</a></li><li><a href="../ch09/02.html">Initializing an Array</a></li><li><a href="../ch09/03.html">Accessing, Updating, and Traversing Arrays</a></li><li><a href="../ch09/04.html">Passing Arrays to Methods and Returning Arrays</a></li><li><a href="../ch09/05.html">Basic Array Processing</a></li><li><a href="../ch09/06.html">Swapping, Reversing, Shifting, and Rotating</a></li><li><a href="../ch09/07.html">Insertion and Deletion</a></li><li><a href="../ch09/08.html">Searching Arrays</a></li><li><a href="../ch09/09.html" aria-current="page">Sorting Arrays</a></li><li><a href="../ch09/10.html">Copying, Comparing, and Extracting Arrays</a></li><li><a href="../ch09/11.html">Concatenation and Merging</a></li><li><a href="../ch09/12.html">Additional Array Problems</a></li><li><a href="../ch09/13.html">Common Mistakes</a></li><li><a href="../ch09/14.html">Chapter Summary</a></li><li><a href="../ch09/15.html">Review Questions</a></li><li><a href="../ch09/16.html">Exam-Style Questions</a></li><li><a href="../ch09/17.html">Further Reading</a></li></ol></details></li><li><details><summary>10. Two-Dimensional Arrays in Java</summary><ol><li><a href="../ch10/index.html">Introduction</a></li><li><a href="../ch10/01.html">Declaring and Creating a 2D Array</a></li><li><a href="../ch10/02.html">Initializing 2D Arrays</a></li><li><a href="../ch10/03.html">Accessing Elements and Dimensions</a></li><li><a href="../ch10/04.html">Traversing a 2D Array</a></li><li><a href="../ch10/05.html">Jagged Arrays</a></li><li><a href="../ch10/06.html">Common Matrix Operations</a></li><li><a href="../ch10/07.html">Passing and Returning 2D Arrays</a></li><li><a href="../ch10/08.html">Printing, Comparing, Copying and Sorting</a></li><li><a href="../ch10/09.html">The Shared-Row Problem</a></li><li><a href="../ch10/10.html">Case Study: Tic-Tac-Toe Board</a></li><li><a href="../ch10/11.html">Common Mistakes</a></li><li><a href="../ch10/12.html">Chapter Summary</a></li><li><a href="../ch10/13.html">Quick Check</a></li><li><a href="../ch10/14.html">Practice Problems</a></li><li><a href="../ch10/15.html">Exam-Style Questions</a></li><li><a href="../ch10/16.html">Further Reading</a></li></ol></details></li><li><details><summary>11. Strings and Characters in Java</summary><ol><li><a href="../ch11/index.html">Introduction to Strings</a></li><li><a href="../ch11/01.html">Immutability and the String Pool</a></li><li><a href="../ch11/02.html">Length, Characters and Indexes</a></li><li><a href="../ch11/03.html">Combining Strings</a></li><li><a href="../ch11/04.html">Comparing Strings</a></li><li><a href="../ch11/05.html">Extracting Substrings</a></li><li><a href="../ch11/06.html">Finding Characters and Substrings</a></li><li><a href="../ch11/07.html">Converting, Replacing and Splitting</a></li><li><a href="../ch11/08.html">Strings, Arrays and Numbers</a></li><li><a href="../ch11/09.html">The Character Class</a></li><li><a href="../ch11/10.html">Case Study: Palindromes</a></li><li><a href="../ch11/11.html">Case Study: Hexadecimal to Decimal</a></li><li><a href="../ch11/12.html">Command-Line Arguments</a></li><li><a href="../ch11/13.html">Quick Reference: Common String Methods</a></li><li><a href="../ch11/14.html">Common Mistakes</a></li><li><a href="../ch11/15.html">Chapter Summary</a></li><li><a href="../ch11/16.html">Quick Check</a></li><li><a href="../ch11/17.html">Practice Problems</a></li><li><a href="../ch11/18.html">Exam-Style Questions</a></li><li><a href="../ch11/19.html">Further Reading</a></li></ol></details></li></ol>
+    <div class="ad ad-sidebar ad-preview"><span>Advertisement</span></div>
+  </nav>
+  <div class="scrim" hidden></div>
+  <main class="content">
+    <p class="crumb">Chapter 9 &middot; One-Dimensional Arrays in Java</p><h2 id="sorting-arrays">Sorting Arrays</h2>
+<p>Sorting rearranges array elements into a specified order. The following three algorithms are suitable for learning how sorting works.</p>
+<h3 id="bubble-sort">Bubble Sort</h3>
+<p>Bubble sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest unsorted value has “bubbled” to the end of the array.</p>
+<h4 class="unnumbered" id="the-basic-unoptimized-version">The Basic (Unoptimized) Version</h4>
+<p>The simplest form makes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math> passes over an array of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> elements, and every pass compares all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math> adjacent pairs:</p>
+<figure class="code java"><div class="code-cap">Listing 9.32: Basic Bubble Sort</div><button class="copy" type="button">Copy</button><pre><code>static void bubbleSortBasic(int[] a) {
+    for (int pass = 0; pass &lt; a.length - 1; pass++) {
+        for (int j = 0; j &lt; a.length - 1; j++) {
+            if (a[j] &gt; a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+}</code></pre></figure>
+<p>To see one pass in action, consider the array <code>[5, 1, 4, 2]</code>. During the first pass, adjacent values are compared and swapped when out of order: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mn>5</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">[5,1,4,2]\rightarrow[1,5,4,2]\rightarrow[1,4,5,2]\rightarrow[1,4,2,5].</annotation></semantics></math> The largest value, 5, has reached its final position. The second pass moves 4 next to it, and so on. The method is correct, but it wastes work in two ways:</p>
+<ol>
+<li><p>After pass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> (counting from 1), the last <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> elements are already in their final places, yet every later pass still compares them.</p></li>
+<li><p>If the array becomes sorted early, or was sorted to begin with, the remaining passes still run, making comparisons that cannot change anything.</p></li>
+</ol>
+<h4 class="unnumbered" id="the-optimized-version">The Optimized Version</h4>
+<p>Two small changes remove this waste:</p>
+<figure class="code java"><div class="code-cap">Listing 9.33: Optimized Bubble Sort</div><button class="copy" type="button">Copy</button><pre><code>static void bubbleSort(int[] a) {
+    for (int pass = 0; pass &lt; a.length - 1; pass++) {
+        boolean swapped = false;
+
+        for (int j = 0; j &lt; a.length - 1 - pass; j++) {
+            if (a[j] &gt; a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped) {
+            break;          // no swaps in this pass: already sorted
+        }
+    }
+}</code></pre></figure>
+<ul>
+<li><p><strong>Shorter inner loop.</strong> The condition <code>j &lt; a.length - 1 - pass</code> stops each pass before the part that is already sorted, so every pass makes one comparison fewer than the one before it.</p></li>
+<li><p><strong>Early exit.</strong> The flag <code>swapped</code> records whether the pass exchanged anything. A pass without a single swap means every adjacent pair is in order, so the array is sorted and <code>break</code> ends the outer loop.</p></li>
+</ul>
+<div class="table-wrap"><table>
+<caption>Table 9.5: Basic and Optimized Bubble Sort Compared</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>Basic version</strong></th>
+<th style="text-align: left;"><strong>Optimized version</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Inner loop bound</td>
+<td style="text-align: left;"><code>j &lt; a.length - 1</code> (all pairs)</td>
+<td style="text-align: left;"><code>j &lt; a.length - 1 - pass</code> (unsorted part only)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Number of passes</td>
+<td style="text-align: left;">always <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math></td>
+<td style="text-align: left;">stops after the first pass with no swaps</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Comparisons, any input</td>
+<td style="text-align: left;">always <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(n-1)^2</annotation></semantics></math></td>
+<td style="text-align: left;">at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac{n(n-1)}{2}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Already sorted array</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(n-1)^2</annotation></semantics></math> comparisons</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math> comparisons (one pass)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Result</td>
+<td style="text-align: left;">sorted array</td>
+<td style="text-align: left;">the same sorted array</td>
+</tr>
+</tbody>
+</table></div>
+<p>The program below runs both methods on the same three arrays of five elements and counts the comparisons:</p>
+<figure class="code java"><div class="code-cap">Listing 9.34: Counting the Comparisons of Both Versions</div><button class="copy" type="button">Copy</button><pre><code>public class BubbleCompare {
+    static int comparisons;
+
+    static int[] copyOf(int[] src) {      // a new array, same values
+        int[] c = new int[src.length];
+        for (int i = 0; i &lt; src.length; i++) {
+            c[i] = src[i];
+        }
+        return c;
+    }
+
+    static void bubbleSortBasic(int[] a) {
+        for (int pass = 0; pass &lt; a.length - 1; pass++) {
+            for (int j = 0; j &lt; a.length - 1; j++) {
+                comparisons++;
+                if (a[j] &gt; a[j + 1]) {
+                    int temp = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    static void bubbleSort(int[] a) {
+        for (int pass = 0; pass &lt; a.length - 1; pass++) {
+            boolean swapped = false;
+            for (int j = 0; j &lt; a.length - 1 - pass; j++) {
+                comparisons++;
+                if (a[j] &gt; a[j + 1]) {
+                    int temp = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;              // no swaps: already sorted
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        int[][] tests = { { 5, 1, 4, 2, 8 }, { 1, 2, 4, 5, 8 },
+                          { 8, 5, 4, 2, 1 } };
+        String[] names = { &quot;random  &quot;, &quot;sorted  &quot;, &quot;reversed&quot; };
+        for (int t = 0; t &lt; tests.length; t++) {
+            int[] a = copyOf(tests[t]), b = copyOf(tests[t]);
+            comparisons = 0;
+            bubbleSortBasic(a);
+            int basic = comparisons;
+            comparisons = 0;
+            bubbleSort(b);
+            System.out.println(names[t] + &quot;  basic: &quot; + basic
+                               + &quot;  optimized: &quot; + comparisons);
+        }
+    }
+}</code></pre></figure>
+<p>Output:</p>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>random    basic: 16  optimized: 9
+sorted    basic: 16  optimized: 4
+reversed  basic: 16  optimized: 10</code></pre></figure>
+<p>The basic version always makes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">(5-1)^2 = 16</annotation></semantics></math> comparisons, whatever the input. The optimized version needs only 4 for the sorted array (one pass finds no swap), 9 for the random one (the third pass finds no swap), and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">4 + 3 + 2 + 1 = 10</annotation></semantics></math> in the worst case, the reversed array. Both versions produce the same sorted result; the optimized one simply avoids comparisons that cannot change anything.</p>
+<h4 class="unnumbered" id="worked-example-showing-every-step">Worked Example: Showing Every Step</h4>
+<p>Examination questions often ask for the contents of the array after each comparison, or “after pass 2”. To answer them, write the array down after <em>every</em> comparison, as in Table 9.6, which sorts <code>{7, 3, 9, 1, 5}</code> with the optimized version.</p>
+<div class="table-wrap"><table>
+<caption>Table 9.6: Bubble Sort of <code>{7, 3, 9, 1, 5}</code>, Step by Step</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Pass</strong></th>
+<th style="text-align: left;"><strong>Compare</strong></th>
+<th style="text-align: left;"><strong>Action</strong></th>
+<th style="text-align: left;"><strong>Array after the step</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: left;">start</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>7 3 9 1 5</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">7 and 3</td>
+<td style="text-align: left;">swap</td>
+<td style="text-align: left;"><code>3 7 9 1 5</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: left;">7 and 9</td>
+<td style="text-align: left;">no swap</td>
+<td style="text-align: left;"><code>3 7 9 1 5</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: left;">9 and 1</td>
+<td style="text-align: left;">swap</td>
+<td style="text-align: left;"><code>3 7 1 9 5</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: left;">9 and 5</td>
+<td style="text-align: left;">swap</td>
+<td style="text-align: left;"><code>3 7 1 5 9</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><strong>after pass 1</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong><code>3 7 1 5 9</code></strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">3 and 7</td>
+<td style="text-align: left;">no swap</td>
+<td style="text-align: left;"><code>3 7 1 5 9</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: left;">7 and 1</td>
+<td style="text-align: left;">swap</td>
+<td style="text-align: left;"><code>3 1 7 5 9</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: left;">7 and 5</td>
+<td style="text-align: left;">swap</td>
+<td style="text-align: left;"><code>3 1 5 7 9</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><strong>after pass 2</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong><code>3 1 5 7 9</code></strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">3 and 1</td>
+<td style="text-align: left;">swap</td>
+<td style="text-align: left;"><code>1 3 5 7 9</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: left;">3 and 5</td>
+<td style="text-align: left;">no swap</td>
+<td style="text-align: left;"><code>1 3 5 7 9</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><strong>after pass 3</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong><code>1 3 5 7 9</code></strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">1 and 3</td>
+<td style="text-align: left;">no swap</td>
+<td style="text-align: left;"><code>1 3 5 7 9</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: left;"><strong>after pass 4</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong><code>1 3 5 7 9</code></strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Points to notice:</p>
+<ul>
+<li><p>Pass 1 makes four comparisons, pass 2 three, pass 3 two and pass 4 one: each pass stops before the values already in their final places (9 after pass 1, 7 and 9 after pass 2, and so on).</p></li>
+<li><p>The array <em>after pass 2</em> is <code>3 1 5 7 9</code>. This is the answer to a question such as “show the array after the second pass”.</p></li>
+<li><p>The array is already sorted after pass 3, but the program cannot know this until pass 4 makes no swap. The optimized version then stops; with more elements, this early exit can save many passes.</p></li>
+</ul>
+<p>The following program prints exactly this trace, so it can be used to check a hand-worked answer for any array:</p>
+<figure class="code java"><div class="code-cap">Listing 9.35: Printing Every Step of Bubble Sort</div><button class="copy" type="button">Copy</button><pre><code>public class BubbleTrace {
+    static void print(int[] a) {
+        for (int x : a) {
+            System.out.print(x + &quot; &quot;);
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = { 7, 3, 9, 1, 5 };
+        System.out.print(&quot;Start:   &quot;);
+        print(a);
+        System.out.println();
+        for (int pass = 0; pass &lt; a.length - 1; pass++) {
+            boolean swapped = false;
+            System.out.println(&quot;Pass &quot; + (pass + 1) + &quot;:&quot;);
+            for (int j = 0; j &lt; a.length - 1 - pass; j++) {
+                System.out.print(&quot;  compare &quot; + a[j]
+                                 + &quot; and &quot; + a[j + 1]);
+                if (a[j] &gt; a[j + 1]) {
+                    int temp = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = temp;
+                    swapped = true;
+                    System.out.print(&quot; -&gt; swap     &quot;);
+                } else {
+                    System.out.print(&quot; -&gt; no swap  &quot;);
+                }
+                print(a);
+                System.out.println();
+            }
+            System.out.print(&quot;  After pass &quot; + (pass + 1) + &quot;: &quot;);
+            print(a);
+            System.out.println();
+            if (!swapped) {
+                System.out.println(&quot;  No swaps: the array is sorted.&quot;);
+                break;
+            }
+        }
+    }
+}</code></pre></figure>
+<p>Output:</p>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>Start:   7 3 9 1 5 
+Pass 1:
+  compare 7 and 3 -&gt; swap     3 7 9 1 5 
+  compare 7 and 9 -&gt; no swap  3 7 9 1 5 
+  compare 9 and 1 -&gt; swap     3 7 1 9 5 
+  compare 9 and 5 -&gt; swap     3 7 1 5 9 
+  After pass 1: 3 7 1 5 9 
+Pass 2:
+  compare 3 and 7 -&gt; no swap  3 7 1 5 9 
+  compare 7 and 1 -&gt; swap     3 1 7 5 9 
+  compare 7 and 5 -&gt; swap     3 1 5 7 9 
+  After pass 2: 3 1 5 7 9 
+Pass 3:
+  compare 3 and 1 -&gt; swap     1 3 5 7 9 
+  compare 3 and 5 -&gt; no swap  1 3 5 7 9 
+  After pass 3: 1 3 5 7 9 
+Pass 4:
+  compare 1 and 3 -&gt; no swap  1 3 5 7 9 
+  After pass 4: 1 3 5 7 9 
+  No swaps: the array is sorted.</code></pre></figure>
+<h3 id="selection-sort">Selection Sort</h3>
+<p>Selection sort finds the smallest value in the unsorted part and swaps it with the first unsorted position.</p>
+<figure class="code java"><div class="code-cap">Listing 9.36: Selection Sort in Ascending Order</div><button class="copy" type="button">Copy</button><pre><code>static void selectionSort(int[] a) {
+    for (int i = 0; i &lt; a.length - 1; i++) {
+        int minIndex = i;
+
+        for (int j = i + 1; j &lt; a.length; j++) {
+            if (a[j] &lt; a[minIndex]) {
+                minIndex = j;
+            }
+        }
+
+        int temp = a[i];
+        a[i] = a[minIndex];
+        a[minIndex] = temp;
+    }
+}</code></pre></figure>
+<h3 id="insertion-sort">Insertion Sort</h3>
+<p>Insertion sort takes each value from the unsorted part and inserts it into its correct position in the sorted part.</p>
+<figure class="code java"><div class="code-cap">Listing 9.37: Insertion Sort in Ascending Order</div><button class="copy" type="button">Copy</button><pre><code>static void insertionSort(int[] a) {
+    for (int i = 1; i &lt; a.length; i++) {
+        int key = a[i];
+        int j = i - 1;
+
+        while (j &gt;= 0 &amp;&amp; a[j] &gt; key) {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;
+    }
+}</code></pre></figure>
+<h3 id="comparison-of-sorting-algorithms">Comparison of Sorting Algorithms</h3>
+<div class="table-wrap"><table>
+<caption>Table 9.7: Comparison of Three Simple Sorting Algorithms</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Algorithm</strong></th>
+<th style="text-align: left;"><strong>Best case</strong></th>
+<th style="text-align: left;"><strong>Average / worst</strong></th>
+<th style="text-align: left;"><strong>Main idea</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bubble sort</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> with swapped flag</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></td>
+<td style="text-align: left;">Swap adjacent out-of-order values</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Selection sort</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></td>
+<td style="text-align: left;">Select minimum from unsorted part</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Insertion sort</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> on sorted input</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></td>
+<td style="text-align: left;">Insert each value into sorted prefix</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Java library also provides ready-made, faster sorting methods. This chapter implements the classic algorithms so that you can see how sorting works.</p>
+<div class="ad ad-content ad-preview"><span>Advertisement</span></div><nav class="pager"><a class="prev" href="08.html">&larr; Searching Arrays</a><a class="next" href="10.html">Copying, Comparing, and Extracting Arrays &rarr;</a></nav>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
