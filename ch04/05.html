@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitwise and Shift Operators - Chapter 4</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+<script>
+  // apply the saved theme before the page is drawn, to avoid a flash
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the chapter menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">Programming in Java</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark mode">Dark</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapters">
+    <a class="home-link" href="../index.html">Home</a>
+    <ol class="chapters"><li><details><summary>1. Java Fundamentals</summary><ol><li><a href="../ch01/index.html">Your First Java Program</a></li><li><a href="../ch01/01.html">Tokens and Lexical Analysis</a></li><li><a href="../ch01/02.html">Keywords in Java</a></li><li><a href="../ch01/03.html">Whitespace and Formatting</a></li><li><a href="../ch01/04.html">Escape Sequences</a></li><li><a href="../ch01/05.html">Primitive Data Types</a></li><li><a href="../ch01/06.html">Variable Declarations, Scoping, and Lifetimes</a></li><li><a href="../ch01/07.html">Exam-Style Questions</a></li><li><a href="../ch01/08.html">Further Reading</a></li></ol></details></li><li><details><summary>2. Identifiers and Input Handling with Scanner</summary><ol><li><a href="../ch02/index.html">Rules for Forming Identifiers</a></li><li><a href="../ch02/01.html">The Scanner Class</a></li><li><a href="../ch02/02.html">Scanner Method Summary</a></li><li><a href="../ch02/03.html">Exam-Style Questions</a></li><li><a href="../ch02/04.html">Further Reading</a></li></ol></details></li><li><details><summary>3. Type Conversion, Casting, and Integer Overflow</summary><ol><li><a href="../ch03/index.html">Overview</a></li><li><a href="../ch03/01.html">Widening Primitive Conversions</a></li><li><a href="../ch03/02.html">Narrowing Primitive Conversions</a></li><li><a href="../ch03/03.html">Integral Overflow and Wrapping</a></li><li><a href="../ch03/04.html">Numeric Promotion in Expressions</a></li><li><a href="../ch03/05.html">Two Practical Follow-Ups</a></li><li><a href="../ch03/06.html">Common Mistakes to Avoid</a></li><li><a href="../ch03/07.html">Putting It Together</a></li><li><a href="../ch03/08.html">Summary</a></li><li><a href="../ch03/09.html">Exam-Style Questions</a></li><li><a href="../ch03/10.html">Further Reading</a></li></ol></details></li><li><details open><summary>4. Operators in Java</summary><ol><li><a href="../ch04/index.html">The Operators We Cover</a></li><li><a href="../ch04/01.html">Arithmetic Operators</a></li><li><a href="../ch04/02.html">Relational Operators</a></li><li><a href="../ch04/03.html">Boolean Logical Operators</a></li><li><a href="../ch04/04.html">Assignment Operators</a></li><li><a href="../ch04/05.html" aria-current="page">Bitwise and Shift Operators</a></li><li><a href="../ch04/06.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch04/07.html">Operator Precedence</a></li><li><a href="../ch04/08.html">Practice Questions</a></li><li><a href="../ch04/09.html">Exam-Style Questions</a></li><li><a href="../ch04/10.html">Further Reading</a></li></ol></details></li><li><details><summary>5. Control Statements and Selection</summary><ol><li><a href="../ch05/index.html">Introduction to Control Statements</a></li><li><a href="../ch05/01.html">The Simple if</a></li><li><a href="../ch05/02.html">if–else</a></li><li><a href="../ch05/03.html">The if–else–if Ladder</a></li><li><a href="../ch05/04.html">Nested if</a></li><li><a href="../ch05/05.html">The Grading Program in Other Forms</a></li><li><a href="../ch05/06.html">Logical Operators in Conditions</a></li><li><a href="../ch05/07.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch05/08.html">The switch Statement</a></li><li><a href="../ch05/09.html">Complete Sample Program: Simple Calculator</a></li><li><a href="../ch05/10.html">if–else vs. switch: When to Use Which</a></li><li><a href="../ch05/11.html">Common Mistakes</a></li><li><a href="../ch05/12.html">Summary</a></li><li><a href="../ch05/13.html">Exam-Style Questions</a></li><li><a href="../ch05/14.html">Further Reading</a></li></ol></details></li><li><details><summary>6. Loops in Java</summary><ol><li><a href="../ch06/index.html">Introduction to Loops</a></li><li><a href="../ch06/01.html">The while Loop</a></li><li><a href="../ch06/02.html">The do-while Loop</a></li><li><a href="../ch06/03.html">The for Loop</a></li><li><a href="../ch06/04.html">Enhanced for Loop</a></li><li><a href="../ch06/05.html">Infinite, Indefinite, and Sentinel-Controlled Loops</a></li><li><a href="../ch06/06.html">Nested Loops</a></li><li><a href="../ch06/07.html">Jump Statements in Loops</a></li><li><a href="../ch06/08.html">Classic Loop Programs</a></li><li><a href="../ch06/09.html">Choosing the Right Loop</a></li><li><a href="../ch06/10.html">Common Loop Errors</a></li><li><a href="../ch06/11.html">Chapter Summary</a></li><li><a href="../ch06/12.html">Review Questions</a></li><li><a href="../ch06/13.html">Exam-Style Questions</a></li><li><a href="../ch06/14.html">Further Reading</a></li></ol></details></li><li><details><summary>7. Methods in Java</summary><ol><li><a href="../ch07/index.html">Introduction to Methods</a></li><li><a href="../ch07/01.html">General Syntax of a Method</a></li><li><a href="../ch07/02.html">Classification Based on Arguments and Return Values</a></li><li><a href="../ch07/03.html">Method Declaration, Definition, and Calling</a></li><li><a href="../ch07/04.html">Parameters and Arguments</a></li><li><a href="../ch07/05.html">Static Methods</a></li><li><a href="../ch07/06.html">The return Statement</a></li><li><a href="../ch07/07.html">Method Overloading</a></li><li><a href="../ch07/08.html">Method Overloading and Type Promotion</a></li><li><a href="../ch07/09.html">Variable-Length Arguments (Varargs)</a></li><li><a href="../ch07/10.html">Recursion (Optional)</a></li><li><a href="../ch07/11.html">Methods and Arrays</a></li><li><a href="../ch07/12.html">Pass by Value in Java</a></li><li><a href="../ch07/13.html">Scope of Variables in Methods</a></li><li><a href="../ch07/14.html">The main() Method in Java 17</a></li><li><a href="../ch07/15.html">Practice Programs</a></li><li><a href="../ch07/16.html">Quick Revision</a></li><li><a href="../ch07/17.html">Review Questions</a></li><li><a href="../ch07/18.html">Exam-Style Questions</a></li><li><a href="../ch07/19.html">Further Reading</a></li></ol></details></li><li><details><summary>8. The Math Class in Java</summary><ol><li><a href="../ch08/index.html">Introduction to the Math Class</a></li><li><a href="../ch08/01.html">Mathematical Constants</a></li><li><a href="../ch08/02.html">Absolute Value, Minimum, and Maximum</a></li><li><a href="../ch08/03.html">Rounding Methods</a></li><li><a href="../ch08/04.html">Power and Root Methods</a></li><li><a href="../ch08/05.html">Exponential and Logarithmic Methods</a></li><li><a href="../ch08/06.html">Trigonometric Methods</a></li><li><a href="../ch08/07.html">Hyperbolic Methods</a></li><li><a href="../ch08/08.html">Random Number Generation</a></li><li><a href="../ch08/09.html">Other Useful Mathematical Methods</a></li><li><a href="../ch08/10.html">Integer Division, Remainders and Overflow</a></li><li><a href="../ch08/11.html">Applications of the Math Class</a></li><li><a href="../ch08/12.html">Important Notes and Common Mistakes</a></li><li><a href="../ch08/13.html">Chapter Summary</a></li><li><a href="../ch08/14.html">Review Questions</a></li><li><a href="../ch08/15.html">Exam-Style Questions</a></li><li><a href="../ch08/16.html">Further Reading</a></li></ol></details></li><li><details><summary>9. One-Dimensional Arrays in Java</summary><ol><li><a href="../ch09/index.html">Introduction to Arrays</a></li><li><a href="../ch09/01.html">Declaring and Creating Arrays</a></li><li><a href="../ch09/02.html">Initializing an Array</a></li><li><a href="../ch09/03.html">Accessing, Updating, and Traversing Arrays</a></li><li><a href="../ch09/04.html">Passing Arrays to Methods and Returning Arrays</a></li><li><a href="../ch09/05.html">Basic Array Processing</a></li><li><a href="../ch09/06.html">Swapping, Reversing, Shifting, and Rotating</a></li><li><a href="../ch09/07.html">Insertion and Deletion</a></li><li><a href="../ch09/08.html">Searching Arrays</a></li><li><a href="../ch09/09.html">Sorting Arrays</a></li><li><a href="../ch09/10.html">Copying, Comparing, and Extracting Arrays</a></li><li><a href="../ch09/11.html">Concatenation and Merging</a></li><li><a href="../ch09/12.html">Additional Array Problems</a></li><li><a href="../ch09/13.html">Common Mistakes</a></li><li><a href="../ch09/14.html">Chapter Summary</a></li><li><a href="../ch09/15.html">Review Questions</a></li><li><a href="../ch09/16.html">Exam-Style Questions</a></li><li><a href="../ch09/17.html">Further Reading</a></li></ol></details></li><li><details><summary>10. Two-Dimensional Arrays in Java</summary><ol><li><a href="../ch10/index.html">Introduction</a></li><li><a href="../ch10/01.html">Declaring and Creating a 2D Array</a></li><li><a href="../ch10/02.html">Initializing 2D Arrays</a></li><li><a href="../ch10/03.html">Accessing Elements and Dimensions</a></li><li><a href="../ch10/04.html">Traversing a 2D Array</a></li><li><a href="../ch10/05.html">Jagged Arrays</a></li><li><a href="../ch10/06.html">Common Matrix Operations</a></li><li><a href="../ch10/07.html">Passing and Returning 2D Arrays</a></li><li><a href="../ch10/08.html">Printing, Comparing, Copying and Sorting</a></li><li><a href="../ch10/09.html">The Shared-Row Problem</a></li><li><a href="../ch10/10.html">Case Study: Tic-Tac-Toe Board</a></li><li><a href="../ch10/11.html">Common Mistakes</a></li><li><a href="../ch10/12.html">Chapter Summary</a></li><li><a href="../ch10/13.html">Quick Check</a></li><li><a href="../ch10/14.html">Practice Problems</a></li><li><a href="../ch10/15.html">Exam-Style Questions</a></li><li><a href="../ch10/16.html">Further Reading</a></li></ol></details></li><li><details><summary>11. Strings and Characters in Java</summary><ol><li><a href="../ch11/index.html">Introduction to Strings</a></li><li><a href="../ch11/01.html">Immutability and the String Pool</a></li><li><a href="../ch11/02.html">Length, Characters and Indexes</a></li><li><a href="../ch11/03.html">Combining Strings</a></li><li><a href="../ch11/04.html">Comparing Strings</a></li><li><a href="../ch11/05.html">Extracting Substrings</a></li><li><a href="../ch11/06.html">Finding Characters and Substrings</a></li><li><a href="../ch11/07.html">Converting, Replacing and Splitting</a></li><li><a href="../ch11/08.html">Strings, Arrays and Numbers</a></li><li><a href="../ch11/09.html">The Character Class</a></li><li><a href="../ch11/10.html">Case Study: Palindromes</a></li><li><a href="../ch11/11.html">Case Study: Hexadecimal to Decimal</a></li><li><a href="../ch11/12.html">Command-Line Arguments</a></li><li><a href="../ch11/13.html">Quick Reference: Common String Methods</a></li><li><a href="../ch11/14.html">Common Mistakes</a></li><li><a href="../ch11/15.html">Chapter Summary</a></li><li><a href="../ch11/16.html">Quick Check</a></li><li><a href="../ch11/17.html">Practice Problems</a></li><li><a href="../ch11/18.html">Exam-Style Questions</a></li><li><a href="../ch11/19.html">Further Reading</a></li></ol></details></li></ol>
+    <div class="ad ad-sidebar ad-preview"><span>Advertisement</span></div>
+  </nav>
+  <div class="scrim" hidden></div>
+  <main class="content">
+    <p class="crumb">Chapter 4 &middot; Operators in Java</p><h2 id="bitwise-and-shift-operators">Bitwise and Shift Operators</h2>
+<p>Bitwise operators work on the <strong>individual bits</strong> of integer values. They are used for flags, masks, low-level data formats, hardware control, and fast multiplication or division by powers of two.</p>
+<h3 id="bits-bytes-and-negative-numbers">Bits, Bytes and Negative Numbers</h3>
+<p>The sizes and ranges of the integer types are in Table 1.7. Remember that <code>char</code> (16 bits, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>65</mn><mo>,</mo><mn>535</mn></mrow><annotation encoding="application/x-tex">65{,}535</annotation></semantics></math>) is the only unsigned integer type; the others are signed.</p>
+<p>Each bit position has a weight that is a power of two, starting with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>0</mn></msup><annotation encoding="application/x-tex">2^{0}</annotation></semantics></math> at the right. Java stores negative numbers in <strong>two’s complement</strong>: invert every bit of the positive value, then add 1. The leftmost bit is therefore the <strong>sign bit</strong>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> means positive and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> means negative. In the diagrams of this chapter, blue cells are bits equal to 1, green cells are zeros shifted in, orange cells are copies of the sign bit, and dashed red cells are bits shifted out and lost.</p>
+<figure>
+<a class="zoom" href="fig3.svg" target="_blank"><img src="fig3.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
+<figcaption>Figure 4.3: Bit positions, weights, and how <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">-42</annotation></semantics></math> is formed from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>42</mn><annotation encoding="application/x-tex">42</annotation></semantics></math> (shown with 8 bits; an <code>int</code> has 32, and its sign bit is position 31).</figcaption>
+</figure>
+<h3 id="the-bitwise-logical-operators">The Bitwise Logical Operators</h3>
+<div class="table-wrap"><table>
+<caption>Table 4.7: Bitwise Logical Operators</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Operator</strong></th>
+<th style="text-align: left;"><strong>Name</strong></th>
+<th style="text-align: left;"><strong>Each result bit is 1 when…</strong></th>
+<th style="text-align: left;"><strong>Example (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">a = 12</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">b = 10</annotation></semantics></math>)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>&amp;</code></td>
+<td style="text-align: left;">AND</td>
+<td style="text-align: left;">both bits are 1</td>
+<td style="text-align: left;"><code>12 &amp; 10 = 8</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>|</code></td>
+<td style="text-align: left;">OR</td>
+<td style="text-align: left;">at least one bit is 1</td>
+<td style="text-align: left;"><code>12 | 10 = 14</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>^</code></td>
+<td style="text-align: left;">XOR</td>
+<td style="text-align: left;">the bits are different</td>
+<td style="text-align: left;"><code>12 ^ 10 = 6</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code> </code></td>
+<td style="text-align: left;">NOT (complement)</td>
+<td style="text-align: left;">(unary) flips every bit</td>
+<td style="text-align: left;"><code>  12 = -13</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure>
+<a class="zoom" href="fig4.svg" target="_blank"><img src="fig4.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
+<figcaption>Figure 4.4: The four bitwise logical operators on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">a = 12</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">b = 10</annotation></semantics></math>. Only the lowest 8 bits are drawn; in a real <code>int</code> the upper 24 bits are 0 for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, <code>a &amp; b</code>, <code>a | b</code> and <code>a ^ b</code>, and 1 for <code>  a</code>.</figcaption>
+</figure>
+<p>Notice that <code>  a</code> equals <code>-a - 1</code>. That follows directly from two’s complement: <code>-a</code> is <code>  a + 1</code>.</p>
+<h3 id="the-shift-operators">The Shift Operators</h3>
+<div class="table-wrap"><table>
+<caption>Table 4.8: Shift Operators</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Operator</strong></th>
+<th style="text-align: left;"><strong>Name</strong></th>
+<th style="text-align: left;"><strong>Bits that enter</strong></th>
+<th style="text-align: left;"><strong>Effect on the value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>x &lt;&lt; n</code></td>
+<td style="text-align: left;">shift left</td>
+<td style="text-align: left;"><code>0</code> enters from the right</td>
+<td style="text-align: left;">multiplies by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^{n}</annotation></semantics></math> (until bits overflow)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>x &gt;&gt; n</code></td>
+<td style="text-align: left;">shift right (signed)</td>
+<td style="text-align: left;">copies of the <strong>sign bit</strong> enter from the left</td>
+<td style="text-align: left;">divides by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^{n}</annotation></semantics></math>, rounding toward negative infinity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>x &gt;&gt;&gt; n</code></td>
+<td style="text-align: left;">shift right, zero fill</td>
+<td style="text-align: left;"><code>0</code> enters from the left</td>
+<td style="text-align: left;">treats the bits as unsigned</td>
+</tr>
+</tbody>
+</table></div>
+<p>In every shift, bits pushed past the end are <strong>lost</strong>.</p>
+<h5 id="left-shift.">Left shift.</h5>
+<p>Every bit moves left, zeros fill in on the right, and the leftmost bits fall off (Figure 4.5).</p>
+<figure>
+<a class="zoom" href="fig5.svg" target="_blank"><img src="fig5.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
+<figcaption>Figure 4.5: <code>13 &lt;&lt; 2</code> gives 52: the same as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">13 \times 4</annotation></semantics></math>.</figcaption>
+</figure>
+<h5 id="signed-right-shift.">Signed right shift.</h5>
+<p>Every bit moves right and the old sign bit is copied into the empty places, so a negative number stays negative. <strong>Unsigned right shift.</strong> The operator <code>&gt;&gt;&gt;</code> always shifts in zeros, so the sign bit is lost and a negative number becomes a large positive one (Figure 4.6).</p>
+<figure>
+<a class="zoom" href="fig6.svg" target="_blank"><img src="fig6.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
+<figcaption>Figure 4.6: <code>52 &gt;&gt; 2</code> gives 13, and <code>-16 &gt;&gt; 2</code> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math>. In a real 32-bit <code>int</code>, <code>-16 &gt;&gt;&gt; 2</code> is 1073741820 (the 8-bit window shows 60). <code>&gt;&gt;</code> copies the sign bit into the vacated places; <code>&gt;&gt;&gt;</code> forces zeros.</figcaption>
+</figure>
+<h5 id="worked-example-5-and--5.">Worked example: 5 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math>.</h5>
+<p>Table 4.9 applies all three shifts to a positive and a negative number, using the real 32-bit patterns. On a positive number <code>&gt;&gt;</code> and <code>&gt;&gt;&gt;</code> give the same result; they differ only when the sign bit is 1.</p>
+<div class="table-wrap"><table>
+<caption>Table 4.9: Shifting 5 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math> by Two Places</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Expression</strong></th>
+<th style="text-align: left;"><strong>Real 32-bit <code>int</code> pattern</strong></th>
+<th style="text-align: right;"><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>5</code></td>
+<td style="text-align: left;"><code>00000000 00000000 00000000 00000101</code></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>5 &lt;&lt; 2</code></td>
+<td style="text-align: left;"><code>00000000 00000000 00000000 00010100</code></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>5 &gt;&gt; 2</code> and <code>5 &gt;&gt;&gt; 2</code></td>
+<td style="text-align: left;"><code>00000000 00000000 00000000 00000001</code></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>-5</code></td>
+<td style="text-align: left;"><code>11111111 11111111 11111111 11111011</code></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>-5 &lt;&lt; 2</code></td>
+<td style="text-align: left;"><code>11111111 11111111 11111111 11101100</code></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">-20</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>-5 &gt;&gt; 2</code></td>
+<td style="text-align: left;"><code>11111111 11111111 11111111 11111110</code></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>-5 &gt;&gt;&gt; 2</code></td>
+<td style="text-align: left;"><code>00111111 11111111 11111111 11111110</code></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1073741822</mn><annotation encoding="application/x-tex">1073741822</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout"><div class="callout-title">Three shift facts that cause surprises</div>
+<ol>
+<li><p>Shifting a 1 into the sign bit changes the sign: <code>1 &lt;&lt; 31</code> is <code>-2147483648</code>.</p></li>
+<li><p>For an <code>int</code>, only the low 5 bits of the shift count are used, so <code>x &lt;&lt; 33</code> is the same as <code>x &lt;&lt; 1</code>. (For a <code>long</code>, the low 6 bits are used.)</p></li>
+<li><p><code>&gt;&gt;</code> rounds toward negative infinity but <code>/</code> truncates toward zero: <code>-7 &gt;&gt; 1</code> is <code>-4</code>, while <code>-7 / 2</code> is <code>-3</code>.</p></li>
+</ol>
+</aside>
+<h3 id="byte-short-and-char-are-promoted-to-int"><code>byte</code>, <code>short</code> and <code>char</code> Are Promoted to <code>int</code></h3>
+<p>Before any bitwise or shift operation, <code>byte</code>, <code>short</code> and <code>char</code> operands are <strong>promoted to <code>int</code></strong> (with sign extension), so the result is an <code>int</code>. This matters most for <code>&gt;&gt;&gt;</code> on a negative <code>byte</code>:</p>
+<figure class="code java"><div class="code-cap">Listing 4.5: Shifting a Negative <code>byte</code></div><button class="copy" type="button">Copy</button><pre><code>byte b = (byte) 0xF0;                  // -16, bits 11110000
+System.out.println(b  4);            // -1: promoted to int, sign copied
+System.out.println(b &gt; 4);           // 268435455: a 32-bit shift
+System.out.println((b &amp; 0xFF) &gt; 4);  // 15: mask to 8 bits first</code></pre></figure>
+<p>The mask <code>b &amp; 0xFF</code> keeps only the low 8 bits, which is the standard way to treat a <code>byte</code> as an unsigned value. The compound form is a trap too, because of the hidden cast from Section 3.6.1:</p>
+<figure class="code java"><div class="code-cap">Listing 4.6: <code>&gt;&gt;&gt;=</code> on a <code>byte</code></div><button class="copy" type="button">Copy</button><pre><code>byte c = (byte) 0xF0;   // -16
+c &gt;= 4;               // (byte) (c &gt; 4) = (byte) 0x0FFFFFFF
+System.out.println(c);  // -1, not 15</code></pre></figure>
+<h3 id="useful-idioms">Useful Idioms</h3>
+<p>A <strong>mask</strong> is a number whose 1-bits mark the positions you care about. The expression <code>1 &lt;&lt; k</code> builds a mask with only bit <code>k</code> set.</p>
+<div class="table-wrap"><table>
+<caption>Table 4.10: Common Bit-Manipulation Idioms</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Task</strong></th>
+<th style="text-align: left;"><strong>Code</strong></th>
+<th style="text-align: left;"><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Is <code>n</code> even?</td>
+<td style="text-align: left;"><code>(n &amp; 1) == 0</code></td>
+<td style="text-align: left;"><code>37 &amp; 1</code> is 1, so odd</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>k</mi></msup><annotation encoding="application/x-tex">2^{k}</annotation></semantics></math></td>
+<td style="text-align: left;"><code>n &lt;&lt; k</code></td>
+<td style="text-align: left;"><code>37 &lt;&lt; 3</code> is 296</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Divide by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>k</mi></msup><annotation encoding="application/x-tex">2^{k}</annotation></semantics></math></td>
+<td style="text-align: left;"><code>n &gt;&gt; k</code></td>
+<td style="text-align: left;"><code>37 &gt;&gt; 2</code> is 9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Set a bit</td>
+<td style="text-align: left;"><code>flags |= mask;</code></td>
+<td style="text-align: left;"><code>0b001 | 0b010</code> is <code>0b011</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Clear a bit</td>
+<td style="text-align: left;"><code>flags &amp;=   mask;</code></td>
+<td style="text-align: left;"><code>0b011 &amp;   0b010</code> is <code>0b001</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Toggle a bit</td>
+<td style="text-align: left;"><code>flags ^= mask;</code></td>
+<td style="text-align: left;"><code>0b001 ^ 0b100</code> is <code>0b101</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Test a bit</td>
+<td style="text-align: left;"><code>(flags &amp; mask) != 0</code></td>
+<td style="text-align: left;">true if that bit is 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Keep the low 4 bits</td>
+<td style="text-align: left;"><code>n &amp; 0x0F</code></td>
+<td style="text-align: left;"><code>0x3C &amp; 0x0F</code> is <code>0x0C</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Swap two <code>int</code>s</td>
+<td style="text-align: left;"><code>p ^= q; q ^= p; p ^= q;</code></td>
+<td style="text-align: left;">no temporary variable needed</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout"><div class="callout-title">Two cautions</div>
+<p><strong>Dividing:</strong> <code>n &gt;&gt; k</code> rounds toward negative infinity, so it differs from division by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>k</mi></msup><annotation encoding="application/x-tex">2^{k}</annotation></semantics></math> for negative <code>n</code> (see the shift facts above). <strong>XOR swap:</strong> it works for two <em>different</em> variables. If both names refer to the same variable, for example when swapping <code>a[i]</code> with <code>a[j]</code> and <code>i == j</code>, the value becomes <code>0</code>. A temporary variable is clearer and safe.</p>
+</aside>
+<h3 id="complete-example-program">Complete Example Program</h3>
+<p>Listing 4.7 applies every operator of this section. The comments give the bit patterns, so you can check each result against the figures above; type the program in, run it, and compare with Listing 4.8.</p>
+<figure class="code java"><div class="code-cap">Listing 4.7: Bitwise Operators in Action</div><button class="copy" type="button">Copy</button><pre><code>public class BitwiseDemo {
+    public static void main(String[] args) {
+        int a = 12, b = 10;                // a = 1100, b = 1010
+        System.out.println(&quot;--- Bitwise logical ---&quot;);
+        System.out.println(&quot;a &amp; b = &quot; + (a &amp; b));   // 1000
+        System.out.println(&quot;a | b = &quot; + (a | b));   // 1110
+        System.out.println(&quot;a ^ b = &quot; + (a ^ b));   // 0110
+        System.out.println(&quot;~a    = &quot; + (~a));      // ...11110011
+
+        System.out.println(&quot;--- Shifts ---&quot;);
+        int x = 13;                        // 00001101
+        System.out.println(&quot;x  2 = &quot; + (x  2)); // 00110100
+        System.out.println(&quot;x  2 = &quot; + (x  2)); // 00000011
+        int n = -16;
+        System.out.println(&quot;n  2  = &quot; + (n  2));
+        System.out.println(&quot;n &gt; 2 = &quot; + (n &gt; 2));
+
+        System.out.println(&quot;--- Flags with masks ---&quot;);
+        final int READ = 1, WRITE = 2, EXEC = 4;    // final: never change
+        int perm = 0;
+        perm |= READ;                      // set a bit:    001
+        perm |= WRITE;                     //               011
+        System.out.println(&quot;after set    : &quot; + perm);
+        System.out.println(&quot;can write?     &quot; + ((perm &amp; WRITE) != 0));
+        perm &amp;= ~WRITE;                    // clear a bit:  001
+        System.out.println(&quot;after clear  : &quot; + perm);
+        perm ^= EXEC;                      // toggle a bit: 101
+        System.out.println(&quot;after toggle : &quot; + perm);
+
+        System.out.println(&quot;--- Handy tricks ---&quot;);
+        int k = 37;
+        System.out.println(&quot;k &amp; 1  = &quot; + (k &amp; 1) + &quot;  (1 means odd)&quot;);
+        System.out.println(&quot;k  3 = &quot; + (k  3) + &quot;  (k * 8)&quot;);
+        System.out.println(&quot;k  2 = &quot; + (k  2) + &quot;  (k / 4)&quot;);
+        int p = 5, q = 9;
+        p ^= q;
+        q ^= p;
+        p ^= q;                            // swap without a temp variable
+        System.out.println(&quot;after swap: p = &quot; + p + &quot;, q = &quot; + q);
+    }
+}</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output of <code>BitwiseDemo</code></div><button class="copy" type="button">Copy</button><pre><code>--- Bitwise logical ---
+a &amp; b = 8
+a | b = 14
+a ^ b = 6
+~a    = -13
+--- Shifts ---
+x  2 = 52
+x  2 = 3
+n  2  = -4
+n &gt; 2 = 1073741820
+--- Flags with masks ---
+after set    : 3
+can write?     true
+after clear  : 1
+after toggle : 5
+--- Handy tricks ---
+k &amp; 1  = 1  (1 means odd)
+k  3 = 296  (k * 8)
+k  2 = 9  (k / 4)
+after swap: p = 9, q = 5</code></pre></figure>
+<p>Notice that <code>  a</code> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">-13</annotation></semantics></math>: inverting every bit of 12 also turns on the sign bit (see “Bits, Bytes and Negative Numbers above). And <code>n &gt;&gt;&gt; 2</code> is <code>1073741820</code>, because <code>n</code> is a full 32-bit <code>int</code> and zeros are shifted in from the left.</p>
+<div class="ad ad-content ad-preview"><span>Advertisement</span></div><nav class="pager"><a class="prev" href="04.html">&larr; Assignment Operators</a><a class="next" href="06.html">The Ternary (Conditional) Operator &rarr;</a></nav>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

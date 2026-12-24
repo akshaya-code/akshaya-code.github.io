@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens and Lexical Analysis - Chapter 1</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+<script>
+  // apply the saved theme before the page is drawn, to avoid a flash
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the chapter menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">Programming in Java</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark mode">Dark</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapters">
+    <a class="home-link" href="../index.html">Home</a>
+    <ol class="chapters"><li><details open><summary>1. Java Fundamentals</summary><ol><li><a href="../ch01/index.html">Your First Java Program</a></li><li><a href="../ch01/01.html" aria-current="page">Tokens and Lexical Analysis</a></li><li><a href="../ch01/02.html">Keywords in Java</a></li><li><a href="../ch01/03.html">Whitespace and Formatting</a></li><li><a href="../ch01/04.html">Escape Sequences</a></li><li><a href="../ch01/05.html">Primitive Data Types</a></li><li><a href="../ch01/06.html">Variable Declarations, Scoping, and Lifetimes</a></li><li><a href="../ch01/07.html">Exam-Style Questions</a></li><li><a href="../ch01/08.html">Further Reading</a></li></ol></details></li><li><details><summary>2. Identifiers and Input Handling with Scanner</summary><ol><li><a href="../ch02/index.html">Rules for Forming Identifiers</a></li><li><a href="../ch02/01.html">The Scanner Class</a></li><li><a href="../ch02/02.html">Scanner Method Summary</a></li><li><a href="../ch02/03.html">Exam-Style Questions</a></li><li><a href="../ch02/04.html">Further Reading</a></li></ol></details></li><li><details><summary>3. Type Conversion, Casting, and Integer Overflow</summary><ol><li><a href="../ch03/index.html">Overview</a></li><li><a href="../ch03/01.html">Widening Primitive Conversions</a></li><li><a href="../ch03/02.html">Narrowing Primitive Conversions</a></li><li><a href="../ch03/03.html">Integral Overflow and Wrapping</a></li><li><a href="../ch03/04.html">Numeric Promotion in Expressions</a></li><li><a href="../ch03/05.html">Two Practical Follow-Ups</a></li><li><a href="../ch03/06.html">Common Mistakes to Avoid</a></li><li><a href="../ch03/07.html">Putting It Together</a></li><li><a href="../ch03/08.html">Summary</a></li><li><a href="../ch03/09.html">Exam-Style Questions</a></li><li><a href="../ch03/10.html">Further Reading</a></li></ol></details></li><li><details><summary>4. Operators in Java</summary><ol><li><a href="../ch04/index.html">The Operators We Cover</a></li><li><a href="../ch04/01.html">Arithmetic Operators</a></li><li><a href="../ch04/02.html">Relational Operators</a></li><li><a href="../ch04/03.html">Boolean Logical Operators</a></li><li><a href="../ch04/04.html">Assignment Operators</a></li><li><a href="../ch04/05.html">Bitwise and Shift Operators</a></li><li><a href="../ch04/06.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch04/07.html">Operator Precedence</a></li><li><a href="../ch04/08.html">Practice Questions</a></li><li><a href="../ch04/09.html">Exam-Style Questions</a></li><li><a href="../ch04/10.html">Further Reading</a></li></ol></details></li><li><details><summary>5. Control Statements and Selection</summary><ol><li><a href="../ch05/index.html">Introduction to Control Statements</a></li><li><a href="../ch05/01.html">The Simple if</a></li><li><a href="../ch05/02.html">if–else</a></li><li><a href="../ch05/03.html">The if–else–if Ladder</a></li><li><a href="../ch05/04.html">Nested if</a></li><li><a href="../ch05/05.html">The Grading Program in Other Forms</a></li><li><a href="../ch05/06.html">Logical Operators in Conditions</a></li><li><a href="../ch05/07.html">The Ternary (Conditional) Operator</a></li><li><a href="../ch05/08.html">The switch Statement</a></li><li><a href="../ch05/09.html">Complete Sample Program: Simple Calculator</a></li><li><a href="../ch05/10.html">if–else vs. switch: When to Use Which</a></li><li><a href="../ch05/11.html">Common Mistakes</a></li><li><a href="../ch05/12.html">Summary</a></li><li><a href="../ch05/13.html">Exam-Style Questions</a></li><li><a href="../ch05/14.html">Further Reading</a></li></ol></details></li><li><details><summary>6. Loops in Java</summary><ol><li><a href="../ch06/index.html">Introduction to Loops</a></li><li><a href="../ch06/01.html">The while Loop</a></li><li><a href="../ch06/02.html">The do-while Loop</a></li><li><a href="../ch06/03.html">The for Loop</a></li><li><a href="../ch06/04.html">Enhanced for Loop</a></li><li><a href="../ch06/05.html">Infinite, Indefinite, and Sentinel-Controlled Loops</a></li><li><a href="../ch06/06.html">Nested Loops</a></li><li><a href="../ch06/07.html">Jump Statements in Loops</a></li><li><a href="../ch06/08.html">Classic Loop Programs</a></li><li><a href="../ch06/09.html">Choosing the Right Loop</a></li><li><a href="../ch06/10.html">Common Loop Errors</a></li><li><a href="../ch06/11.html">Chapter Summary</a></li><li><a href="../ch06/12.html">Review Questions</a></li><li><a href="../ch06/13.html">Exam-Style Questions</a></li><li><a href="../ch06/14.html">Further Reading</a></li></ol></details></li><li><details><summary>7. Methods in Java</summary><ol><li><a href="../ch07/index.html">Introduction to Methods</a></li><li><a href="../ch07/01.html">General Syntax of a Method</a></li><li><a href="../ch07/02.html">Classification Based on Arguments and Return Values</a></li><li><a href="../ch07/03.html">Method Declaration, Definition, and Calling</a></li><li><a href="../ch07/04.html">Parameters and Arguments</a></li><li><a href="../ch07/05.html">Static Methods</a></li><li><a href="../ch07/06.html">The return Statement</a></li><li><a href="../ch07/07.html">Method Overloading</a></li><li><a href="../ch07/08.html">Method Overloading and Type Promotion</a></li><li><a href="../ch07/09.html">Variable-Length Arguments (Varargs)</a></li><li><a href="../ch07/10.html">Recursion (Optional)</a></li><li><a href="../ch07/11.html">Methods and Arrays</a></li><li><a href="../ch07/12.html">Pass by Value in Java</a></li><li><a href="../ch07/13.html">Scope of Variables in Methods</a></li><li><a href="../ch07/14.html">The main() Method in Java 17</a></li><li><a href="../ch07/15.html">Practice Programs</a></li><li><a href="../ch07/16.html">Quick Revision</a></li><li><a href="../ch07/17.html">Review Questions</a></li><li><a href="../ch07/18.html">Exam-Style Questions</a></li><li><a href="../ch07/19.html">Further Reading</a></li></ol></details></li><li><details><summary>8. The Math Class in Java</summary><ol><li><a href="../ch08/index.html">Introduction to the Math Class</a></li><li><a href="../ch08/01.html">Mathematical Constants</a></li><li><a href="../ch08/02.html">Absolute Value, Minimum, and Maximum</a></li><li><a href="../ch08/03.html">Rounding Methods</a></li><li><a href="../ch08/04.html">Power and Root Methods</a></li><li><a href="../ch08/05.html">Exponential and Logarithmic Methods</a></li><li><a href="../ch08/06.html">Trigonometric Methods</a></li><li><a href="../ch08/07.html">Hyperbolic Methods</a></li><li><a href="../ch08/08.html">Random Number Generation</a></li><li><a href="../ch08/09.html">Other Useful Mathematical Methods</a></li><li><a href="../ch08/10.html">Integer Division, Remainders and Overflow</a></li><li><a href="../ch08/11.html">Applications of the Math Class</a></li><li><a href="../ch08/12.html">Important Notes and Common Mistakes</a></li><li><a href="../ch08/13.html">Chapter Summary</a></li><li><a href="../ch08/14.html">Review Questions</a></li><li><a href="../ch08/15.html">Exam-Style Questions</a></li><li><a href="../ch08/16.html">Further Reading</a></li></ol></details></li><li><details><summary>9. One-Dimensional Arrays in Java</summary><ol><li><a href="../ch09/index.html">Introduction to Arrays</a></li><li><a href="../ch09/01.html">Declaring and Creating Arrays</a></li><li><a href="../ch09/02.html">Initializing an Array</a></li><li><a href="../ch09/03.html">Accessing, Updating, and Traversing Arrays</a></li><li><a href="../ch09/04.html">Passing Arrays to Methods and Returning Arrays</a></li><li><a href="../ch09/05.html">Basic Array Processing</a></li><li><a href="../ch09/06.html">Swapping, Reversing, Shifting, and Rotating</a></li><li><a href="../ch09/07.html">Insertion and Deletion</a></li><li><a href="../ch09/08.html">Searching Arrays</a></li><li><a href="../ch09/09.html">Sorting Arrays</a></li><li><a href="../ch09/10.html">Copying, Comparing, and Extracting Arrays</a></li><li><a href="../ch09/11.html">Concatenation and Merging</a></li><li><a href="../ch09/12.html">Additional Array Problems</a></li><li><a href="../ch09/13.html">Common Mistakes</a></li><li><a href="../ch09/14.html">Chapter Summary</a></li><li><a href="../ch09/15.html">Review Questions</a></li><li><a href="../ch09/16.html">Exam-Style Questions</a></li><li><a href="../ch09/17.html">Further Reading</a></li></ol></details></li><li><details><summary>10. Two-Dimensional Arrays in Java</summary><ol><li><a href="../ch10/index.html">Introduction</a></li><li><a href="../ch10/01.html">Declaring and Creating a 2D Array</a></li><li><a href="../ch10/02.html">Initializing 2D Arrays</a></li><li><a href="../ch10/03.html">Accessing Elements and Dimensions</a></li><li><a href="../ch10/04.html">Traversing a 2D Array</a></li><li><a href="../ch10/05.html">Jagged Arrays</a></li><li><a href="../ch10/06.html">Common Matrix Operations</a></li><li><a href="../ch10/07.html">Passing and Returning 2D Arrays</a></li><li><a href="../ch10/08.html">Printing, Comparing, Copying and Sorting</a></li><li><a href="../ch10/09.html">The Shared-Row Problem</a></li><li><a href="../ch10/10.html">Case Study: Tic-Tac-Toe Board</a></li><li><a href="../ch10/11.html">Common Mistakes</a></li><li><a href="../ch10/12.html">Chapter Summary</a></li><li><a href="../ch10/13.html">Quick Check</a></li><li><a href="../ch10/14.html">Practice Problems</a></li><li><a href="../ch10/15.html">Exam-Style Questions</a></li><li><a href="../ch10/16.html">Further Reading</a></li></ol></details></li><li><details><summary>11. Strings and Characters in Java</summary><ol><li><a href="../ch11/index.html">Introduction to Strings</a></li><li><a href="../ch11/01.html">Immutability and the String Pool</a></li><li><a href="../ch11/02.html">Length, Characters and Indexes</a></li><li><a href="../ch11/03.html">Combining Strings</a></li><li><a href="../ch11/04.html">Comparing Strings</a></li><li><a href="../ch11/05.html">Extracting Substrings</a></li><li><a href="../ch11/06.html">Finding Characters and Substrings</a></li><li><a href="../ch11/07.html">Converting, Replacing and Splitting</a></li><li><a href="../ch11/08.html">Strings, Arrays and Numbers</a></li><li><a href="../ch11/09.html">The Character Class</a></li><li><a href="../ch11/10.html">Case Study: Palindromes</a></li><li><a href="../ch11/11.html">Case Study: Hexadecimal to Decimal</a></li><li><a href="../ch11/12.html">Command-Line Arguments</a></li><li><a href="../ch11/13.html">Quick Reference: Common String Methods</a></li><li><a href="../ch11/14.html">Common Mistakes</a></li><li><a href="../ch11/15.html">Chapter Summary</a></li><li><a href="../ch11/16.html">Quick Check</a></li><li><a href="../ch11/17.html">Practice Problems</a></li><li><a href="../ch11/18.html">Exam-Style Questions</a></li><li><a href="../ch11/19.html">Further Reading</a></li></ol></details></li></ol>
+    <div class="ad ad-sidebar ad-preview"><span>Advertisement</span></div>
+  </nav>
+  <div class="scrim" hidden></div>
+  <main class="content">
+    <p class="crumb">Chapter 1 &middot; Java Fundamentals</p><h2 id="tokens-and-lexical-analysis">Tokens and Lexical Analysis</h2>
+<p>A <strong>token</strong> is the smallest unit of source code that the compiler’s lexical analyzer (lexer) recognizes before parsing begins. Whitespace and comments are <em>not</em> tokens: the JLS treats them as input elements that separate tokens and are then discarded. The characters that make up a token in the source text are called its <em>lexeme</em>.</p>
+<h3 id="the-five-token-categories">The Five Token Categories</h3>
+<p>Java classifies all tokens into five groups, as summarized in Table 1.1.</p>
+<div class="table-wrap"><table>
+<caption>Table 1.1: The Five Token Types in Java</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Token Type</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+<th style="text-align: left;"><strong>Examples</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Keywords</strong></td>
+<td style="text-align: left;">Reserved words with language-defined meaning</td>
+<td style="text-align: left;"><code>int</code>, <code>class</code>, <code>public</code>, <code>static</code>, <code>if</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Identifiers</strong></td>
+<td style="text-align: left;">Programmer-defined names for classes, variables, methods</td>
+<td style="text-align: left;"><code>MyClass</code>, <code>main</code>, <code>totalCount</code>, <code>appName</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Literals</strong></td>
+<td style="text-align: left;">Fixed values written directly into source code</td>
+<td style="text-align: left;"><code>100</code>, <code>3.14f</code>, <code>’A’</code>, <code>"Hello"</code>, <code>true</code>, <code>null</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Operators</strong></td>
+<td style="text-align: left;">Symbols performing arithmetic, logic, or assignment</td>
+<td style="text-align: left;"><code>+</code>, <code>-</code>, <code>=</code>, <code>==</code>, <code>&amp;&amp;</code>, <code>++</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Separators</strong></td>
+<td style="text-align: left;">Punctuation symbols structuring program layout</td>
+<td style="text-align: left;"><code>(</code>, <code>)</code>, <code>{</code>, <code>}</code>, <code>[</code>, <code>]</code>, <code>;</code>, <code>,</code>, <code>.</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tokenizing-an-expression">Tokenizing an Expression</h3>
+<p>Consider the assignment statement <code>int total = 25 + count;</code>. Table 1.2 shows the breakdown produced during lexical analysis.</p>
+<div class="table-wrap"><table>
+<caption>Table 1.2: Lexical Token Breakdown for <code>int total = 25 + count;</code></caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Lexeme</strong></th>
+<th style="text-align: left;"><strong>Token Category</strong></th>
+<th style="text-align: left;"><strong>Notes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Keyword</td>
+<td style="text-align: left;">Primitive data type token</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>total</code></td>
+<td style="text-align: left;">Identifier</td>
+<td style="text-align: left;">User-defined variable name</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>=</code></td>
+<td style="text-align: left;">Operator</td>
+<td style="text-align: left;">Assignment operator</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>25</code></td>
+<td style="text-align: left;">Literal</td>
+<td style="text-align: left;">Integer constant literal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>+</code></td>
+<td style="text-align: left;">Operator</td>
+<td style="text-align: left;">Addition operator</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>count</code></td>
+<td style="text-align: left;">Identifier</td>
+<td style="text-align: left;">User-defined variable name</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>;</code></td>
+<td style="text-align: left;">Separator</td>
+<td style="text-align: left;">Statement termination punctuation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="compilation-pipeline-lexer-rules">Compilation Pipeline &amp; Lexer Rules</h3>
+<p>Conceptually, the Java compiler (<code>javac</code>) processes source code through four front-end stages:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mtext mathvariant="normal">Source Code</mtext></mtd><mtd columnalign="left" style="text-align: left"><mover><mo>→</mo><mtext mathvariant="normal">lexical analysis</mtext></mover><mtext mathvariant="normal">Tokens</mtext><mover><mo>→</mo><mtext mathvariant="normal">parsing</mtext></mover><mtext mathvariant="normal">AST</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mover><mo>→</mo><mtext mathvariant="normal">semantic analysis</mtext></mover><mtext mathvariant="normal">Annotated AST</mtext><mover><mo>→</mo><mtext mathvariant="normal">code generation</mtext></mover><mtext mathvariant="normal">Bytecode (.class)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\text{Source Code} &amp;\xrightarrow{\text{lexical analysis}} \text{Tokens} \xrightarrow{\text{parsing}} \text{AST} \\
+&amp;\xrightarrow{\text{semantic analysis}} \text{Annotated AST} \xrightarrow{\text{code generation}} \text{Bytecode (.class)}
+\end{aligned}</annotation></semantics></math></p>
+<ul>
+<li><p><strong>Lexical Pattern Matching:</strong> The lexer matches characters into tokens using patterns that can be described by regular expressions (finite automata). In simplified form, an identifier matches <code>[a-zA-Z_$][a-zA-Z0-9_$]*</code> and a decimal integer literal matches <code>[0-9]+</code>. Real Java is more liberal: identifiers may contain Unicode letters, and integer literals may also be hexadecimal, octal or binary, contain underscores, and end in <code>L</code>.</p></li>
+<li><p><strong>Maximal Munch Rule:</strong> The lexer always consumes the longest possible sequence of characters that forms a valid token. For example, <code>&lt;=</code> is tokenized as a single relational operator (<code>&lt;=</code>), rather than <code>&lt;</code> followed by <code>=</code>.</p></li>
+<li><p><strong>Grammar vs. Formatting:</strong> Formatting does not affect token boundaries unless whitespace separates adjacent tokens that would otherwise merge (e.g., <code>inta</code> vs. <code>int a</code>). An expression like <code>a+b</code> tokenizes cleanly into three tokens (<code>a</code>, <code>+</code>, <code>b</code>) without requiring surrounding spaces.</p></li>
+</ul>
+<h3 id="worked-tokenization-walkthrough">Worked Tokenization Walkthrough</h3>
+<p>Listing 1.2 provides a complete Java class used to demonstrate precise token counting.</p>
+<figure class="code java"><div class="code-cap">Listing 1.2: Simple Addition Program for Token Analysis</div><button class="copy" type="button">Copy</button><pre><code>public class Add {
+    public static void main(String[] args) {
+        int a = 10;
+        int b = 20;
+        int c = a + b;
+        System.out.println(c);
+    }
+}</code></pre></figure>
+<p><strong>Comprehensive Token Categorization (43 Tokens Total):</strong></p>
+<ul>
+<li><p><strong>Keywords (8):</strong> <code>public</code>, <code>class</code>, <code>public</code>, <code>static</code>, <code>void</code>, <code>int</code>, <code>int</code>, <code>int</code>.</p></li>
+<li><p><strong>Identifiers (13):</strong> <code>Add</code>, <code>main</code>, <code>String</code>, <code>args</code>, <code>a</code>, <code>b</code>, <code>c</code>, <code>a</code>, <code>b</code>, <code>System</code>, <code>out</code>, <code>println</code>, <code>c</code>.</p></li>
+<li><p><strong>Literals (2):</strong> <code>10</code>, <code>20</code>.</p></li>
+<li><p><strong>Operators (4):</strong> <code>=</code> (line 3), <code>=</code> (line 4), <code>=</code> (line 5), <code>+</code> (line 5).</p></li>
+<li><p><strong>Separators (16):</strong> <code>{</code> (line 1), <code>(</code>, <code>[</code>, <code>]</code>, <code>)</code>, <code>{</code> (line 2), <code>;</code> (line 3), <code>;</code> (line 4), <code>;</code> (line 5), <code>.</code>, <code>.</code>, <code>(</code>, <code>)</code>, <code>;</code> (line 6), <code>}</code> (line 7), <code>}</code> (line 8).</p></li>
+</ul>
+<div class="ad ad-content ad-preview"><span>Advertisement</span></div><nav class="pager"><a class="prev" href="index.html">&larr; Your First Java Program</a><a class="next" href="02.html">Keywords in Java &rarr;</a></nav>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
