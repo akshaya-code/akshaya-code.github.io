@@ -135,3 +135,13 @@ a.zoom { display: block; cursor: zoom-in; }
 .ad-sidebar.ad-preview { min-height: 250px; }
 @media (min-width: 960px) { .ad-sidebar { display: block; } .ad-sidebar.ad-preview { display: flex; } }
 @media print { .ad { display: none; } }
+
+/* site footer and information pages */
+.site-footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-bottom: .6rem; }
+.site-footer nav a { font-weight: 600; }
+.site-footer p { margin: 0; line-height: 1.5; }
+.muted { color: var(--muted); font-size: .9rem; }
+.contact-card { font-size: 1.1rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--code-bg); overflow-wrap: anywhere; }
+.licence { font-size: .72rem; white-space: pre-wrap; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: .7rem .8rem; }
+.typed { color: var(--accent); font-weight: 700; }
