@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regular Expressions - Chapter 15 - Python Programming</title>
+<link rel="canonical" href="https://learnconcepts.in/python/ch15/">
+<meta name="description" content="Much of the data a program receives is messy text: a notice with phone numbers and dates buried in sentences, a form where people type their PIN code...">
+<link rel="stylesheet" href="../assets/style.css">
+
+<script>
+  // apply the saved theme before the page is drawn, to avoid a flash
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the chapter menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">Python Programming</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark mode">Dark</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapters">
+    <a class="home-link" href="../index.html">Book home</a>
+    <a class="home-link" href="../preface.html">Preface</a>
+    <a class="home-link" href="../../index.html">All books on Learn Concepts</a>
+    <ol class="chapters"><li class="part">Part I: Python Fundamentals</li><li><details><summary>0. Getting Started: Installing Python</summary><ol><li><a href="../ch00/index.html">What You Are Installing</a></li><li><a href="../ch00/01.html">Installing Python on Windows</a></li><li><a href="../ch00/02.html">Installing Python on Ubuntu Linux</a></li><li><a href="../ch00/03.html">Talking to Python: Interactive Mode</a></li><li><a href="../ch00/04.html">Writing a Program in a File: Script Mode</a></li><li><a href="../ch00/05.html">IDLE: Python’s Own Editor</a></li><li><a href="../ch00/06.html">Other Editors You May Meet</a></li><li><a href="../ch00/07.html">When Things Go Wrong</a></li><li><a href="../ch00/08.html">Working Without a Computer of Your Own (Optional)</a></li><li><a href="../ch00/09.html">Chapter Summary</a></li><li><a href="../ch00/10.html">Quick Check</a></li><li><a href="../ch00/11.html">Practice Problems</a></li><li><a href="../ch00/12.html">Exam-Style Questions</a></li><li><a href="../ch00/13.html">Further Reading</a></li></ol></details></li><li><details><summary>1. Introduction to Python</summary><ol><li><a href="../ch01/index.html">What Is Python?</a></li><li><a href="../ch01/01.html">A Short History</a></li><li><a href="../ch01/02.html">Features of Python</a></li><li><a href="../ch01/03.html">Where Python Is Used</a></li><li><a href="../ch01/04.html">The Python Interpreter</a></li><li><a href="../ch01/05.html">Interactive Mode and Script Mode</a></li><li><a href="../ch01/06.html">The Structure of a Python Program</a></li><li><a href="../ch01/07.html">How a Python Program Is Executed</a></li><li><a href="../ch01/08.html">Common Misconceptions</a></li><li><a href="../ch01/09.html">Chapter Summary</a></li><li><a href="../ch01/10.html">Quick Check</a></li><li><a href="../ch01/11.html">Practice Problems</a></li><li><a href="../ch01/12.html">Exam-Style Questions</a></li><li><a href="../ch01/13.html">Further Reading</a></li></ol></details></li><li><details><summary>2. Python Fundamentals</summary><ol><li><a href="../ch02/index.html">The Character Set</a></li><li><a href="../ch02/01.html">Tokens</a></li><li><a href="../ch02/02.html">Keywords</a></li><li><a href="../ch02/03.html">Identifiers</a></li><li><a href="../ch02/04.html">Variables and Assignment</a></li><li><a href="../ch02/05.html">Comments</a></li><li><a href="../ch02/06.html">Indentation and Statements</a></li><li><a href="../ch02/07.html">Literals and Constants</a></li><li><a href="../ch02/08.html">Output with print()</a></li><li><a href="../ch02/09.html">Input with input()</a></li><li><a href="../ch02/10.html">Type Conversion</a></li><li><a href="../ch02/11.html">Putting It Together</a></li><li><a href="../ch02/12.html">Common Mistakes</a></li><li><a href="../ch02/13.html">Chapter Summary</a></li><li><a href="../ch02/14.html">Quick Check</a></li><li><a href="../ch02/15.html">Practice Problems</a></li><li><a href="../ch02/16.html">Exam-Style Questions</a></li><li><a href="../ch02/17.html">Further Reading</a></li></ol></details></li><li><details><summary>3. Data Types and Operators</summary><ol><li><a href="../ch03/index.html">Data Types</a></li><li><a href="../ch03/01.html">Operators and Expressions</a></li><li><a href="../ch03/02.html">Arithmetic Operators</a></li><li><a href="../ch03/03.html">Relational Operators</a></li><li><a href="../ch03/04.html">Logical Operators</a></li><li><a href="../ch03/05.html">Assignment Operators</a></li><li><a href="../ch03/06.html">Bitwise Operators</a></li><li><a href="../ch03/07.html">Membership Operators</a></li><li><a href="../ch03/08.html">Identity Operators</a></li><li><a href="../ch03/09.html">Precedence and Associativity</a></li><li><a href="../ch03/10.html">Programs Using Operators</a></li><li><a href="../ch03/11.html">Common Mistakes</a></li><li><a href="../ch03/12.html">Chapter Summary</a></li><li><a href="../ch03/13.html">Quick Check</a></li><li><a href="../ch03/14.html">Practice Problems</a></li><li><a href="../ch03/15.html">Exam-Style Questions</a></li><li><a href="../ch03/16.html">Further Reading</a></li></ol></details></li><li><details><summary>4. Making Decisions</summary><ol><li><a href="../ch04/index.html">The if Statement</a></li><li><a href="../ch04/01.html">The if-else Statement</a></li><li><a href="../ch04/02.html">The if-elif-else Ladder</a></li><li><a href="../ch04/03.html">Nested Conditions</a></li><li><a href="../ch04/04.html">What Counts as True</a></li><li><a href="../ch04/05.html">The Conditional Expression</a></li><li><a href="../ch04/06.html">The match Statement (Optional)</a></li><li><a href="../ch04/07.html">Common Mistakes</a></li><li><a href="../ch04/08.html">Chapter Summary</a></li><li><a href="../ch04/09.html">Quick Check</a></li><li><a href="../ch04/10.html">Practice Problems</a></li><li><a href="../ch04/11.html">Exam-Style Questions</a></li><li><a href="../ch04/12.html">Further Reading</a></li></ol></details></li><li><details><summary>5. Loops</summary><ol><li><a href="../ch05/index.html">The while Loop</a></li><li><a href="../ch05/01.html">The for Loop</a></li><li><a href="../ch05/02.html">Choosing Between while and for</a></li><li><a href="../ch05/03.html">Nested Loops</a></li><li><a href="../ch05/04.html">break: Leaving a Loop Early</a></li><li><a href="../ch05/05.html">continue: Skipping to the Next Iteration</a></li><li><a href="../ch05/06.html">pass: Doing Nothing</a></li><li><a href="../ch05/07.html">The else Clause of a Loop</a></li><li><a href="../ch05/08.html">Putting It Together</a></li><li><a href="../ch05/09.html">Common Mistakes</a></li><li><a href="../ch05/10.html">Chapter Summary</a></li><li><a href="../ch05/11.html">Quick Check</a></li><li><a href="../ch05/12.html">Practice Problems</a></li><li><a href="../ch05/13.html">Exam-Style Questions</a></li><li><a href="../ch05/14.html">Further Reading</a></li></ol></details></li><li class="part">Part II: Strings, Collections and Functions</li><li><details><summary>6. Strings</summary><ol><li><a href="../ch06/index.html">A String Is a Sequence of Characters</a></li><li><a href="../ch06/01.html">Strings Cannot Be Changed</a></li><li><a href="../ch06/02.html">Operations on Strings</a></li><li><a href="../ch06/03.html">Going Through a String</a></li><li><a href="../ch06/04.html">String Methods</a></li><li><a href="../ch06/05.html">Formatting Output</a></li><li><a href="../ch06/06.html">Raw Strings</a></li><li><a href="../ch06/07.html">Putting It Together</a></li><li><a href="../ch06/08.html">Common Mistakes</a></li><li><a href="../ch06/09.html">Chapter Summary</a></li><li><a href="../ch06/10.html">Quick Check</a></li><li><a href="../ch06/11.html">Practice Problems</a></li><li><a href="../ch06/12.html">Exam-Style Questions</a></li><li><a href="../ch06/13.html">Further Reading</a></li></ol></details></li><li><details><summary>7. Lists and Tuples</summary><ol><li><a href="../ch07/index.html">Creating and Reading Lists</a></li><li><a href="../ch07/01.html">Lists Can Be Changed</a></li><li><a href="../ch07/02.html">Operations and Built-in Functions</a></li><li><a href="../ch07/03.html">Going Through a List</a></li><li><a href="../ch07/04.html">List Methods</a></li><li><a href="../ch07/05.html">Aliasing and Copying</a></li><li><a href="../ch07/06.html">Lists of Lists</a></li><li><a href="../ch07/07.html">List Comprehensions</a></li><li><a href="../ch07/08.html">Tuples</a></li><li><a href="../ch07/09.html">Putting It Together</a></li><li><a href="../ch07/10.html">Common Mistakes</a></li><li><a href="../ch07/11.html">Chapter Summary</a></li><li><a href="../ch07/12.html">Quick Check</a></li><li><a href="../ch07/13.html">Practice Problems</a></li><li><a href="../ch07/14.html">Exam-Style Questions</a></li><li><a href="../ch07/15.html">Further Reading</a></li></ol></details></li><li><details><summary>8. Dictionaries and Sets</summary><ol><li><a href="../ch08/index.html">Creating and Using Dictionaries</a></li><li><a href="../ch08/01.html">Going Through a Dictionary</a></li><li><a href="../ch08/02.html">Dictionary Methods</a></li><li><a href="../ch08/03.html">Counting with a Dictionary</a></li><li><a href="../ch08/04.html">Nesting Dictionaries and Lists</a></li><li><a href="../ch08/05.html">What Can Be a Key?</a></li><li><a href="../ch08/06.html">Dictionary Comprehensions</a></li><li><a href="../ch08/07.html">Sets</a></li><li><a href="../ch08/08.html">Choosing the Right Collection</a></li><li><a href="../ch08/09.html">Putting It Together</a></li><li><a href="../ch08/10.html">Common Mistakes</a></li><li><a href="../ch08/11.html">Chapter Summary</a></li><li><a href="../ch08/12.html">Quick Check</a></li><li><a href="../ch08/13.html">Practice Problems</a></li><li><a href="../ch08/14.html">Exam-Style Questions</a></li><li><a href="../ch08/15.html">Further Reading</a></li></ol></details></li><li><details><summary>9. Functions</summary><ol><li><a href="../ch09/index.html">Defining and Calling a Function</a></li><li><a href="../ch09/01.html">Parameters and Return Values</a></li><li><a href="../ch09/02.html">Kinds of Arguments</a></li><li><a href="../ch09/03.html">Scope: Where a Name Can Be Seen</a></li><li><a href="../ch09/04.html">Passing Mutable Objects</a></li><li><a href="../ch09/05.html">Documenting Functions</a></li><li><a href="../ch09/06.html">Functions as Values</a></li><li><a href="../ch09/07.html">Recursion</a></li><li><a href="../ch09/08.html">Useful Built-in Functions</a></li><li><a href="../ch09/09.html">Organising a Program into Functions</a></li><li><a href="../ch09/10.html">Putting It Together</a></li><li><a href="../ch09/11.html">Common Mistakes</a></li><li><a href="../ch09/12.html">Chapter Summary</a></li><li><a href="../ch09/13.html">Quick Check</a></li><li><a href="../ch09/14.html">Practice Problems</a></li><li><a href="../ch09/15.html">Exam-Style Questions</a></li><li><a href="../ch09/16.html">Further Reading</a></li></ol></details></li><li class="part">Part III: Objects, Errors and Modules</li><li><details><summary>10. Classes and Objects</summary><ol><li><a href="../ch10/index.html">Classes and Objects</a></li><li><a href="../ch10/01.html">The Constructor and Methods</a></li><li><a href="../ch10/02.html">A Fuller Example: A Bank Account</a></li><li><a href="../ch10/03.html">Class Attributes and Instance Attributes</a></li><li><a href="../ch10/04.html">Everything Is an Object</a></li><li><a href="../ch10/05.html">Special Methods</a></li><li><a href="../ch10/06.html">Designing with Classes</a></li><li><a href="../ch10/07.html">Data Classes</a></li><li><a href="../ch10/08.html">Common Mistakes</a></li><li><a href="../ch10/09.html">Chapter Summary</a></li><li><a href="../ch10/10.html">Quick Check</a></li><li><a href="../ch10/11.html">Practice Problems</a></li><li><a href="../ch10/12.html">Exam-Style Questions</a></li><li><a href="../ch10/13.html">Further Reading</a></li></ol></details></li><li><details><summary>11. Principles of Object-Oriented Programming</summary><ol><li><a href="../ch11/index.html">Inheritance</a></li><li><a href="../ch11/01.html">Polymorphism</a></li><li><a href="../ch11/02.html">Encapsulation</a></li><li><a href="../ch11/03.html">Abstraction</a></li><li><a href="../ch11/04.html">Class Methods and Static Methods</a></li><li><a href="../ch11/05.html">Putting It Together: A Payroll</a></li><li><a href="../ch11/06.html">Common Mistakes</a></li><li><a href="../ch11/07.html">Chapter Summary</a></li><li><a href="../ch11/08.html">Quick Check</a></li><li><a href="../ch11/09.html">Practice Problems</a></li><li><a href="../ch11/10.html">Exam-Style Questions</a></li><li><a href="../ch11/11.html">Further Reading</a></li></ol></details></li><li><details><summary>12. Exceptions</summary><ol><li><a href="../ch12/index.html">What Is an Exception?</a></li><li><a href="../ch12/01.html">Catching Exceptions: try and except</a></li><li><a href="../ch12/02.html">else and finally</a></li><li><a href="../ch12/03.html">Raising Exceptions</a></li><li><a href="../ch12/04.html">Defining Your Own Exceptions</a></li><li><a href="../ch12/05.html">Two Styles: LBYL and EAFP</a></li><li><a href="../ch12/06.html">Assertions</a></li><li><a href="../ch12/07.html">Putting It Together: Robust Marks Entry</a></li><li><a href="../ch12/08.html">Common Mistakes</a></li><li><a href="../ch12/09.html">Chapter Summary</a></li><li><a href="../ch12/10.html">Quick Check</a></li><li><a href="../ch12/11.html">Practice Problems</a></li><li><a href="../ch12/12.html">Exam-Style Questions</a></li><li><a href="../ch12/13.html">Further Reading</a></li></ol></details></li><li><details><summary>13. Modules, Iterators, Generators and Decorators</summary><ol><li><a href="../ch13/index.html">Modules and import</a></li><li><a href="../ch13/01.html">A Tour of the Standard Library</a></li><li><a href="../ch13/02.html">Writing Your Own Modules</a></li><li><a href="../ch13/03.html">Packages</a></li><li><a href="../ch13/04.html">Installing Packages with pip</a></li><li><a href="../ch13/05.html">Iterators</a></li><li><a href="../ch13/06.html">Generators</a></li><li><a href="../ch13/07.html">Decorators</a></li><li><a href="../ch13/08.html">Common Mistakes</a></li><li><a href="../ch13/09.html">Chapter Summary</a></li><li><a href="../ch13/10.html">Quick Check</a></li><li><a href="../ch13/11.html">Practice Problems</a></li><li><a href="../ch13/12.html">Exam-Style Questions</a></li><li><a href="../ch13/13.html">Further Reading</a></li></ol></details></li><li class="part">Part IV: Working with Data</li><li><details><summary>14. Files</summary><ol><li><a href="../ch14/index.html">Opening, Reading and Writing</a></li><li><a href="../ch14/01.html">Processing Text Files</a></li><li><a href="../ch14/02.html">When Files Go Wrong</a></li><li><a href="../ch14/03.html">CSV Files</a></li><li><a href="../ch14/04.html">JSON Files</a></li><li><a href="../ch14/05.html">Binary Files</a></li><li><a href="../ch14/06.html">Files and Folders with pathlib</a></li><li><a href="../ch14/07.html">Putting It Together: An Expense Diary</a></li><li><a href="../ch14/08.html">Common Mistakes</a></li><li><a href="../ch14/09.html">Chapter Summary</a></li><li><a href="../ch14/10.html">Quick Check</a></li><li><a href="../ch14/11.html">Practice Problems</a></li><li><a href="../ch14/12.html">Exam-Style Questions</a></li><li><a href="../ch14/13.html">Further Reading</a></li></ol></details></li><li><details open><summary>15. Regular Expressions and Data Processing</summary><ol><li><a href="../ch15/index.html" aria-current="page">Regular Expressions</a></li><li><a href="../ch15/01.html">The collections Module</a></li><li><a href="../ch15/02.html">itertools and functools</a></li><li><a href="../ch15/03.html">Putting It Together</a></li><li><a href="../ch15/04.html">Common Mistakes</a></li><li><a href="../ch15/05.html">Chapter Summary</a></li><li><a href="../ch15/06.html">Quick Check</a></li><li><a href="../ch15/07.html">Practice Problems</a></li><li><a href="../ch15/08.html">Exam-Style Questions</a></li><li><a href="../ch15/09.html">Further Reading</a></li></ol></details></li><li><details><summary>16. Databases with SQLite</summary><ol><li><a href="../ch16/index.html">Relational Databases in Brief</a></li><li><a href="../ch16/01.html">A First Database Program</a></li><li><a href="../ch16/02.html">Create, Read, Update, Delete</a></li><li><a href="../ch16/03.html">Never Build SQL from Strings</a></li><li><a href="../ch16/04.html">Asking Questions with SELECT</a></li><li><a href="../ch16/05.html">Several Tables and Joins</a></li><li><a href="../ch16/06.html">Transactions</a></li><li><a href="../ch16/07.html">Putting It Together</a></li><li><a href="../ch16/08.html">Common Mistakes</a></li><li><a href="../ch16/09.html">Chapter Summary</a></li><li><a href="../ch16/10.html">Quick Check</a></li><li><a href="../ch16/11.html">Practice Problems</a></li><li><a href="../ch16/12.html">Exam-Style Questions</a></li><li><a href="../ch16/13.html">Further Reading</a></li></ol></details></li><li><details><summary>17. Software Development Practice</summary><ol><li><a href="../ch17/index.html">The Software Development Life Cycle</a></li><li><a href="../ch17/01.html">Debugging</a></li><li><a href="../ch17/02.html">Testing</a></li><li><a href="../ch17/03.html">Logging</a></li><li><a href="../ch17/04.html">Writing Readable Code</a></li><li><a href="../ch17/05.html">Managing a Project</a></li><li><a href="../ch17/06.html">Common Mistakes</a></li><li><a href="../ch17/07.html">Chapter Summary</a></li><li><a href="../ch17/08.html">Quick Check</a></li><li><a href="../ch17/09.html">Practice Problems</a></li><li><a href="../ch17/10.html">Exam-Style Questions</a></li><li><a href="../ch17/11.html">Further Reading</a></li></ol></details></li><li class="part">Part V: Data Structures and Algorithms</li><li><details><summary>18. Algorithm Analysis and Recursion</summary><ol><li><a href="../ch18/index.html">What Is an Algorithm?</a></li><li><a href="../ch18/01.html">Measuring Efficiency</a></li><li><a href="../ch18/02.html">Big-O Notation</a></li><li><a href="../ch18/03.html">Thinking Recursively</a></li><li><a href="../ch18/04.html">Classic Recursive Problems</a></li><li><a href="../ch18/05.html">Recursion or Iteration?</a></li><li><a href="../ch18/06.html">Common Mistakes</a></li><li><a href="../ch18/07.html">Chapter Summary</a></li><li><a href="../ch18/08.html">Quick Check</a></li><li><a href="../ch18/09.html">Practice Problems</a></li><li><a href="../ch18/10.html">Exam-Style Questions</a></li><li><a href="../ch18/11.html">Further Reading</a></li></ol></details></li><li><details><summary>19. Searching and Sorting</summary><ol><li><a href="../ch19/index.html">Linear Search</a></li><li><a href="../ch19/01.html">Binary Search</a></li><li><a href="../ch19/02.html">Simple Sorting Algorithms</a></li><li><a href="../ch19/03.html">Divide and Conquer: Merge Sort</a></li><li><a href="../ch19/04.html">Quick Sort</a></li><li><a href="../ch19/05.html">Comparing the Algorithms</a></li><li><a href="../ch19/06.html">Common Mistakes</a></li><li><a href="../ch19/07.html">Chapter Summary</a></li><li><a href="../ch19/08.html">Quick Check</a></li><li><a href="../ch19/09.html">Practice Problems</a></li><li><a href="../ch19/10.html">Exam-Style Questions</a></li><li><a href="../ch19/11.html">Further Reading</a></li></ol></details></li><li><details><summary>20. Stacks and Queues</summary><ol><li><a href="../ch20/index.html">Abstract Data Types</a></li><li><a href="../ch20/01.html">Stacks</a></li><li><a href="../ch20/02.html">Arithmetic Expressions</a></li><li><a href="../ch20/03.html">Queues</a></li><li><a href="../ch20/04.html">Priority Queues</a></li><li><a href="../ch20/05.html">Putting It Together: Simulating a Counter</a></li><li><a href="../ch20/06.html">Choosing an Implementation</a></li><li><a href="../ch20/07.html">Common Mistakes</a></li><li><a href="../ch20/08.html">Chapter Summary</a></li><li><a href="../ch20/09.html">Quick Check</a></li><li><a href="../ch20/10.html">Practice Problems</a></li><li><a href="../ch20/11.html">Exam-Style Questions</a></li><li><a href="../ch20/12.html">Further Reading</a></li></ol></details></li><li><details><summary>21. Linked Lists</summary><ol><li><a href="../ch21/index.html">Nodes and References</a></li><li><a href="../ch21/01.html">A Linked List Class</a></li><li><a href="../ch21/02.html">Doubly Linked Lists</a></li><li><a href="../ch21/03.html">Circular Linked Lists</a></li><li><a href="../ch21/04.html">An Application: Polynomials</a></li><li><a href="../ch21/05.html">Linked Lists or Python Lists?</a></li><li><a href="../ch21/06.html">Common Mistakes</a></li><li><a href="../ch21/07.html">Chapter Summary</a></li><li><a href="../ch21/08.html">Quick Check</a></li><li><a href="../ch21/09.html">Practice Problems</a></li><li><a href="../ch21/10.html">Exam-Style Questions</a></li><li><a href="../ch21/11.html">Further Reading</a></li></ol></details></li><li><details><summary>22. Trees and Binary Search Trees</summary><ol><li><a href="../ch22/index.html">Tree Terminology</a></li><li><a href="../ch22/01.html">Binary Trees in Python</a></li><li><a href="../ch22/02.html">Expression Trees</a></li><li><a href="../ch22/03.html">Binary Search Trees</a></li><li><a href="../ch22/04.html">Heaps</a></li><li><a href="../ch22/05.html">Common Mistakes</a></li><li><a href="../ch22/06.html">Chapter Summary</a></li><li><a href="../ch22/07.html">Quick Check</a></li><li><a href="../ch22/08.html">Practice Problems</a></li><li><a href="../ch22/09.html">Exam-Style Questions</a></li><li><a href="../ch22/10.html">Further Reading</a></li><li><a href="../ch22/11.html">Where Next?</a></li></ol></details></li></ol>
+    
+  </nav>
+  <div class="scrim" hidden></div>
+  <main class="content">
+    <p class="crumb">Chapter 15 &middot; Regular Expressions and Data Processing</p><h1>Chapter 15: Regular Expressions and Data Processing</h1>
+<p>Much of the data a program receives is messy text: a notice with phone numbers and dates buried in sentences, a form where people type their PIN code with spaces, a server log with thousands of lines that all look alike. And once the data has been pulled out, it has to be counted, grouped, sorted and summarised.</p>
+<p>This chapter gives you the tools for both jobs. <strong>Regular expressions</strong> are a small language for describing patterns in text, such as “ten digits starting with 6, 7, 8 or 9”. They let you check, find, extract and replace text with a single line of code that would otherwise take a page of loops. The second half of the chapter covers the <code>collections</code>, <code>itertools</code> and <code>functools</code> modules, which supply ready-made tools for counting, grouping and combining data, and ends with two complete data-processing programs.</p>
+<h2 id="regular-expressions">Regular Expressions</h2>
+<h3 id="a-first-look">A First Look</h3>
+<p>A <strong>regular expression</strong> (<em>regex</em> for short) is a string that describes a pattern. Python’s <code>re</code> module searches text for patterns. In a pattern, most characters stand for themselves, but some have special meanings: <code>\ d</code> means “any digit”, <code>+</code> means “one or more of the previous item”, and <code>{6}</code> means “exactly six of the previous item”. So <code>\ d+</code> matches a run of digits and <code>\d{6}</code> matches exactly six digits.</p>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">import re</strong>
+&gt;&gt;&gt; <strong class="typed">m = re.search(r&quot;\d+&quot;, &quot;Room 214, Block B&quot;)</strong>
+&gt;&gt;&gt; <strong class="typed">m</strong>
+&lt;re.Match object; span=(5, 8), match=&#39;214&#39;&gt;
+&gt;&gt;&gt; <strong class="typed">m.group(), m.start(), m.end()</strong>
+(&#39;214&#39;, 5, 8)
+&gt;&gt;&gt; <strong class="typed">re.search(r&quot;\d+&quot;, &quot;no digits here&quot;) is None</strong>
+True
+&gt;&gt;&gt; <strong class="typed">re.findall(r&quot;\d+&quot;, &quot;Rs. 450 for 3 books and Rs. 60 postage&quot;)</strong>
+[&#39;450&#39;, &#39;3&#39;, &#39;60&#39;]
+&gt;&gt;&gt; <strong class="typed">re.match(r&quot;\d+&quot;, &quot;Room 214&quot;)</strong>
+&gt;&gt;&gt; <strong class="typed">re.fullmatch(r&quot;\d{6}&quot;, &quot;751030&quot;)</strong>
+&lt;re.Match object; span=(0, 6), match=&#39;751030&#39;&gt;
+&gt;&gt;&gt; <strong class="typed">re.fullmatch(r&quot;\d{6}&quot;, &quot;7510301&quot;)</strong></code></pre></figure>
+<p>Patterns are almost always written as raw strings, <code>r"\d+"</code>, so that Python leaves the backslashes alone for the <code>re</code> module to read (Section 6.7 explained raw strings). The main functions are:</p>
+<ul>
+<li><p><code>re.search(p, s)</code> finds the first match anywhere in <code>s</code> and returns a <strong>match object</strong>, or <code>None</code> if there is none. The match object’s <code>group()</code> is the matched text, and <code>start()</code> and <code>end()</code> give its position.</p></li>
+<li><p><code>re.findall(p, s)</code> returns a list of all the matching strings.</p></li>
+<li><p><code>re.match(p, s)</code> matches only at the <em>start</em> of <code>s</code>; “Room 214” does not start with a digit, so the result is <code>None</code> (shown as nothing).</p></li>
+<li><p><code>re.fullmatch(p, s)</code> matches only if the <em>whole</em> string fits the pattern. This is the one to use for validating input: <code>"7510301"</code> contains six digits, but it is not a six-digit string.</p></li>
+</ul>
+<h3 id="the-pattern-language">The Pattern Language</h3>
+<p>Table 15.1 lists the parts of the pattern language you will use most. They fall into four groups: <strong>character classes</strong> say <em>what</em> may appear at a position; <strong>quantifiers</strong> say <em>how many times</em>; <strong>anchors</strong> say <em>where</em> (start of the string, a word boundary); and <strong>groups</strong> collect parts of a pattern together.</p>
+<div class="table-wrap"><table>
+<caption>Table 15.1: Regular expression syntax</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Pattern</strong></th>
+<th style="text-align: left;"><strong>Matches</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>.</code></td>
+<td style="text-align: left;">any character except a newline</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>\d</code>, <code>\D</code></td>
+<td style="text-align: left;">a digit; anything but a digit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>\w</code>, <code>\W</code></td>
+<td style="text-align: left;">a word character (letter, digit or <code>_</code>); anything else</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>\s</code>, <code>\S</code></td>
+<td style="text-align: left;">a whitespace character; anything else</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>[abc]</code>, <code>[a-z]</code>, <code>[6-9]</code></td>
+<td style="text-align: left;">one character from the set or range</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>[^abc]</code></td>
+<td style="text-align: left;">one character <em>not</em> in the set</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>*</code>, <code>+</code>, <code>?</code></td>
+<td style="text-align: left;">0 or more, 1 or more, 0 or 1 of the previous item</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>{n}</code>, <code>{m,n}</code></td>
+<td style="text-align: left;">exactly <code>n</code>; from <code>m</code> to <code>n</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>*?</code>, <code>+?</code></td>
+<td style="text-align: left;">as few as possible (<em>non-greedy</em>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>^</code>, <code>$</code></td>
+<td style="text-align: left;">the start, the end of the string</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>\b</code></td>
+<td style="text-align: left;">a word boundary</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>(…)</code></td>
+<td style="text-align: left;">a group: treat as one item, and capture the text</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>(?P&lt;name&gt;…)</code></td>
+<td style="text-align: left;">a named group</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>(?:…)</code></td>
+<td style="text-align: left;">a group that does not capture</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>a|b</code></td>
+<td style="text-align: left;"><code>a</code> or <code>b</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>\.</code>, <code>\(</code>, …</td>
+<td style="text-align: left;">a special character taken literally</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="validating-input">Validating Input</h3>
+<p>With <code>fullmatch</code>, a pattern becomes a precise description of valid input. The program below checks some common Indian formats:</p>
+<figure class="code python"><div class="code-cap">Listing 15.1: <code>validate.py</code>: validating input with patterns</div><button class="copy" type="button">Copy</button><pre><code>import re
+
+PATTERNS = {
+    &quot;mobile&quot;: r&quot;[6-9]\d{9}&quot;,                     # 10 digits, starting 6-9
+    &quot;PIN code&quot;: r&quot;[1-9]\d{5}&quot;,                   # 6 digits, not starting with 0
+    &quot;email&quot;: r&quot;[\w.+-]+@[\w-]+(\.[\w-]+)+&quot;,
+    &quot;vehicle&quot;: r&quot;[A-Z]{2}\s?\d{2}\s?[A-Z]{1,2}\s?\d{4}&quot;,   # e.g. OD 02 AB 1234
+}
+
+samples = {
+    &quot;mobile&quot;: [&quot;9437012345&quot;, &quot;5437012345&quot;, &quot;94370123&quot;, &quot;+919437012345&quot;],
+    &quot;PIN code&quot;: [&quot;751030&quot;, &quot;051030&quot;, &quot;75103&quot;],
+    &quot;email&quot;: [&quot;asha.das@iter.ac.in&quot;, &quot;ravi@gmail&quot;, &quot;bad@@mail.com&quot;],
+    &quot;vehicle&quot;: [&quot;OD02AB1234&quot;, &quot;OD 33 W 7788&quot;, &quot;od02ab1234&quot;],
+}
+
+for kind, values in samples.items():
+    pattern = re.compile(PATTERNS[kind])
+    for v in values:
+        ok = &quot;valid&quot; if pattern.fullmatch(v) else &quot;INVALID&quot;
+        print(f&quot;{kind:&lt;9}{v:&lt;22}{ok}&quot;)</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>mobile   9437012345            valid
+mobile   5437012345            INVALID
+mobile   94370123              INVALID
+mobile   +919437012345         INVALID
+PIN code 751030                valid
+PIN code 051030                INVALID
+PIN code 75103                 INVALID
+email    asha.das@iter.ac.in   valid
+email    ravi@gmail            INVALID
+email    bad@@mail.com         INVALID
+vehicle  OD02AB1234            valid
+vehicle  OD 33 W 7788          valid
+vehicle  od02ab1234            INVALID</code></pre></figure>
+<p>Read the mobile pattern as “one character from 6 to 9, then nine digits”. The PIN code pattern refuses a leading zero. The vehicle pattern allows an optional space (<code>\s?</code>) between the parts, and one or two series letters. The email pattern is deliberately simple: a full email check is famously complicated, and real programs usually settle for a sensible pattern and then send a confirmation email.</p>
+<p><code>re.compile</code> turns a pattern into a <strong>pattern object</strong> whose methods (<code>fullmatch</code>, <code>search</code>, <code>findall</code>…) work like the module functions. Compiling once is a little faster when the same pattern is used many times, and gives the pattern a name. A regular expression can be explained by comments, as in the <code>PATTERNS</code> dictionary. Patterns are dense, and you will thank yourself later.</p>
+<h3 id="groups-pulling-out-the-parts">Groups: Pulling Out the Parts</h3>
+<p>Brackets in a pattern form a <strong>group</strong>. The match object remembers the text matched by each group, so you can extract parts of a match:</p>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">import re</strong>
+&gt;&gt;&gt; <strong class="typed">m = re.search(r&quot;(\d{2})-(\d{2})-(\d{4})&quot;, &quot;Exam on 26-01-2027 at 10 am&quot;)</strong>
+&gt;&gt;&gt; <strong class="typed">m.group(0), m.group(1), m.group(3)</strong>
+(&#39;26-01-2027&#39;, &#39;26&#39;, &#39;2027&#39;)
+&gt;&gt;&gt; <strong class="typed">m.groups()</strong>
+(&#39;26&#39;, &#39;01&#39;, &#39;2027&#39;)
+&gt;&gt;&gt; <strong class="typed">m = re.search(r&quot;(?P&lt;day&gt;\d{2})-(?P&lt;month&gt;\d{2})-(?P&lt;year&gt;\d{4})&quot;, &quot;due 08-02-2027&quot;)</strong>
+&gt;&gt;&gt; <strong class="typed">m[&quot;year&quot;], m.groupdict()</strong>
+(&#39;2027&#39;, {&#39;day&#39;: &#39;08&#39;, &#39;month&#39;: &#39;02&#39;, &#39;year&#39;: &#39;2027&#39;})
+&gt;&gt;&gt; <strong class="typed">re.findall(r&quot;(\w+)@(\w+)&quot;, &quot;asha@iter ravi@soa&quot;)</strong>
+[(&#39;asha&#39;, &#39;iter&#39;), (&#39;ravi&#39;, &#39;soa&#39;)]</code></pre></figure>
+<p>Groups are numbered from 1 in the order of their opening brackets; group 0 is the whole match. A <strong>named group</strong>, <code>(?P&lt;year&gt;…)</code>, can be retrieved by name, and <code>groupdict()</code> gives all of them as a dictionary. When a pattern contains groups, <code>findall</code> returns the groups instead of the whole match: a list of tuples if there is more than one.</p>
+<h3 id="extracting-data-from-text">Extracting Data from Text</h3>
+<figure class="code python"><div class="code-cap">Listing 15.2: <code>extract.py</code>: finding emails, phone numbers, dates and amounts</div><button class="copy" type="button">Copy</button><pre><code>import re
+
+notice = &quot;&quot;&quot;Contact the exam cell at examcell@iter.ac.in or 0674-2350181.
+Revaluation forms are due by 15-01-2027; late forms (till 22-01-2027) cost Rs. 500.
+Queries: Dr. P. Mishra, 9437012345, pmishra@soa.ac.in&quot;&quot;&quot;
+
+emails = re.findall(r&quot;[\w.]+@[\w.]+\w&quot;, notice)
+phones = re.findall(r&quot;\b(?:\d{4}-\d{7}|[6-9]\d{9})\b&quot;, notice)
+dates = re.findall(r&quot;\d{2}-\d{2}-\d{4}&quot;, notice)
+amounts = [int(a) for a in re.findall(r&quot;Rs\.\s*(\d+)&quot;, notice)]
+print(&quot;Emails :&quot;, emails)
+print(&quot;Phones :&quot;, phones)
+print(&quot;Dates  :&quot;, dates)
+print(&quot;Amounts:&quot;, amounts)</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>Emails : [&#39;examcell@iter.ac.in&#39;, &#39;pmishra@soa.ac.in&#39;]
+Phones : [&#39;0674-2350181&#39;, &#39;9437012345&#39;]
+Dates  : [&#39;15-01-2027&#39;, &#39;22-01-2027&#39;]
+Amounts: [500]</code></pre></figure>
+<p>The phone pattern uses a non-capturing group <code>(?:…|…)</code> to offer two alternatives, a landline with an STD code or a mobile number, without changing what <code>findall</code> returns. <code>\b</code> at each end requires a word boundary, so that part of a longer number is not matched. The amount pattern has one group, so <code>findall</code> returns only the digits after “Rs.”.</p>
+<h3 id="replacing-and-splitting">Replacing and Splitting</h3>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">import re</strong>
+&gt;&gt;&gt; <strong class="typed">re.sub(r&quot;\s+&quot;, &quot; &quot;, &quot;too    many     spaces&quot;)</strong>
+&#39;too many spaces&#39;
+&gt;&gt;&gt; <strong class="typed">re.sub(r&quot;\d&quot;, &quot;*&quot;, &quot;PIN 4821&quot;)</strong>
+&#39;PIN ****&#39;
+&gt;&gt;&gt; <strong class="typed">re.sub(r&quot;(\d{2})-(\d{2})-(\d{4})&quot;, r&quot;\3/\2/\1&quot;, &quot;on 26-01-2027&quot;)</strong>
+&#39;on 2027/01/26&#39;
+&gt;&gt;&gt; <strong class="typed">re.split(r&quot;[,;\s]+&quot;, &quot;rice, dal;curd  ghee&quot;)</strong>
+[&#39;rice&#39;, &#39;dal&#39;, &#39;curd&#39;, &#39;ghee&#39;]
+&gt;&gt;&gt; <strong class="typed">re.findall(r&quot;python&quot;, &quot;Python and PYTHON and python&quot;, flags=re.IGNORECASE)</strong>
+[&#39;Python&#39;, &#39;PYTHON&#39;, &#39;python&#39;]
+&gt;&gt;&gt; <strong class="typed">re.sub(r&quot;\b(\w)(\w*)&quot;, lambda m: m[1].upper() + m[2], &quot;odisha state&quot;)</strong>
+&#39;Odisha State&#39;</code></pre></figure>
+<p><code>re.sub(pattern, replacement, text)</code> replaces every match. In the replacement, <code>\1</code>, <code>\2</code>, … stand for the groups of the match, so the third example rearranges a date. The replacement can even be a function, which receives each match object and returns the text to put in its place. <code>re.split</code> splits at every match, which handles several different separators at once. The flag <code>re.IGNORECASE</code> makes a pattern ignore case.</p>
+<aside class="callout"><div class="callout-title">Know when to stop</div>
+<p>Regular expressions are powerful but hard to read, and a pattern that tries to do too much becomes impossible to check. If ordinary string methods (<code>split</code>, <code>startswith</code>, <code>isdigit</code>, <code>in</code>) do the job, use them. For structured formats such as CSV, JSON and HTML, use a proper reader (the <code>csv</code> and <code>json</code> modules, or an HTML parser) rather than a pattern.</p>
+</aside>
+<nav class="pager"><a class="prev" href="../ch14/13.html">&larr; Chapter 14</a><a class="next" href="01.html">The collections Module &rarr;</a></nav>
+    <footer class="site-footer">
+  <nav aria-label="Site information">
+    <a href="../../about.html">About</a>
+    <a href="../../contact.html">Contact</a>
+    <a href="../../privacy.html">Privacy Policy</a>
+    <a href="../../terms.html">Terms &amp; Disclaimer</a>
+  </nav>
+  <p>&copy; 2026 Akshaya Kumar Dash. All rights reserved. Code examples are available under the
+  <a href="../../terms.html#code">MIT License</a>.
+  &ldquo;Python&rdquo; is a registered trademark of the Python Software Foundation; this site is not
+  affiliated with the PSF.</p>
+</footer>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
