@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing - Chapter 17 - Python Programming</title>
+<link rel="canonical" href="https://learnconcepts.in/python/ch17/02.html">
+<meta name="description" content="Testing a program by running it and typing in a few values is slow, easily forgotten, and has to be repeated after every change. Automated tests are...">
+<link rel="stylesheet" href="../assets/style.css">
+
+<script>
+  // apply the saved theme before the page is drawn, to avoid a flash
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the chapter menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">Python Programming</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark mode">Dark</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapters">
+    <a class="home-link" href="../index.html">Book home</a>
+    <a class="home-link" href="../preface.html">Preface</a>
+    <a class="home-link" href="../../index.html">All books on Learn Concepts</a>
+    <ol class="chapters"><li class="part">Part I: Python Fundamentals</li><li><details><summary>0. Getting Started: Installing Python</summary><ol><li><a href="../ch00/index.html">What You Are Installing</a></li><li><a href="../ch00/01.html">Installing Python on Windows</a></li><li><a href="../ch00/02.html">Installing Python on Ubuntu Linux</a></li><li><a href="../ch00/03.html">Talking to Python: Interactive Mode</a></li><li><a href="../ch00/04.html">Writing a Program in a File: Script Mode</a></li><li><a href="../ch00/05.html">IDLE: Python’s Own Editor</a></li><li><a href="../ch00/06.html">Other Editors You May Meet</a></li><li><a href="../ch00/07.html">When Things Go Wrong</a></li><li><a href="../ch00/08.html">Working Without a Computer of Your Own (Optional)</a></li><li><a href="../ch00/09.html">Chapter Summary</a></li><li><a href="../ch00/10.html">Quick Check</a></li><li><a href="../ch00/11.html">Practice Problems</a></li><li><a href="../ch00/12.html">Exam-Style Questions</a></li><li><a href="../ch00/13.html">Further Reading</a></li></ol></details></li><li><details><summary>1. Introduction to Python</summary><ol><li><a href="../ch01/index.html">What Is Python?</a></li><li><a href="../ch01/01.html">A Short History</a></li><li><a href="../ch01/02.html">Features of Python</a></li><li><a href="../ch01/03.html">Where Python Is Used</a></li><li><a href="../ch01/04.html">The Python Interpreter</a></li><li><a href="../ch01/05.html">Interactive Mode and Script Mode</a></li><li><a href="../ch01/06.html">The Structure of a Python Program</a></li><li><a href="../ch01/07.html">How a Python Program Is Executed</a></li><li><a href="../ch01/08.html">Common Misconceptions</a></li><li><a href="../ch01/09.html">Chapter Summary</a></li><li><a href="../ch01/10.html">Quick Check</a></li><li><a href="../ch01/11.html">Practice Problems</a></li><li><a href="../ch01/12.html">Exam-Style Questions</a></li><li><a href="../ch01/13.html">Further Reading</a></li></ol></details></li><li><details><summary>2. Python Fundamentals</summary><ol><li><a href="../ch02/index.html">The Character Set</a></li><li><a href="../ch02/01.html">Tokens</a></li><li><a href="../ch02/02.html">Keywords</a></li><li><a href="../ch02/03.html">Identifiers</a></li><li><a href="../ch02/04.html">Variables and Assignment</a></li><li><a href="../ch02/05.html">Comments</a></li><li><a href="../ch02/06.html">Indentation and Statements</a></li><li><a href="../ch02/07.html">Literals and Constants</a></li><li><a href="../ch02/08.html">Output with print()</a></li><li><a href="../ch02/09.html">Input with input()</a></li><li><a href="../ch02/10.html">Type Conversion</a></li><li><a href="../ch02/11.html">Putting It Together</a></li><li><a href="../ch02/12.html">Common Mistakes</a></li><li><a href="../ch02/13.html">Chapter Summary</a></li><li><a href="../ch02/14.html">Quick Check</a></li><li><a href="../ch02/15.html">Practice Problems</a></li><li><a href="../ch02/16.html">Exam-Style Questions</a></li><li><a href="../ch02/17.html">Further Reading</a></li></ol></details></li><li><details><summary>3. Data Types and Operators</summary><ol><li><a href="../ch03/index.html">Data Types</a></li><li><a href="../ch03/01.html">Operators and Expressions</a></li><li><a href="../ch03/02.html">Arithmetic Operators</a></li><li><a href="../ch03/03.html">Relational Operators</a></li><li><a href="../ch03/04.html">Logical Operators</a></li><li><a href="../ch03/05.html">Assignment Operators</a></li><li><a href="../ch03/06.html">Bitwise Operators</a></li><li><a href="../ch03/07.html">Membership Operators</a></li><li><a href="../ch03/08.html">Identity Operators</a></li><li><a href="../ch03/09.html">Precedence and Associativity</a></li><li><a href="../ch03/10.html">Programs Using Operators</a></li><li><a href="../ch03/11.html">Common Mistakes</a></li><li><a href="../ch03/12.html">Chapter Summary</a></li><li><a href="../ch03/13.html">Quick Check</a></li><li><a href="../ch03/14.html">Practice Problems</a></li><li><a href="../ch03/15.html">Exam-Style Questions</a></li><li><a href="../ch03/16.html">Further Reading</a></li></ol></details></li><li><details><summary>4. Making Decisions</summary><ol><li><a href="../ch04/index.html">The if Statement</a></li><li><a href="../ch04/01.html">The if-else Statement</a></li><li><a href="../ch04/02.html">The if-elif-else Ladder</a></li><li><a href="../ch04/03.html">Nested Conditions</a></li><li><a href="../ch04/04.html">What Counts as True</a></li><li><a href="../ch04/05.html">The Conditional Expression</a></li><li><a href="../ch04/06.html">The match Statement (Optional)</a></li><li><a href="../ch04/07.html">Common Mistakes</a></li><li><a href="../ch04/08.html">Chapter Summary</a></li><li><a href="../ch04/09.html">Quick Check</a></li><li><a href="../ch04/10.html">Practice Problems</a></li><li><a href="../ch04/11.html">Exam-Style Questions</a></li><li><a href="../ch04/12.html">Further Reading</a></li></ol></details></li><li><details><summary>5. Loops</summary><ol><li><a href="../ch05/index.html">The while Loop</a></li><li><a href="../ch05/01.html">The for Loop</a></li><li><a href="../ch05/02.html">Choosing Between while and for</a></li><li><a href="../ch05/03.html">Nested Loops</a></li><li><a href="../ch05/04.html">break: Leaving a Loop Early</a></li><li><a href="../ch05/05.html">continue: Skipping to the Next Iteration</a></li><li><a href="../ch05/06.html">pass: Doing Nothing</a></li><li><a href="../ch05/07.html">The else Clause of a Loop</a></li><li><a href="../ch05/08.html">Putting It Together</a></li><li><a href="../ch05/09.html">Common Mistakes</a></li><li><a href="../ch05/10.html">Chapter Summary</a></li><li><a href="../ch05/11.html">Quick Check</a></li><li><a href="../ch05/12.html">Practice Problems</a></li><li><a href="../ch05/13.html">Exam-Style Questions</a></li><li><a href="../ch05/14.html">Further Reading</a></li></ol></details></li><li class="part">Part II: Strings, Collections and Functions</li><li><details><summary>6. Strings</summary><ol><li><a href="../ch06/index.html">A String Is a Sequence of Characters</a></li><li><a href="../ch06/01.html">Strings Cannot Be Changed</a></li><li><a href="../ch06/02.html">Operations on Strings</a></li><li><a href="../ch06/03.html">Going Through a String</a></li><li><a href="../ch06/04.html">String Methods</a></li><li><a href="../ch06/05.html">Formatting Output</a></li><li><a href="../ch06/06.html">Raw Strings</a></li><li><a href="../ch06/07.html">Putting It Together</a></li><li><a href="../ch06/08.html">Common Mistakes</a></li><li><a href="../ch06/09.html">Chapter Summary</a></li><li><a href="../ch06/10.html">Quick Check</a></li><li><a href="../ch06/11.html">Practice Problems</a></li><li><a href="../ch06/12.html">Exam-Style Questions</a></li><li><a href="../ch06/13.html">Further Reading</a></li></ol></details></li><li><details><summary>7. Lists and Tuples</summary><ol><li><a href="../ch07/index.html">Creating and Reading Lists</a></li><li><a href="../ch07/01.html">Lists Can Be Changed</a></li><li><a href="../ch07/02.html">Operations and Built-in Functions</a></li><li><a href="../ch07/03.html">Going Through a List</a></li><li><a href="../ch07/04.html">List Methods</a></li><li><a href="../ch07/05.html">Aliasing and Copying</a></li><li><a href="../ch07/06.html">Lists of Lists</a></li><li><a href="../ch07/07.html">List Comprehensions</a></li><li><a href="../ch07/08.html">Tuples</a></li><li><a href="../ch07/09.html">Putting It Together</a></li><li><a href="../ch07/10.html">Common Mistakes</a></li><li><a href="../ch07/11.html">Chapter Summary</a></li><li><a href="../ch07/12.html">Quick Check</a></li><li><a href="../ch07/13.html">Practice Problems</a></li><li><a href="../ch07/14.html">Exam-Style Questions</a></li><li><a href="../ch07/15.html">Further Reading</a></li></ol></details></li><li><details><summary>8. Dictionaries and Sets</summary><ol><li><a href="../ch08/index.html">Creating and Using Dictionaries</a></li><li><a href="../ch08/01.html">Going Through a Dictionary</a></li><li><a href="../ch08/02.html">Dictionary Methods</a></li><li><a href="../ch08/03.html">Counting with a Dictionary</a></li><li><a href="../ch08/04.html">Nesting Dictionaries and Lists</a></li><li><a href="../ch08/05.html">What Can Be a Key?</a></li><li><a href="../ch08/06.html">Dictionary Comprehensions</a></li><li><a href="../ch08/07.html">Sets</a></li><li><a href="../ch08/08.html">Choosing the Right Collection</a></li><li><a href="../ch08/09.html">Putting It Together</a></li><li><a href="../ch08/10.html">Common Mistakes</a></li><li><a href="../ch08/11.html">Chapter Summary</a></li><li><a href="../ch08/12.html">Quick Check</a></li><li><a href="../ch08/13.html">Practice Problems</a></li><li><a href="../ch08/14.html">Exam-Style Questions</a></li><li><a href="../ch08/15.html">Further Reading</a></li></ol></details></li><li><details><summary>9. Functions</summary><ol><li><a href="../ch09/index.html">Defining and Calling a Function</a></li><li><a href="../ch09/01.html">Parameters and Return Values</a></li><li><a href="../ch09/02.html">Kinds of Arguments</a></li><li><a href="../ch09/03.html">Scope: Where a Name Can Be Seen</a></li><li><a href="../ch09/04.html">Passing Mutable Objects</a></li><li><a href="../ch09/05.html">Documenting Functions</a></li><li><a href="../ch09/06.html">Functions as Values</a></li><li><a href="../ch09/07.html">Recursion</a></li><li><a href="../ch09/08.html">Useful Built-in Functions</a></li><li><a href="../ch09/09.html">Organising a Program into Functions</a></li><li><a href="../ch09/10.html">Putting It Together</a></li><li><a href="../ch09/11.html">Common Mistakes</a></li><li><a href="../ch09/12.html">Chapter Summary</a></li><li><a href="../ch09/13.html">Quick Check</a></li><li><a href="../ch09/14.html">Practice Problems</a></li><li><a href="../ch09/15.html">Exam-Style Questions</a></li><li><a href="../ch09/16.html">Further Reading</a></li></ol></details></li><li class="part">Part III: Objects, Errors and Modules</li><li><details><summary>10. Classes and Objects</summary><ol><li><a href="../ch10/index.html">Classes and Objects</a></li><li><a href="../ch10/01.html">The Constructor and Methods</a></li><li><a href="../ch10/02.html">A Fuller Example: A Bank Account</a></li><li><a href="../ch10/03.html">Class Attributes and Instance Attributes</a></li><li><a href="../ch10/04.html">Everything Is an Object</a></li><li><a href="../ch10/05.html">Special Methods</a></li><li><a href="../ch10/06.html">Designing with Classes</a></li><li><a href="../ch10/07.html">Data Classes</a></li><li><a href="../ch10/08.html">Common Mistakes</a></li><li><a href="../ch10/09.html">Chapter Summary</a></li><li><a href="../ch10/10.html">Quick Check</a></li><li><a href="../ch10/11.html">Practice Problems</a></li><li><a href="../ch10/12.html">Exam-Style Questions</a></li><li><a href="../ch10/13.html">Further Reading</a></li></ol></details></li><li><details><summary>11. Principles of Object-Oriented Programming</summary><ol><li><a href="../ch11/index.html">Inheritance</a></li><li><a href="../ch11/01.html">Polymorphism</a></li><li><a href="../ch11/02.html">Encapsulation</a></li><li><a href="../ch11/03.html">Abstraction</a></li><li><a href="../ch11/04.html">Class Methods and Static Methods</a></li><li><a href="../ch11/05.html">Putting It Together: A Payroll</a></li><li><a href="../ch11/06.html">Common Mistakes</a></li><li><a href="../ch11/07.html">Chapter Summary</a></li><li><a href="../ch11/08.html">Quick Check</a></li><li><a href="../ch11/09.html">Practice Problems</a></li><li><a href="../ch11/10.html">Exam-Style Questions</a></li><li><a href="../ch11/11.html">Further Reading</a></li></ol></details></li><li><details><summary>12. Exceptions</summary><ol><li><a href="../ch12/index.html">What Is an Exception?</a></li><li><a href="../ch12/01.html">Catching Exceptions: try and except</a></li><li><a href="../ch12/02.html">else and finally</a></li><li><a href="../ch12/03.html">Raising Exceptions</a></li><li><a href="../ch12/04.html">Defining Your Own Exceptions</a></li><li><a href="../ch12/05.html">Two Styles: LBYL and EAFP</a></li><li><a href="../ch12/06.html">Assertions</a></li><li><a href="../ch12/07.html">Putting It Together: Robust Marks Entry</a></li><li><a href="../ch12/08.html">Common Mistakes</a></li><li><a href="../ch12/09.html">Chapter Summary</a></li><li><a href="../ch12/10.html">Quick Check</a></li><li><a href="../ch12/11.html">Practice Problems</a></li><li><a href="../ch12/12.html">Exam-Style Questions</a></li><li><a href="../ch12/13.html">Further Reading</a></li></ol></details></li><li><details><summary>13. Modules, Iterators, Generators and Decorators</summary><ol><li><a href="../ch13/index.html">Modules and import</a></li><li><a href="../ch13/01.html">A Tour of the Standard Library</a></li><li><a href="../ch13/02.html">Writing Your Own Modules</a></li><li><a href="../ch13/03.html">Packages</a></li><li><a href="../ch13/04.html">Installing Packages with pip</a></li><li><a href="../ch13/05.html">Iterators</a></li><li><a href="../ch13/06.html">Generators</a></li><li><a href="../ch13/07.html">Decorators</a></li><li><a href="../ch13/08.html">Common Mistakes</a></li><li><a href="../ch13/09.html">Chapter Summary</a></li><li><a href="../ch13/10.html">Quick Check</a></li><li><a href="../ch13/11.html">Practice Problems</a></li><li><a href="../ch13/12.html">Exam-Style Questions</a></li><li><a href="../ch13/13.html">Further Reading</a></li></ol></details></li><li class="part">Part IV: Working with Data</li><li><details><summary>14. Files</summary><ol><li><a href="../ch14/index.html">Opening, Reading and Writing</a></li><li><a href="../ch14/01.html">Processing Text Files</a></li><li><a href="../ch14/02.html">When Files Go Wrong</a></li><li><a href="../ch14/03.html">CSV Files</a></li><li><a href="../ch14/04.html">JSON Files</a></li><li><a href="../ch14/05.html">Binary Files</a></li><li><a href="../ch14/06.html">Files and Folders with pathlib</a></li><li><a href="../ch14/07.html">Putting It Together: An Expense Diary</a></li><li><a href="../ch14/08.html">Common Mistakes</a></li><li><a href="../ch14/09.html">Chapter Summary</a></li><li><a href="../ch14/10.html">Quick Check</a></li><li><a href="../ch14/11.html">Practice Problems</a></li><li><a href="../ch14/12.html">Exam-Style Questions</a></li><li><a href="../ch14/13.html">Further Reading</a></li></ol></details></li><li><details><summary>15. Regular Expressions and Data Processing</summary><ol><li><a href="../ch15/index.html">Regular Expressions</a></li><li><a href="../ch15/01.html">The collections Module</a></li><li><a href="../ch15/02.html">itertools and functools</a></li><li><a href="../ch15/03.html">Putting It Together</a></li><li><a href="../ch15/04.html">Common Mistakes</a></li><li><a href="../ch15/05.html">Chapter Summary</a></li><li><a href="../ch15/06.html">Quick Check</a></li><li><a href="../ch15/07.html">Practice Problems</a></li><li><a href="../ch15/08.html">Exam-Style Questions</a></li><li><a href="../ch15/09.html">Further Reading</a></li></ol></details></li><li><details><summary>16. Databases with SQLite</summary><ol><li><a href="../ch16/index.html">Relational Databases in Brief</a></li><li><a href="../ch16/01.html">A First Database Program</a></li><li><a href="../ch16/02.html">Create, Read, Update, Delete</a></li><li><a href="../ch16/03.html">Never Build SQL from Strings</a></li><li><a href="../ch16/04.html">Asking Questions with SELECT</a></li><li><a href="../ch16/05.html">Several Tables and Joins</a></li><li><a href="../ch16/06.html">Transactions</a></li><li><a href="../ch16/07.html">Putting It Together</a></li><li><a href="../ch16/08.html">Common Mistakes</a></li><li><a href="../ch16/09.html">Chapter Summary</a></li><li><a href="../ch16/10.html">Quick Check</a></li><li><a href="../ch16/11.html">Practice Problems</a></li><li><a href="../ch16/12.html">Exam-Style Questions</a></li><li><a href="../ch16/13.html">Further Reading</a></li></ol></details></li><li><details open><summary>17. Software Development Practice</summary><ol><li><a href="../ch17/index.html">The Software Development Life Cycle</a></li><li><a href="../ch17/01.html">Debugging</a></li><li><a href="../ch17/02.html" aria-current="page">Testing</a></li><li><a href="../ch17/03.html">Logging</a></li><li><a href="../ch17/04.html">Writing Readable Code</a></li><li><a href="../ch17/05.html">Managing a Project</a></li><li><a href="../ch17/06.html">Common Mistakes</a></li><li><a href="../ch17/07.html">Chapter Summary</a></li><li><a href="../ch17/08.html">Quick Check</a></li><li><a href="../ch17/09.html">Practice Problems</a></li><li><a href="../ch17/10.html">Exam-Style Questions</a></li><li><a href="../ch17/11.html">Further Reading</a></li></ol></details></li><li class="part">Part V: Data Structures and Algorithms</li><li><details><summary>18. Algorithm Analysis and Recursion</summary><ol><li><a href="../ch18/index.html">What Is an Algorithm?</a></li><li><a href="../ch18/01.html">Measuring Efficiency</a></li><li><a href="../ch18/02.html">Big-O Notation</a></li><li><a href="../ch18/03.html">Thinking Recursively</a></li><li><a href="../ch18/04.html">Classic Recursive Problems</a></li><li><a href="../ch18/05.html">Recursion or Iteration?</a></li><li><a href="../ch18/06.html">Common Mistakes</a></li><li><a href="../ch18/07.html">Chapter Summary</a></li><li><a href="../ch18/08.html">Quick Check</a></li><li><a href="../ch18/09.html">Practice Problems</a></li><li><a href="../ch18/10.html">Exam-Style Questions</a></li><li><a href="../ch18/11.html">Further Reading</a></li></ol></details></li><li><details><summary>19. Searching and Sorting</summary><ol><li><a href="../ch19/index.html">Linear Search</a></li><li><a href="../ch19/01.html">Binary Search</a></li><li><a href="../ch19/02.html">Simple Sorting Algorithms</a></li><li><a href="../ch19/03.html">Divide and Conquer: Merge Sort</a></li><li><a href="../ch19/04.html">Quick Sort</a></li><li><a href="../ch19/05.html">Comparing the Algorithms</a></li><li><a href="../ch19/06.html">Common Mistakes</a></li><li><a href="../ch19/07.html">Chapter Summary</a></li><li><a href="../ch19/08.html">Quick Check</a></li><li><a href="../ch19/09.html">Practice Problems</a></li><li><a href="../ch19/10.html">Exam-Style Questions</a></li><li><a href="../ch19/11.html">Further Reading</a></li></ol></details></li><li><details><summary>20. Stacks and Queues</summary><ol><li><a href="../ch20/index.html">Abstract Data Types</a></li><li><a href="../ch20/01.html">Stacks</a></li><li><a href="../ch20/02.html">Arithmetic Expressions</a></li><li><a href="../ch20/03.html">Queues</a></li><li><a href="../ch20/04.html">Priority Queues</a></li><li><a href="../ch20/05.html">Putting It Together: Simulating a Counter</a></li><li><a href="../ch20/06.html">Choosing an Implementation</a></li><li><a href="../ch20/07.html">Common Mistakes</a></li><li><a href="../ch20/08.html">Chapter Summary</a></li><li><a href="../ch20/09.html">Quick Check</a></li><li><a href="../ch20/10.html">Practice Problems</a></li><li><a href="../ch20/11.html">Exam-Style Questions</a></li><li><a href="../ch20/12.html">Further Reading</a></li></ol></details></li><li><details><summary>21. Linked Lists</summary><ol><li><a href="../ch21/index.html">Nodes and References</a></li><li><a href="../ch21/01.html">A Linked List Class</a></li><li><a href="../ch21/02.html">Doubly Linked Lists</a></li><li><a href="../ch21/03.html">Circular Linked Lists</a></li><li><a href="../ch21/04.html">An Application: Polynomials</a></li><li><a href="../ch21/05.html">Linked Lists or Python Lists?</a></li><li><a href="../ch21/06.html">Common Mistakes</a></li><li><a href="../ch21/07.html">Chapter Summary</a></li><li><a href="../ch21/08.html">Quick Check</a></li><li><a href="../ch21/09.html">Practice Problems</a></li><li><a href="../ch21/10.html">Exam-Style Questions</a></li><li><a href="../ch21/11.html">Further Reading</a></li></ol></details></li><li><details><summary>22. Trees and Binary Search Trees</summary><ol><li><a href="../ch22/index.html">Tree Terminology</a></li><li><a href="../ch22/01.html">Binary Trees in Python</a></li><li><a href="../ch22/02.html">Expression Trees</a></li><li><a href="../ch22/03.html">Binary Search Trees</a></li><li><a href="../ch22/04.html">Heaps</a></li><li><a href="../ch22/05.html">Common Mistakes</a></li><li><a href="../ch22/06.html">Chapter Summary</a></li><li><a href="../ch22/07.html">Quick Check</a></li><li><a href="../ch22/08.html">Practice Problems</a></li><li><a href="../ch22/09.html">Exam-Style Questions</a></li><li><a href="../ch22/10.html">Further Reading</a></li><li><a href="../ch22/11.html">Where Next?</a></li></ol></details></li></ol>
+    
+  </nav>
+  <div class="scrim" hidden></div>
+  <main class="content">
+    <p class="crumb">Chapter 17 &middot; Software Development Practice</p><h2 id="testing">Testing</h2>
+<p>Testing a program by running it and typing in a few values is slow, easily forgotten, and has to be repeated after every change. <strong>Automated tests</strong> are small pieces of code that check other code and can be run, all of them, in a second. Once written, they keep checking for ever: if a later change breaks something that used to work (a <strong>regression</strong>), a test fails at once.</p>
+<p>The examples in this section test a small module for grades:</p>
+<figure class="code python"><div class="code-cap">Listing 17.3: <code>grades.py</code>: a module with doctests</div><button class="copy" type="button">Copy</button><pre><code>&quot;&quot;&quot;grades: turn marks into grades and grade points (a 10-point scale).&quot;&quot;&quot;
+
+SCALE = [(90, &quot;O&quot;, 10), (80, &quot;E&quot;, 9), (70, &quot;A&quot;, 8), (60, &quot;B&quot;, 7),
+         (50, &quot;C&quot;, 6), (40, &quot;D&quot;, 5), (0, &quot;F&quot;, 0)]
+
+
+def grade(marks):
+    &quot;&quot;&quot;Return the letter grade for marks from 0 to 100.
+
+    &gt;&gt;&gt; grade(95)
+    &#39;O&#39;
+    &gt;&gt;&gt; grade(40)
+    &#39;D&#39;
+    &gt;&gt;&gt; grade(39.5)
+    &#39;F&#39;
+    &quot;&quot;&quot;
+    if not 0 &lt;= marks &lt;= 100:
+        raise ValueError(f&quot;marks must be between 0 and 100, not {marks}&quot;)
+    for limit, letter, _ in SCALE:
+        if marks &gt;= limit:
+            return letter
+
+
+def sgpa(results):
+    &quot;&quot;&quot;Return the SGPA for a list of (marks, credits) pairs, to 2 decimals.
+
+    &gt;&gt;&gt; sgpa([(95, 4), (72, 3), (55, 3)])
+    8.2
+    &gt;&gt;&gt; sgpa([])
+    0.0
+    &quot;&quot;&quot;
+    total_credits = sum(c for _, c in results)
+    if total_credits == 0:
+        return 0.0
+    points = 0
+    for marks, credits in results:
+        for limit, _, gp in SCALE:
+            if marks &gt;= limit:
+                points += gp * credits
+                break
+    return round(points / total_credits, 2)
+
+
+if __name__ == &quot;__main__&quot;:
+    import doctest
+    print(doctest.testmod())</code></pre></figure>
+<h3 id="choosing-test-cases">Choosing Test Cases</h3>
+<p>Good tests are chosen, not typed at random. For <code>grade</code>, they should include:</p>
+<ul>
+<li><p><strong>typical values</strong> from the middle of each range, such as 95 and 72;</p></li>
+<li><p><strong>boundary values</strong>, where most bugs hide: exactly 90 and just below it (89.9), exactly 40, and the extremes 0 and 100;</p></li>
+<li><p><strong>invalid values</strong>, such as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> and 101, which should be rejected;</p></li>
+<li><p><strong>special cases</strong>, such as an empty list of courses for <code>sgpa</code>.</p></li>
+</ul>
+<p>Testing values on both sides of each boundary is called <strong>boundary value analysis</strong>, and it is the single most productive testing technique for programs like this.</p>
+<h3 id="doctests">Doctests</h3>
+<p>The examples in the docstrings of <code>grades.py</code>, written as if typed at the <code>&gt;&gt;&gt;</code> prompt with the expected result underneath, are <strong>doctests</strong>. The <code>doctest</code> module finds them, runs them and compares the results. Running <code>grades.py</code> directly runs them all:</p>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>TestResults(failed=0, attempted=5)</code></pre></figure>
+<p>Five examples were tried and none failed. Doctests do two jobs at once: they show readers how to use a function, and they check that the examples are still true.</p>
+<h3 id="unit-tests-with-unittest">Unit Tests with <code>unittest</code></h3>
+<p>For more thorough testing, the <code>unittest</code> module provides a framework. Tests are methods of a class derived from <code>unittest.TestCase</code>, whose names begin with <code>test</code>, and they check results with assertion methods:</p>
+<figure class="code python"><div class="code-cap">Listing 17.4: <code>test_grades.py</code>: unit tests for <code>grades.py</code></div><button class="copy" type="button">Copy</button><pre><code>import unittest
+
+from grades import grade, sgpa
+
+
+class TestGrade(unittest.TestCase):
+    def test_top_grade(self):
+        self.assertEqual(grade(100), &quot;O&quot;)
+
+    def test_boundaries(self):
+        self.assertEqual(grade(90), &quot;O&quot;)
+        self.assertEqual(grade(89.9), &quot;E&quot;)
+        self.assertEqual(grade(40), &quot;D&quot;)
+        self.assertEqual(grade(0), &quot;F&quot;)
+
+    def test_invalid_marks(self):
+        with self.assertRaises(ValueError):
+            grade(101)
+        with self.assertRaises(ValueError):
+            grade(-1)
+
+
+class TestSGPA(unittest.TestCase):
+    def test_example(self):
+        self.assertAlmostEqual(sgpa([(95, 4), (72, 3), (55, 3)]), 8.2)
+
+    def test_all_fail(self):
+        self.assertEqual(sgpa([(10, 4), (20, 2)]), 0.0)
+
+    def test_no_courses(self):
+        self.assertEqual(sgpa([]), 0.0)
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main(verbosity=2)</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>test_boundaries (__main__.TestGrade.test_boundaries) ... ok
+test_invalid_marks (__main__.TestGrade.test_invalid_marks) ... ok
+test_top_grade (__main__.TestGrade.test_top_grade) ... ok
+test_all_fail (__main__.TestSGPA.test_all_fail) ... ok
+test_example (__main__.TestSGPA.test_example) ... ok
+test_no_courses (__main__.TestSGPA.test_no_courses) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK</code></pre></figure>
+<p>Each test is small, tests one thing, and has a name that says what it checks. <code>assertEqual(a, b)</code> checks that <code>a == b</code>; <code>assertAlmostEqual</code> allows for floating-point rounding; <code>assertTrue</code> and <code>assertFalse</code> check conditions; and <code>with self.assertRaises(ValueError):</code> checks that the code inside raises the expected exception. With <code>verbosity=2</code> every test is listed; with the default, each passing test prints just a dot. From a terminal, <code>python -m unittest</code> finds and runs every file whose name begins with <code>test</code>.</p>
+<p>When a test fails, the report says which test, which line, and what was wrong:</p>
+<figure class="code python"><div class="code-cap">Listing 17.5: <code>failing_test.py</code>: a test that finds a bug</div><button class="copy" type="button">Copy</button><pre><code>import unittest
+
+
+def is_leap(year):
+    return year % 4 == 0          # a common, incomplete rule
+
+
+class TestLeap(unittest.TestCase):
+    def test_ordinary_leap_year(self):
+        self.assertTrue(is_leap(2028))
+
+    def test_century_is_not_leap(self):
+        self.assertFalse(is_leap(1900))
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main(verbosity=2)</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>test_century_is_not_leap (__main__.TestLeap.test_century_is_not_leap) ... FAIL
+test_ordinary_leap_year (__main__.TestLeap.test_ordinary_leap_year) ... ok
+
+======================================================================
+FAIL: test_century_is_not_leap (__main__.TestLeap.test_century_is_not_leap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;failing_test.py&quot;, line 13, in test_century_is_not_leap
+    self.assertFalse(is_leap(1900))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=1)</code></pre></figure>
+<p>The test is right and the function is wrong: 1900 is divisible by 4 but is not a leap year, because century years must be divisible by 400. A test like this, written from the requirements rather than from the code, is exactly how such bugs are caught before users find them.</p>
+<h3 id="pytest"><code>pytest</code></h3>
+<p>Many Python projects use <code>pytest</code>, a third-party package installed with <code>pip</code>, instead of <code>unittest</code>. Its tests are plain functions using the ordinary <code>assert</code> statement:</p>
+<figure class="code python"><div class="code-cap">Listing 17.6: <code>pytest_style.py</code>: tests in the <code>pytest</code> style</div><button class="copy" type="button">Copy</button><pre><code># test_ files like this are run by pytest, which finds every function named test_...
+from grades import grade
+
+
+def test_grade_o():
+    assert grade(95) == &quot;O&quot;
+
+
+def test_grade_f():
+    assert grade(12) == &quot;F&quot;
+
+
+if __name__ == &quot;__main__&quot;:
+    # without pytest installed we can still call the tests ourselves
+    test_grade_o()
+    test_grade_f()
+    print(&quot;2 tests passed&quot;)</code></pre></figure>
+<p>Running <code>pytest</code> in a folder finds every file named <code>test_*.py</code>, runs every function named <code>test_*</code>, and reports failures with the values involved. It also runs <code>unittest</code> tests, so you can move to it whenever you like.</p>
+<h3 id="test-driven-development">Test-Driven Development</h3>
+<p>Some programmers write the tests <em>before</em> the code. In <strong>test-driven development</strong> (TDD), you write a test for the next small piece of behaviour, watch it fail, write just enough code to make it pass, tidy the code, and repeat. The tests become an exact, executable statement of the requirements, and the code never gets ahead of them.</p>
+<nav class="pager"><a class="prev" href="01.html">&larr; Debugging</a><a class="next" href="03.html">Logging &rarr;</a></nav>
+    <footer class="site-footer">
+  <nav aria-label="Site information">
+    <a href="../../about.html">About</a>
+    <a href="../../contact.html">Contact</a>
+    <a href="../../privacy.html">Privacy Policy</a>
+    <a href="../../terms.html">Terms &amp; Disclaimer</a>
+  </nav>
+  <p>&copy; 2026 Akshaya Kumar Dash. All rights reserved. Code examples are available under the
+  <a href="../../terms.html#code">MIT License</a>.
+  &ldquo;Python&rdquo; is a registered trademark of the Python Software Foundation; this site is not
+  affiliated with the PSF.</p>
+</footer>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
