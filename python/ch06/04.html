@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>String Methods - Chapter 6 - Python Programming</title>
+<link rel="canonical" href="https://learnconcepts.in/python/ch06/04.html">
+<meta name="description" content="A method is a function that belongs to a type of object. You call it with a dot after the object: name.upper(). Strings come with about forty-five...">
+<link rel="stylesheet" href="../assets/style.css">
+
+<script>
+  // apply the saved theme before the page is drawn, to avoid a flash
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the chapter menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">Python Programming</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark mode">Dark</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapters">
+    <a class="home-link" href="../index.html">Book home</a>
+    <a class="home-link" href="../preface.html">Preface</a>
+    <a class="home-link" href="../../index.html">All books on Learn Concepts</a>
+    <ol class="chapters"><li class="part">Part I: Python Fundamentals</li><li><details><summary>0. Getting Started: Installing Python</summary><ol><li><a href="../ch00/index.html">What You Are Installing</a></li><li><a href="../ch00/01.html">Installing Python on Windows</a></li><li><a href="../ch00/02.html">Installing Python on Ubuntu Linux</a></li><li><a href="../ch00/03.html">Talking to Python: Interactive Mode</a></li><li><a href="../ch00/04.html">Writing a Program in a File: Script Mode</a></li><li><a href="../ch00/05.html">IDLE: Python’s Own Editor</a></li><li><a href="../ch00/06.html">Other Editors You May Meet</a></li><li><a href="../ch00/07.html">When Things Go Wrong</a></li><li><a href="../ch00/08.html">Working Without a Computer of Your Own (Optional)</a></li><li><a href="../ch00/09.html">Chapter Summary</a></li><li><a href="../ch00/10.html">Quick Check</a></li><li><a href="../ch00/11.html">Practice Problems</a></li><li><a href="../ch00/12.html">Exam-Style Questions</a></li><li><a href="../ch00/13.html">Further Reading</a></li></ol></details></li><li><details><summary>1. Introduction to Python</summary><ol><li><a href="../ch01/index.html">What Is Python?</a></li><li><a href="../ch01/01.html">A Short History</a></li><li><a href="../ch01/02.html">Features of Python</a></li><li><a href="../ch01/03.html">Where Python Is Used</a></li><li><a href="../ch01/04.html">The Python Interpreter</a></li><li><a href="../ch01/05.html">Interactive Mode and Script Mode</a></li><li><a href="../ch01/06.html">The Structure of a Python Program</a></li><li><a href="../ch01/07.html">How a Python Program Is Executed</a></li><li><a href="../ch01/08.html">Common Misconceptions</a></li><li><a href="../ch01/09.html">Chapter Summary</a></li><li><a href="../ch01/10.html">Quick Check</a></li><li><a href="../ch01/11.html">Practice Problems</a></li><li><a href="../ch01/12.html">Exam-Style Questions</a></li><li><a href="../ch01/13.html">Further Reading</a></li></ol></details></li><li><details><summary>2. Python Fundamentals</summary><ol><li><a href="../ch02/index.html">The Character Set</a></li><li><a href="../ch02/01.html">Tokens</a></li><li><a href="../ch02/02.html">Keywords</a></li><li><a href="../ch02/03.html">Identifiers</a></li><li><a href="../ch02/04.html">Variables and Assignment</a></li><li><a href="../ch02/05.html">Comments</a></li><li><a href="../ch02/06.html">Indentation and Statements</a></li><li><a href="../ch02/07.html">Literals and Constants</a></li><li><a href="../ch02/08.html">Output with print()</a></li><li><a href="../ch02/09.html">Input with input()</a></li><li><a href="../ch02/10.html">Type Conversion</a></li><li><a href="../ch02/11.html">Putting It Together</a></li><li><a href="../ch02/12.html">Common Mistakes</a></li><li><a href="../ch02/13.html">Chapter Summary</a></li><li><a href="../ch02/14.html">Quick Check</a></li><li><a href="../ch02/15.html">Practice Problems</a></li><li><a href="../ch02/16.html">Exam-Style Questions</a></li><li><a href="../ch02/17.html">Further Reading</a></li></ol></details></li><li><details><summary>3. Data Types and Operators</summary><ol><li><a href="../ch03/index.html">Data Types</a></li><li><a href="../ch03/01.html">Operators and Expressions</a></li><li><a href="../ch03/02.html">Arithmetic Operators</a></li><li><a href="../ch03/03.html">Relational Operators</a></li><li><a href="../ch03/04.html">Logical Operators</a></li><li><a href="../ch03/05.html">Assignment Operators</a></li><li><a href="../ch03/06.html">Bitwise Operators</a></li><li><a href="../ch03/07.html">Membership Operators</a></li><li><a href="../ch03/08.html">Identity Operators</a></li><li><a href="../ch03/09.html">Precedence and Associativity</a></li><li><a href="../ch03/10.html">Programs Using Operators</a></li><li><a href="../ch03/11.html">Common Mistakes</a></li><li><a href="../ch03/12.html">Chapter Summary</a></li><li><a href="../ch03/13.html">Quick Check</a></li><li><a href="../ch03/14.html">Practice Problems</a></li><li><a href="../ch03/15.html">Exam-Style Questions</a></li><li><a href="../ch03/16.html">Further Reading</a></li></ol></details></li><li><details><summary>4. Making Decisions</summary><ol><li><a href="../ch04/index.html">The if Statement</a></li><li><a href="../ch04/01.html">The if-else Statement</a></li><li><a href="../ch04/02.html">The if-elif-else Ladder</a></li><li><a href="../ch04/03.html">Nested Conditions</a></li><li><a href="../ch04/04.html">What Counts as True</a></li><li><a href="../ch04/05.html">The Conditional Expression</a></li><li><a href="../ch04/06.html">The match Statement (Optional)</a></li><li><a href="../ch04/07.html">Common Mistakes</a></li><li><a href="../ch04/08.html">Chapter Summary</a></li><li><a href="../ch04/09.html">Quick Check</a></li><li><a href="../ch04/10.html">Practice Problems</a></li><li><a href="../ch04/11.html">Exam-Style Questions</a></li><li><a href="../ch04/12.html">Further Reading</a></li></ol></details></li><li><details><summary>5. Loops</summary><ol><li><a href="../ch05/index.html">The while Loop</a></li><li><a href="../ch05/01.html">The for Loop</a></li><li><a href="../ch05/02.html">Choosing Between while and for</a></li><li><a href="../ch05/03.html">Nested Loops</a></li><li><a href="../ch05/04.html">break: Leaving a Loop Early</a></li><li><a href="../ch05/05.html">continue: Skipping to the Next Iteration</a></li><li><a href="../ch05/06.html">pass: Doing Nothing</a></li><li><a href="../ch05/07.html">The else Clause of a Loop</a></li><li><a href="../ch05/08.html">Putting It Together</a></li><li><a href="../ch05/09.html">Common Mistakes</a></li><li><a href="../ch05/10.html">Chapter Summary</a></li><li><a href="../ch05/11.html">Quick Check</a></li><li><a href="../ch05/12.html">Practice Problems</a></li><li><a href="../ch05/13.html">Exam-Style Questions</a></li><li><a href="../ch05/14.html">Further Reading</a></li></ol></details></li><li class="part">Part II: Strings, Collections and Functions</li><li><details open><summary>6. Strings</summary><ol><li><a href="../ch06/index.html">A String Is a Sequence of Characters</a></li><li><a href="../ch06/01.html">Strings Cannot Be Changed</a></li><li><a href="../ch06/02.html">Operations on Strings</a></li><li><a href="../ch06/03.html">Going Through a String</a></li><li><a href="../ch06/04.html" aria-current="page">String Methods</a></li><li><a href="../ch06/05.html">Formatting Output</a></li><li><a href="../ch06/06.html">Raw Strings</a></li><li><a href="../ch06/07.html">Putting It Together</a></li><li><a href="../ch06/08.html">Common Mistakes</a></li><li><a href="../ch06/09.html">Chapter Summary</a></li><li><a href="../ch06/10.html">Quick Check</a></li><li><a href="../ch06/11.html">Practice Problems</a></li><li><a href="../ch06/12.html">Exam-Style Questions</a></li><li><a href="../ch06/13.html">Further Reading</a></li></ol></details></li><li><details><summary>7. Lists and Tuples</summary><ol><li><a href="../ch07/index.html">Creating and Reading Lists</a></li><li><a href="../ch07/01.html">Lists Can Be Changed</a></li><li><a href="../ch07/02.html">Operations and Built-in Functions</a></li><li><a href="../ch07/03.html">Going Through a List</a></li><li><a href="../ch07/04.html">List Methods</a></li><li><a href="../ch07/05.html">Aliasing and Copying</a></li><li><a href="../ch07/06.html">Lists of Lists</a></li><li><a href="../ch07/07.html">List Comprehensions</a></li><li><a href="../ch07/08.html">Tuples</a></li><li><a href="../ch07/09.html">Putting It Together</a></li><li><a href="../ch07/10.html">Common Mistakes</a></li><li><a href="../ch07/11.html">Chapter Summary</a></li><li><a href="../ch07/12.html">Quick Check</a></li><li><a href="../ch07/13.html">Practice Problems</a></li><li><a href="../ch07/14.html">Exam-Style Questions</a></li><li><a href="../ch07/15.html">Further Reading</a></li></ol></details></li><li><details><summary>8. Dictionaries and Sets</summary><ol><li><a href="../ch08/index.html">Creating and Using Dictionaries</a></li><li><a href="../ch08/01.html">Going Through a Dictionary</a></li><li><a href="../ch08/02.html">Dictionary Methods</a></li><li><a href="../ch08/03.html">Counting with a Dictionary</a></li><li><a href="../ch08/04.html">Nesting Dictionaries and Lists</a></li><li><a href="../ch08/05.html">What Can Be a Key?</a></li><li><a href="../ch08/06.html">Dictionary Comprehensions</a></li><li><a href="../ch08/07.html">Sets</a></li><li><a href="../ch08/08.html">Choosing the Right Collection</a></li><li><a href="../ch08/09.html">Putting It Together</a></li><li><a href="../ch08/10.html">Common Mistakes</a></li><li><a href="../ch08/11.html">Chapter Summary</a></li><li><a href="../ch08/12.html">Quick Check</a></li><li><a href="../ch08/13.html">Practice Problems</a></li><li><a href="../ch08/14.html">Exam-Style Questions</a></li><li><a href="../ch08/15.html">Further Reading</a></li></ol></details></li><li><details><summary>9. Functions</summary><ol><li><a href="../ch09/index.html">Defining and Calling a Function</a></li><li><a href="../ch09/01.html">Parameters and Return Values</a></li><li><a href="../ch09/02.html">Kinds of Arguments</a></li><li><a href="../ch09/03.html">Scope: Where a Name Can Be Seen</a></li><li><a href="../ch09/04.html">Passing Mutable Objects</a></li><li><a href="../ch09/05.html">Documenting Functions</a></li><li><a href="../ch09/06.html">Functions as Values</a></li><li><a href="../ch09/07.html">Recursion</a></li><li><a href="../ch09/08.html">Useful Built-in Functions</a></li><li><a href="../ch09/09.html">Organising a Program into Functions</a></li><li><a href="../ch09/10.html">Putting It Together</a></li><li><a href="../ch09/11.html">Common Mistakes</a></li><li><a href="../ch09/12.html">Chapter Summary</a></li><li><a href="../ch09/13.html">Quick Check</a></li><li><a href="../ch09/14.html">Practice Problems</a></li><li><a href="../ch09/15.html">Exam-Style Questions</a></li><li><a href="../ch09/16.html">Further Reading</a></li></ol></details></li><li class="part">Part III: Objects, Errors and Modules</li><li><details><summary>10. Classes and Objects</summary><ol><li><a href="../ch10/index.html">Classes and Objects</a></li><li><a href="../ch10/01.html">The Constructor and Methods</a></li><li><a href="../ch10/02.html">A Fuller Example: A Bank Account</a></li><li><a href="../ch10/03.html">Class Attributes and Instance Attributes</a></li><li><a href="../ch10/04.html">Everything Is an Object</a></li><li><a href="../ch10/05.html">Special Methods</a></li><li><a href="../ch10/06.html">Designing with Classes</a></li><li><a href="../ch10/07.html">Data Classes</a></li><li><a href="../ch10/08.html">Common Mistakes</a></li><li><a href="../ch10/09.html">Chapter Summary</a></li><li><a href="../ch10/10.html">Quick Check</a></li><li><a href="../ch10/11.html">Practice Problems</a></li><li><a href="../ch10/12.html">Exam-Style Questions</a></li><li><a href="../ch10/13.html">Further Reading</a></li></ol></details></li><li><details><summary>11. Principles of Object-Oriented Programming</summary><ol><li><a href="../ch11/index.html">Inheritance</a></li><li><a href="../ch11/01.html">Polymorphism</a></li><li><a href="../ch11/02.html">Encapsulation</a></li><li><a href="../ch11/03.html">Abstraction</a></li><li><a href="../ch11/04.html">Class Methods and Static Methods</a></li><li><a href="../ch11/05.html">Putting It Together: A Payroll</a></li><li><a href="../ch11/06.html">Common Mistakes</a></li><li><a href="../ch11/07.html">Chapter Summary</a></li><li><a href="../ch11/08.html">Quick Check</a></li><li><a href="../ch11/09.html">Practice Problems</a></li><li><a href="../ch11/10.html">Exam-Style Questions</a></li><li><a href="../ch11/11.html">Further Reading</a></li></ol></details></li><li><details><summary>12. Exceptions</summary><ol><li><a href="../ch12/index.html">What Is an Exception?</a></li><li><a href="../ch12/01.html">Catching Exceptions: try and except</a></li><li><a href="../ch12/02.html">else and finally</a></li><li><a href="../ch12/03.html">Raising Exceptions</a></li><li><a href="../ch12/04.html">Defining Your Own Exceptions</a></li><li><a href="../ch12/05.html">Two Styles: LBYL and EAFP</a></li><li><a href="../ch12/06.html">Assertions</a></li><li><a href="../ch12/07.html">Putting It Together: Robust Marks Entry</a></li><li><a href="../ch12/08.html">Common Mistakes</a></li><li><a href="../ch12/09.html">Chapter Summary</a></li><li><a href="../ch12/10.html">Quick Check</a></li><li><a href="../ch12/11.html">Practice Problems</a></li><li><a href="../ch12/12.html">Exam-Style Questions</a></li><li><a href="../ch12/13.html">Further Reading</a></li></ol></details></li><li><details><summary>13. Modules, Iterators, Generators and Decorators</summary><ol><li><a href="../ch13/index.html">Modules and import</a></li><li><a href="../ch13/01.html">A Tour of the Standard Library</a></li><li><a href="../ch13/02.html">Writing Your Own Modules</a></li><li><a href="../ch13/03.html">Packages</a></li><li><a href="../ch13/04.html">Installing Packages with pip</a></li><li><a href="../ch13/05.html">Iterators</a></li><li><a href="../ch13/06.html">Generators</a></li><li><a href="../ch13/07.html">Decorators</a></li><li><a href="../ch13/08.html">Common Mistakes</a></li><li><a href="../ch13/09.html">Chapter Summary</a></li><li><a href="../ch13/10.html">Quick Check</a></li><li><a href="../ch13/11.html">Practice Problems</a></li><li><a href="../ch13/12.html">Exam-Style Questions</a></li><li><a href="../ch13/13.html">Further Reading</a></li></ol></details></li><li class="part">Part IV: Working with Data</li><li><details><summary>14. Files</summary><ol><li><a href="../ch14/index.html">Opening, Reading and Writing</a></li><li><a href="../ch14/01.html">Processing Text Files</a></li><li><a href="../ch14/02.html">When Files Go Wrong</a></li><li><a href="../ch14/03.html">CSV Files</a></li><li><a href="../ch14/04.html">JSON Files</a></li><li><a href="../ch14/05.html">Binary Files</a></li><li><a href="../ch14/06.html">Files and Folders with pathlib</a></li><li><a href="../ch14/07.html">Putting It Together: An Expense Diary</a></li><li><a href="../ch14/08.html">Common Mistakes</a></li><li><a href="../ch14/09.html">Chapter Summary</a></li><li><a href="../ch14/10.html">Quick Check</a></li><li><a href="../ch14/11.html">Practice Problems</a></li><li><a href="../ch14/12.html">Exam-Style Questions</a></li><li><a href="../ch14/13.html">Further Reading</a></li></ol></details></li><li><details><summary>15. Regular Expressions and Data Processing</summary><ol><li><a href="../ch15/index.html">Regular Expressions</a></li><li><a href="../ch15/01.html">The collections Module</a></li><li><a href="../ch15/02.html">itertools and functools</a></li><li><a href="../ch15/03.html">Putting It Together</a></li><li><a href="../ch15/04.html">Common Mistakes</a></li><li><a href="../ch15/05.html">Chapter Summary</a></li><li><a href="../ch15/06.html">Quick Check</a></li><li><a href="../ch15/07.html">Practice Problems</a></li><li><a href="../ch15/08.html">Exam-Style Questions</a></li><li><a href="../ch15/09.html">Further Reading</a></li></ol></details></li><li><details><summary>16. Databases with SQLite</summary><ol><li><a href="../ch16/index.html">Relational Databases in Brief</a></li><li><a href="../ch16/01.html">A First Database Program</a></li><li><a href="../ch16/02.html">Create, Read, Update, Delete</a></li><li><a href="../ch16/03.html">Never Build SQL from Strings</a></li><li><a href="../ch16/04.html">Asking Questions with SELECT</a></li><li><a href="../ch16/05.html">Several Tables and Joins</a></li><li><a href="../ch16/06.html">Transactions</a></li><li><a href="../ch16/07.html">Putting It Together</a></li><li><a href="../ch16/08.html">Common Mistakes</a></li><li><a href="../ch16/09.html">Chapter Summary</a></li><li><a href="../ch16/10.html">Quick Check</a></li><li><a href="../ch16/11.html">Practice Problems</a></li><li><a href="../ch16/12.html">Exam-Style Questions</a></li><li><a href="../ch16/13.html">Further Reading</a></li></ol></details></li><li><details><summary>17. Software Development Practice</summary><ol><li><a href="../ch17/index.html">The Software Development Life Cycle</a></li><li><a href="../ch17/01.html">Debugging</a></li><li><a href="../ch17/02.html">Testing</a></li><li><a href="../ch17/03.html">Logging</a></li><li><a href="../ch17/04.html">Writing Readable Code</a></li><li><a href="../ch17/05.html">Managing a Project</a></li><li><a href="../ch17/06.html">Common Mistakes</a></li><li><a href="../ch17/07.html">Chapter Summary</a></li><li><a href="../ch17/08.html">Quick Check</a></li><li><a href="../ch17/09.html">Practice Problems</a></li><li><a href="../ch17/10.html">Exam-Style Questions</a></li><li><a href="../ch17/11.html">Further Reading</a></li></ol></details></li><li class="part">Part V: Data Structures and Algorithms</li><li><details><summary>18. Algorithm Analysis and Recursion</summary><ol><li><a href="../ch18/index.html">What Is an Algorithm?</a></li><li><a href="../ch18/01.html">Measuring Efficiency</a></li><li><a href="../ch18/02.html">Big-O Notation</a></li><li><a href="../ch18/03.html">Thinking Recursively</a></li><li><a href="../ch18/04.html">Classic Recursive Problems</a></li><li><a href="../ch18/05.html">Recursion or Iteration?</a></li><li><a href="../ch18/06.html">Common Mistakes</a></li><li><a href="../ch18/07.html">Chapter Summary</a></li><li><a href="../ch18/08.html">Quick Check</a></li><li><a href="../ch18/09.html">Practice Problems</a></li><li><a href="../ch18/10.html">Exam-Style Questions</a></li><li><a href="../ch18/11.html">Further Reading</a></li></ol></details></li><li><details><summary>19. Searching and Sorting</summary><ol><li><a href="../ch19/index.html">Linear Search</a></li><li><a href="../ch19/01.html">Binary Search</a></li><li><a href="../ch19/02.html">Simple Sorting Algorithms</a></li><li><a href="../ch19/03.html">Divide and Conquer: Merge Sort</a></li><li><a href="../ch19/04.html">Quick Sort</a></li><li><a href="../ch19/05.html">Comparing the Algorithms</a></li><li><a href="../ch19/06.html">Common Mistakes</a></li><li><a href="../ch19/07.html">Chapter Summary</a></li><li><a href="../ch19/08.html">Quick Check</a></li><li><a href="../ch19/09.html">Practice Problems</a></li><li><a href="../ch19/10.html">Exam-Style Questions</a></li><li><a href="../ch19/11.html">Further Reading</a></li></ol></details></li><li><details><summary>20. Stacks and Queues</summary><ol><li><a href="../ch20/index.html">Abstract Data Types</a></li><li><a href="../ch20/01.html">Stacks</a></li><li><a href="../ch20/02.html">Arithmetic Expressions</a></li><li><a href="../ch20/03.html">Queues</a></li><li><a href="../ch20/04.html">Priority Queues</a></li><li><a href="../ch20/05.html">Putting It Together: Simulating a Counter</a></li><li><a href="../ch20/06.html">Choosing an Implementation</a></li><li><a href="../ch20/07.html">Common Mistakes</a></li><li><a href="../ch20/08.html">Chapter Summary</a></li><li><a href="../ch20/09.html">Quick Check</a></li><li><a href="../ch20/10.html">Practice Problems</a></li><li><a href="../ch20/11.html">Exam-Style Questions</a></li><li><a href="../ch20/12.html">Further Reading</a></li></ol></details></li><li><details><summary>21. Linked Lists</summary><ol><li><a href="../ch21/index.html">Nodes and References</a></li><li><a href="../ch21/01.html">A Linked List Class</a></li><li><a href="../ch21/02.html">Doubly Linked Lists</a></li><li><a href="../ch21/03.html">Circular Linked Lists</a></li><li><a href="../ch21/04.html">An Application: Polynomials</a></li><li><a href="../ch21/05.html">Linked Lists or Python Lists?</a></li><li><a href="../ch21/06.html">Common Mistakes</a></li><li><a href="../ch21/07.html">Chapter Summary</a></li><li><a href="../ch21/08.html">Quick Check</a></li><li><a href="../ch21/09.html">Practice Problems</a></li><li><a href="../ch21/10.html">Exam-Style Questions</a></li><li><a href="../ch21/11.html">Further Reading</a></li></ol></details></li><li><details><summary>22. Trees and Binary Search Trees</summary><ol><li><a href="../ch22/index.html">Tree Terminology</a></li><li><a href="../ch22/01.html">Binary Trees in Python</a></li><li><a href="../ch22/02.html">Expression Trees</a></li><li><a href="../ch22/03.html">Binary Search Trees</a></li><li><a href="../ch22/04.html">Heaps</a></li><li><a href="../ch22/05.html">Common Mistakes</a></li><li><a href="../ch22/06.html">Chapter Summary</a></li><li><a href="../ch22/07.html">Quick Check</a></li><li><a href="../ch22/08.html">Practice Problems</a></li><li><a href="../ch22/09.html">Exam-Style Questions</a></li><li><a href="../ch22/10.html">Further Reading</a></li><li><a href="../ch22/11.html">Where Next?</a></li></ol></details></li></ol>
+    
+  </nav>
+  <div class="scrim" hidden></div>
+  <main class="content">
+    <p class="crumb">Chapter 6 &middot; Strings</p><h2 id="string-methods">String Methods</h2>
+<p>A <strong>method</strong> is a function that belongs to a type of object. You call it with a dot after the object: <code>name.upper()</code>. Strings come with about forty-five methods. You will not need all of them, but a dozen or so turn up in almost every program that handles text. Remember the rule of Section 6.2 as you read: no string method changes the string it is called on. Those that seem to “change” it return a new string, which you must store or use.</p>
+<h3 id="changing-case">Changing Case</h3>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">name = &quot;akshaya KUMAR dash&quot;</strong>
+&gt;&gt;&gt; <strong class="typed">name.upper()</strong>
+&#39;AKSHAYA KUMAR DASH&#39;
+&gt;&gt;&gt; <strong class="typed">name.lower()</strong>
+&#39;akshaya kumar dash&#39;
+&gt;&gt;&gt; <strong class="typed">name.title()</strong>
+&#39;Akshaya Kumar Dash&#39;
+&gt;&gt;&gt; <strong class="typed">name.capitalize()</strong>
+&#39;Akshaya kumar dash&#39;
+&gt;&gt;&gt; <strong class="typed">name.swapcase()</strong>
+&#39;AKSHAYA kumar DASH&#39;
+&gt;&gt;&gt; <strong class="typed">name</strong>
+&#39;akshaya KUMAR dash&#39;</code></pre></figure>
+<p><code>title()</code> capitalises the first letter of every word; <code>capitalize()</code> capitalises only the first character of the whole string and lowers the rest. The last line proves the point about immutability: after five method calls, <code>name</code> is exactly as it was.</p>
+<p>The most practical use of case methods is in comparisons. A user may type <code>yes</code>, <code>Yes</code> or <code>YES</code>; testing <code>answer.lower() == "yes"</code> accepts all three.</p>
+<h3 id="searching">Searching</h3>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">s = &quot;banana bread&quot;</strong>
+&gt;&gt;&gt; <strong class="typed">s.find(&quot;an&quot;)</strong>
+1
+&gt;&gt;&gt; <strong class="typed">s.find(&quot;an&quot;, 2)</strong>
+3
+&gt;&gt;&gt; <strong class="typed">s.rfind(&quot;an&quot;)</strong>
+3
+&gt;&gt;&gt; <strong class="typed">s.find(&quot;xyz&quot;)</strong>
+-1
+&gt;&gt;&gt; <strong class="typed">s.index(&quot;bread&quot;)</strong>
+7
+&gt;&gt;&gt; <strong class="typed">s.count(&quot;a&quot;)</strong>
+4
+&gt;&gt;&gt; <strong class="typed">s.count(&quot;an&quot;)</strong>
+2
+&gt;&gt;&gt; <strong class="typed">s.startswith(&quot;ban&quot;)</strong>
+True
+&gt;&gt;&gt; <strong class="typed">s.endswith(&quot;.txt&quot;)</strong>
+False
+&gt;&gt;&gt; <strong class="typed">s.index(&quot;xyz&quot;)</strong>
+Traceback (most recent call last):
+  File &quot;&lt;python-input-10&gt;&quot;, line 1, in &lt;module&gt;
+    s.index(&quot;xyz&quot;)
+    ~~~~~~~^^^^^^^
+ValueError: substring not found</code></pre></figure>
+<p><code>find(sub)</code> returns the index where <code>sub</code> first occurs, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> if it does not occur at all. An optional second argument says where to start looking, and <code>rfind</code> searches from the right. <code>index</code> does the same job as <code>find</code> but raises <code>ValueError</code> when the text is missing, which is better when a missing value really is a mistake. <code>count</code> counts non-overlapping occurrences. <code>startswith</code> and <code>endswith</code> are clearer than slicing when you are checking a prefix or a file extension.</p>
+<p>If you only want to know <em>whether</em> something occurs, <code>in</code> is clearer than <code>find</code>: write <code>if "@" in email:</code>, not <code>if email.find("@") != -1:</code>.</p>
+<h3 id="testing-the-kind-of-characters">Testing the Kind of Characters</h3>
+<p>These methods return <code>True</code> or <code>False</code>, and are mostly used for checking input before converting or storing it:</p>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">&quot;12345&quot;.isdigit()</strong>
+True
+&gt;&gt;&gt; <strong class="typed">&quot;12.5&quot;.isdigit()</strong>
+False
+&gt;&gt;&gt; <strong class="typed">&quot;Puri&quot;.isalpha()</strong>
+True
+&gt;&gt;&gt; <strong class="typed">&quot;Puri 2&quot;.isalpha()</strong>
+False
+&gt;&gt;&gt; <strong class="typed">&quot;CSE4171&quot;.isalnum()</strong>
+True
+&gt;&gt;&gt; <strong class="typed">&quot;   &quot;.isspace()</strong>
+True
+&gt;&gt;&gt; <strong class="typed">&quot;ITER&quot;.isupper()</strong>
+True
+&gt;&gt;&gt; <strong class="typed">&quot;Hello World&quot;.istitle()</strong>
+True
+&gt;&gt;&gt; <strong class="typed">&quot;&quot;.isdigit()</strong>
+False</code></pre></figure>
+<p>Each test is true only if the string is non-empty and <em>every</em> character passes. So <code>"12.5".isdigit()</code> is false, because of the dot, and <code>"".isdigit()</code> is false because there is nothing to test. The second fact is handy: <code>s.isdigit()</code> rejects both an empty entry and one containing letters, so it is a good check before <code>int(s)</code>, provided negative numbers are not allowed.</p>
+<h3 id="removing-and-replacing">Removing and Replacing</h3>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">raw = &quot;   Rahul Sahu   \n&quot;</strong>
+&gt;&gt;&gt; <strong class="typed">raw.strip()</strong>
+&#39;Rahul Sahu&#39;
+&gt;&gt;&gt; <strong class="typed">raw.lstrip()</strong>
+&#39;Rahul Sahu   \n&#39;
+&gt;&gt;&gt; <strong class="typed">raw.rstrip()</strong>
+&#39;   Rahul Sahu&#39;
+&gt;&gt;&gt; <strong class="typed">&quot;***50***&quot;.strip(&quot;*&quot;)</strong>
+&#39;50&#39;
+&gt;&gt;&gt; <strong class="typed">&quot;9437-012-345&quot;.replace(&quot;-&quot;, &quot;&quot;)</strong>
+&#39;9437012345&#39;
+&gt;&gt;&gt; <strong class="typed">&quot;a-b-c-d&quot;.replace(&quot;-&quot;, &quot;+&quot;, 2)</strong>
+&#39;a+b+c-d&#39;</code></pre></figure>
+<p><code>strip()</code> removes whitespace (spaces, tabs and newlines) from both ends; <code>lstrip()</code> and <code>rstrip()</code> work on one end only. With an argument, they remove those characters instead of whitespace. <code>strip()</code> never touches the inside of a string: the space between “Rahul” and “Sahu” stays. Calling <code>.strip()</code> on whatever the user types is a good habit, since stray spaces before or after an entry are common and invisible.</p>
+<p><code>replace(old, new)</code> replaces every occurrence, or only the first few if you give a count.</p>
+<h3 id="splitting-and-joining">Splitting and Joining</h3>
+<p><code>split()</code> breaks a string into pieces and returns them as a <strong>list</strong>, Python’s general-purpose sequence, which Chapter 7 covers in full. For now it is enough to know that a list is written in square brackets, can be indexed and sliced like a string, and works with <code>for</code> and <code>len()</code>. <code>join()</code> does the reverse, gluing a sequence of strings together with a separator.</p>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">&quot;Puri Konark Bhubaneswar&quot;.split()</strong>
+[&#39;Puri&#39;, &#39;Konark&#39;, &#39;Bhubaneswar&#39;]
+&gt;&gt;&gt; <strong class="typed">&quot;10,20,30,40&quot;.split(&quot;,&quot;)</strong>
+[&#39;10&#39;, &#39;20&#39;, &#39;30&#39;, &#39;40&#39;]
+&gt;&gt;&gt; <strong class="typed">&quot;  many   spaces   here &quot;.split()</strong>
+[&#39;many&#39;, &#39;spaces&#39;, &#39;here&#39;]
+&gt;&gt;&gt; <strong class="typed">&quot;2026-12-25&quot;.split(&quot;-&quot;)</strong>
+[&#39;2026&#39;, &#39;12&#39;, &#39;25&#39;]
+&gt;&gt;&gt; <strong class="typed">&quot;a,b,,c&quot;.split(&quot;,&quot;)</strong>
+[&#39;a&#39;, &#39;b&#39;, &#39;&#39;, &#39;c&#39;]
+&gt;&gt;&gt; <strong class="typed">&quot;one two three&quot;.split(maxsplit=1)</strong>
+[&#39;one&#39;, &#39;two three&#39;]
+&gt;&gt;&gt; <strong class="typed">&quot; &quot;.join([&quot;Java&quot;, &quot;and&quot;, &quot;Python&quot;])</strong>
+&#39;Java and Python&#39;
+&gt;&gt;&gt; <strong class="typed">&quot;-&quot;.join(&quot;ABC&quot;)</strong>
+&#39;A-B-C&#39;
+&gt;&gt;&gt; <strong class="typed">&quot;, &quot;.join([&quot;Rice&quot;, &quot;Dal&quot;, &quot;Curd&quot;])</strong>
+&#39;Rice, Dal, Curd&#39;</code></pre></figure>
+<p>With no argument, <code>split()</code> splits at any run of whitespace and ignores spaces at the ends, which is usually what you want for words typed by a person. With an argument it splits at exactly that separator, so two commas in a row give an empty piece. Look at how <code>join</code> is written: the separator comes first, <code>" ".join(words)</code>, because <code>join</code> is a method of the separator string.</p>
+<h3 id="alignment">Alignment</h3>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">&quot;ITER&quot;.center(12, &quot;*&quot;)</strong>
+&#39;****ITER****&#39;
+&gt;&gt;&gt; <strong class="typed">&quot;ITER&quot;.ljust(10) + &quot;|&quot;</strong>
+&#39;ITER      |&#39;
+&gt;&gt;&gt; <strong class="typed">&quot;ITER&quot;.rjust(10) + &quot;|&quot;</strong>
+&#39;      ITER|&#39;
+&gt;&gt;&gt; <strong class="typed">&quot;42&quot;.zfill(5)</strong>
+&#39;00042&#39;
+&gt;&gt;&gt; <strong class="typed">&quot;-42&quot;.zfill(5)</strong>
+&#39;-0042&#39;</code></pre></figure>
+<p>These pad a string to a given width. <code>zfill</code> pads with zeros and keeps a minus sign in front. In new code, the f-string format specifications of the next section do the same job more flexibly. Table 6.1 collects the methods of this section.</p>
+<div class="table-wrap"><table>
+<caption>Table 6.1: Frequently used string methods (<code>s</code> is any string)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Method</strong></th>
+<th style="text-align: left;"><strong>Returns</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>s.upper()</code>, <code>s.lower()</code></td>
+<td style="text-align: left;">a copy in capitals / small letters</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>s.title()</code>, <code>s.capitalize()</code></td>
+<td style="text-align: left;">each word / only the first character capitalised</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>s.swapcase()</code></td>
+<td style="text-align: left;">a copy with the case of every letter reversed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>s.find(sub)</code>, <code>s.rfind(sub)</code></td>
+<td style="text-align: left;">lowest / highest index of <code>sub</code>, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>s.index(sub)</code></td>
+<td style="text-align: left;">like <code>find</code>, but raises <code>ValueError</code> if absent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>s.count(sub)</code></td>
+<td style="text-align: left;">the number of non-overlapping occurrences</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>s.startswith(p)</code>, <code>s.endswith(p)</code></td>
+<td style="text-align: left;"><code>True</code> if <code>s</code> begins / ends with <code>p</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>s.isdigit()</code>, <code>s.isalpha()</code>, <code>s.isalnum()</code></td>
+<td style="text-align: left;"><code>True</code> if non-empty and all digits / letters / letters or digits</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>s.isupper()</code>, <code>s.islower()</code>, <code>s.isspace()</code></td>
+<td style="text-align: left;"><code>True</code> if all cased letters are capitals / small; all whitespace</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>s.strip()</code>, <code>s.lstrip()</code>, <code>s.rstrip()</code></td>
+<td style="text-align: left;">a copy with whitespace (or given characters) removed from the ends</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>s.replace(old, new)</code></td>
+<td style="text-align: left;">a copy with every <code>old</code> replaced by <code>new</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>s.split(sep)</code></td>
+<td style="text-align: left;">a list of the pieces between separators</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sep.join(seq)</code></td>
+<td style="text-align: left;">the strings in <code>seq</code> joined with <code>sep</code> between them</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>s.center(w)</code>, <code>s.ljust(w)</code>, <code>s.rjust(w)</code></td>
+<td style="text-align: left;">a copy padded to width <code>w</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>s.zfill(w)</code></td>
+<td style="text-align: left;">a copy padded on the left with zeros</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout"><div class="callout-title">Finding out for yourself</div>
+<p>You do not have to memorise method names. At the <code>&gt;&gt;&gt;</code> prompt, <code>dir(str)</code> lists every string method and <code>help(str.center)</code> describes one of them. In IDLE, type a string, a dot, and pause: a list of methods pops up.</p>
+</aside>
+<nav class="pager"><a class="prev" href="03.html">&larr; Going Through a String</a><a class="next" href="05.html">Formatting Output &rarr;</a></nav>
+    <footer class="site-footer">
+  <nav aria-label="Site information">
+    <a href="../../about.html">About</a>
+    <a href="../../contact.html">Contact</a>
+    <a href="../../privacy.html">Privacy Policy</a>
+    <a href="../../terms.html">Terms &amp; Disclaimer</a>
+  </nav>
+  <p>&copy; 2026 Akshaya Kumar Dash. All rights reserved. Code examples are available under the
+  <a href="../../terms.html#code">MIT License</a>.
+  &ldquo;Python&rdquo; is a registered trademark of the Python Software Foundation; this site is not
+  affiliated with the PSF.</p>
+</footer>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

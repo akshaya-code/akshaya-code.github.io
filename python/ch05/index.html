@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The while Loop - Chapter 5 - Python Programming</title>
+<link rel="canonical" href="https://learnconcepts.in/python/ch05/">
+<meta name="description" content="Suppose you had to print the numbers from 1 to 100. With what you know so far, that means writing one hundred print statements. Now suppose it is 1 to...">
+<link rel="stylesheet" href="../assets/style.css">
+
+<script>
+  // apply the saved theme before the page is drawn, to avoid a flash
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open the chapter menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">Python Programming</a>
+  <button class="theme-btn" type="button" aria-label="Switch between light and dark mode">Dark</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Chapters">
+    <a class="home-link" href="../index.html">Book home</a>
+    <a class="home-link" href="../preface.html">Preface</a>
+    <a class="home-link" href="../../index.html">All books on Learn Concepts</a>
+    <ol class="chapters"><li class="part">Part I: Python Fundamentals</li><li><details><summary>0. Getting Started: Installing Python</summary><ol><li><a href="../ch00/index.html">What You Are Installing</a></li><li><a href="../ch00/01.html">Installing Python on Windows</a></li><li><a href="../ch00/02.html">Installing Python on Ubuntu Linux</a></li><li><a href="../ch00/03.html">Talking to Python: Interactive Mode</a></li><li><a href="../ch00/04.html">Writing a Program in a File: Script Mode</a></li><li><a href="../ch00/05.html">IDLE: Python’s Own Editor</a></li><li><a href="../ch00/06.html">Other Editors You May Meet</a></li><li><a href="../ch00/07.html">When Things Go Wrong</a></li><li><a href="../ch00/08.html">Working Without a Computer of Your Own (Optional)</a></li><li><a href="../ch00/09.html">Chapter Summary</a></li><li><a href="../ch00/10.html">Quick Check</a></li><li><a href="../ch00/11.html">Practice Problems</a></li><li><a href="../ch00/12.html">Exam-Style Questions</a></li><li><a href="../ch00/13.html">Further Reading</a></li></ol></details></li><li><details><summary>1. Introduction to Python</summary><ol><li><a href="../ch01/index.html">What Is Python?</a></li><li><a href="../ch01/01.html">A Short History</a></li><li><a href="../ch01/02.html">Features of Python</a></li><li><a href="../ch01/03.html">Where Python Is Used</a></li><li><a href="../ch01/04.html">The Python Interpreter</a></li><li><a href="../ch01/05.html">Interactive Mode and Script Mode</a></li><li><a href="../ch01/06.html">The Structure of a Python Program</a></li><li><a href="../ch01/07.html">How a Python Program Is Executed</a></li><li><a href="../ch01/08.html">Common Misconceptions</a></li><li><a href="../ch01/09.html">Chapter Summary</a></li><li><a href="../ch01/10.html">Quick Check</a></li><li><a href="../ch01/11.html">Practice Problems</a></li><li><a href="../ch01/12.html">Exam-Style Questions</a></li><li><a href="../ch01/13.html">Further Reading</a></li></ol></details></li><li><details><summary>2. Python Fundamentals</summary><ol><li><a href="../ch02/index.html">The Character Set</a></li><li><a href="../ch02/01.html">Tokens</a></li><li><a href="../ch02/02.html">Keywords</a></li><li><a href="../ch02/03.html">Identifiers</a></li><li><a href="../ch02/04.html">Variables and Assignment</a></li><li><a href="../ch02/05.html">Comments</a></li><li><a href="../ch02/06.html">Indentation and Statements</a></li><li><a href="../ch02/07.html">Literals and Constants</a></li><li><a href="../ch02/08.html">Output with print()</a></li><li><a href="../ch02/09.html">Input with input()</a></li><li><a href="../ch02/10.html">Type Conversion</a></li><li><a href="../ch02/11.html">Putting It Together</a></li><li><a href="../ch02/12.html">Common Mistakes</a></li><li><a href="../ch02/13.html">Chapter Summary</a></li><li><a href="../ch02/14.html">Quick Check</a></li><li><a href="../ch02/15.html">Practice Problems</a></li><li><a href="../ch02/16.html">Exam-Style Questions</a></li><li><a href="../ch02/17.html">Further Reading</a></li></ol></details></li><li><details><summary>3. Data Types and Operators</summary><ol><li><a href="../ch03/index.html">Data Types</a></li><li><a href="../ch03/01.html">Operators and Expressions</a></li><li><a href="../ch03/02.html">Arithmetic Operators</a></li><li><a href="../ch03/03.html">Relational Operators</a></li><li><a href="../ch03/04.html">Logical Operators</a></li><li><a href="../ch03/05.html">Assignment Operators</a></li><li><a href="../ch03/06.html">Bitwise Operators</a></li><li><a href="../ch03/07.html">Membership Operators</a></li><li><a href="../ch03/08.html">Identity Operators</a></li><li><a href="../ch03/09.html">Precedence and Associativity</a></li><li><a href="../ch03/10.html">Programs Using Operators</a></li><li><a href="../ch03/11.html">Common Mistakes</a></li><li><a href="../ch03/12.html">Chapter Summary</a></li><li><a href="../ch03/13.html">Quick Check</a></li><li><a href="../ch03/14.html">Practice Problems</a></li><li><a href="../ch03/15.html">Exam-Style Questions</a></li><li><a href="../ch03/16.html">Further Reading</a></li></ol></details></li><li><details><summary>4. Making Decisions</summary><ol><li><a href="../ch04/index.html">The if Statement</a></li><li><a href="../ch04/01.html">The if-else Statement</a></li><li><a href="../ch04/02.html">The if-elif-else Ladder</a></li><li><a href="../ch04/03.html">Nested Conditions</a></li><li><a href="../ch04/04.html">What Counts as True</a></li><li><a href="../ch04/05.html">The Conditional Expression</a></li><li><a href="../ch04/06.html">The match Statement (Optional)</a></li><li><a href="../ch04/07.html">Common Mistakes</a></li><li><a href="../ch04/08.html">Chapter Summary</a></li><li><a href="../ch04/09.html">Quick Check</a></li><li><a href="../ch04/10.html">Practice Problems</a></li><li><a href="../ch04/11.html">Exam-Style Questions</a></li><li><a href="../ch04/12.html">Further Reading</a></li></ol></details></li><li><details open><summary>5. Loops</summary><ol><li><a href="../ch05/index.html" aria-current="page">The while Loop</a></li><li><a href="../ch05/01.html">The for Loop</a></li><li><a href="../ch05/02.html">Choosing Between while and for</a></li><li><a href="../ch05/03.html">Nested Loops</a></li><li><a href="../ch05/04.html">break: Leaving a Loop Early</a></li><li><a href="../ch05/05.html">continue: Skipping to the Next Iteration</a></li><li><a href="../ch05/06.html">pass: Doing Nothing</a></li><li><a href="../ch05/07.html">The else Clause of a Loop</a></li><li><a href="../ch05/08.html">Putting It Together</a></li><li><a href="../ch05/09.html">Common Mistakes</a></li><li><a href="../ch05/10.html">Chapter Summary</a></li><li><a href="../ch05/11.html">Quick Check</a></li><li><a href="../ch05/12.html">Practice Problems</a></li><li><a href="../ch05/13.html">Exam-Style Questions</a></li><li><a href="../ch05/14.html">Further Reading</a></li></ol></details></li><li class="part">Part II: Strings, Collections and Functions</li><li><details><summary>6. Strings</summary><ol><li><a href="../ch06/index.html">A String Is a Sequence of Characters</a></li><li><a href="../ch06/01.html">Strings Cannot Be Changed</a></li><li><a href="../ch06/02.html">Operations on Strings</a></li><li><a href="../ch06/03.html">Going Through a String</a></li><li><a href="../ch06/04.html">String Methods</a></li><li><a href="../ch06/05.html">Formatting Output</a></li><li><a href="../ch06/06.html">Raw Strings</a></li><li><a href="../ch06/07.html">Putting It Together</a></li><li><a href="../ch06/08.html">Common Mistakes</a></li><li><a href="../ch06/09.html">Chapter Summary</a></li><li><a href="../ch06/10.html">Quick Check</a></li><li><a href="../ch06/11.html">Practice Problems</a></li><li><a href="../ch06/12.html">Exam-Style Questions</a></li><li><a href="../ch06/13.html">Further Reading</a></li></ol></details></li><li><details><summary>7. Lists and Tuples</summary><ol><li><a href="../ch07/index.html">Creating and Reading Lists</a></li><li><a href="../ch07/01.html">Lists Can Be Changed</a></li><li><a href="../ch07/02.html">Operations and Built-in Functions</a></li><li><a href="../ch07/03.html">Going Through a List</a></li><li><a href="../ch07/04.html">List Methods</a></li><li><a href="../ch07/05.html">Aliasing and Copying</a></li><li><a href="../ch07/06.html">Lists of Lists</a></li><li><a href="../ch07/07.html">List Comprehensions</a></li><li><a href="../ch07/08.html">Tuples</a></li><li><a href="../ch07/09.html">Putting It Together</a></li><li><a href="../ch07/10.html">Common Mistakes</a></li><li><a href="../ch07/11.html">Chapter Summary</a></li><li><a href="../ch07/12.html">Quick Check</a></li><li><a href="../ch07/13.html">Practice Problems</a></li><li><a href="../ch07/14.html">Exam-Style Questions</a></li><li><a href="../ch07/15.html">Further Reading</a></li></ol></details></li><li><details><summary>8. Dictionaries and Sets</summary><ol><li><a href="../ch08/index.html">Creating and Using Dictionaries</a></li><li><a href="../ch08/01.html">Going Through a Dictionary</a></li><li><a href="../ch08/02.html">Dictionary Methods</a></li><li><a href="../ch08/03.html">Counting with a Dictionary</a></li><li><a href="../ch08/04.html">Nesting Dictionaries and Lists</a></li><li><a href="../ch08/05.html">What Can Be a Key?</a></li><li><a href="../ch08/06.html">Dictionary Comprehensions</a></li><li><a href="../ch08/07.html">Sets</a></li><li><a href="../ch08/08.html">Choosing the Right Collection</a></li><li><a href="../ch08/09.html">Putting It Together</a></li><li><a href="../ch08/10.html">Common Mistakes</a></li><li><a href="../ch08/11.html">Chapter Summary</a></li><li><a href="../ch08/12.html">Quick Check</a></li><li><a href="../ch08/13.html">Practice Problems</a></li><li><a href="../ch08/14.html">Exam-Style Questions</a></li><li><a href="../ch08/15.html">Further Reading</a></li></ol></details></li><li><details><summary>9. Functions</summary><ol><li><a href="../ch09/index.html">Defining and Calling a Function</a></li><li><a href="../ch09/01.html">Parameters and Return Values</a></li><li><a href="../ch09/02.html">Kinds of Arguments</a></li><li><a href="../ch09/03.html">Scope: Where a Name Can Be Seen</a></li><li><a href="../ch09/04.html">Passing Mutable Objects</a></li><li><a href="../ch09/05.html">Documenting Functions</a></li><li><a href="../ch09/06.html">Functions as Values</a></li><li><a href="../ch09/07.html">Recursion</a></li><li><a href="../ch09/08.html">Useful Built-in Functions</a></li><li><a href="../ch09/09.html">Organising a Program into Functions</a></li><li><a href="../ch09/10.html">Putting It Together</a></li><li><a href="../ch09/11.html">Common Mistakes</a></li><li><a href="../ch09/12.html">Chapter Summary</a></li><li><a href="../ch09/13.html">Quick Check</a></li><li><a href="../ch09/14.html">Practice Problems</a></li><li><a href="../ch09/15.html">Exam-Style Questions</a></li><li><a href="../ch09/16.html">Further Reading</a></li></ol></details></li><li class="part">Part III: Objects, Errors and Modules</li><li><details><summary>10. Classes and Objects</summary><ol><li><a href="../ch10/index.html">Classes and Objects</a></li><li><a href="../ch10/01.html">The Constructor and Methods</a></li><li><a href="../ch10/02.html">A Fuller Example: A Bank Account</a></li><li><a href="../ch10/03.html">Class Attributes and Instance Attributes</a></li><li><a href="../ch10/04.html">Everything Is an Object</a></li><li><a href="../ch10/05.html">Special Methods</a></li><li><a href="../ch10/06.html">Designing with Classes</a></li><li><a href="../ch10/07.html">Data Classes</a></li><li><a href="../ch10/08.html">Common Mistakes</a></li><li><a href="../ch10/09.html">Chapter Summary</a></li><li><a href="../ch10/10.html">Quick Check</a></li><li><a href="../ch10/11.html">Practice Problems</a></li><li><a href="../ch10/12.html">Exam-Style Questions</a></li><li><a href="../ch10/13.html">Further Reading</a></li></ol></details></li><li><details><summary>11. Principles of Object-Oriented Programming</summary><ol><li><a href="../ch11/index.html">Inheritance</a></li><li><a href="../ch11/01.html">Polymorphism</a></li><li><a href="../ch11/02.html">Encapsulation</a></li><li><a href="../ch11/03.html">Abstraction</a></li><li><a href="../ch11/04.html">Class Methods and Static Methods</a></li><li><a href="../ch11/05.html">Putting It Together: A Payroll</a></li><li><a href="../ch11/06.html">Common Mistakes</a></li><li><a href="../ch11/07.html">Chapter Summary</a></li><li><a href="../ch11/08.html">Quick Check</a></li><li><a href="../ch11/09.html">Practice Problems</a></li><li><a href="../ch11/10.html">Exam-Style Questions</a></li><li><a href="../ch11/11.html">Further Reading</a></li></ol></details></li><li><details><summary>12. Exceptions</summary><ol><li><a href="../ch12/index.html">What Is an Exception?</a></li><li><a href="../ch12/01.html">Catching Exceptions: try and except</a></li><li><a href="../ch12/02.html">else and finally</a></li><li><a href="../ch12/03.html">Raising Exceptions</a></li><li><a href="../ch12/04.html">Defining Your Own Exceptions</a></li><li><a href="../ch12/05.html">Two Styles: LBYL and EAFP</a></li><li><a href="../ch12/06.html">Assertions</a></li><li><a href="../ch12/07.html">Putting It Together: Robust Marks Entry</a></li><li><a href="../ch12/08.html">Common Mistakes</a></li><li><a href="../ch12/09.html">Chapter Summary</a></li><li><a href="../ch12/10.html">Quick Check</a></li><li><a href="../ch12/11.html">Practice Problems</a></li><li><a href="../ch12/12.html">Exam-Style Questions</a></li><li><a href="../ch12/13.html">Further Reading</a></li></ol></details></li><li><details><summary>13. Modules, Iterators, Generators and Decorators</summary><ol><li><a href="../ch13/index.html">Modules and import</a></li><li><a href="../ch13/01.html">A Tour of the Standard Library</a></li><li><a href="../ch13/02.html">Writing Your Own Modules</a></li><li><a href="../ch13/03.html">Packages</a></li><li><a href="../ch13/04.html">Installing Packages with pip</a></li><li><a href="../ch13/05.html">Iterators</a></li><li><a href="../ch13/06.html">Generators</a></li><li><a href="../ch13/07.html">Decorators</a></li><li><a href="../ch13/08.html">Common Mistakes</a></li><li><a href="../ch13/09.html">Chapter Summary</a></li><li><a href="../ch13/10.html">Quick Check</a></li><li><a href="../ch13/11.html">Practice Problems</a></li><li><a href="../ch13/12.html">Exam-Style Questions</a></li><li><a href="../ch13/13.html">Further Reading</a></li></ol></details></li><li class="part">Part IV: Working with Data</li><li><details><summary>14. Files</summary><ol><li><a href="../ch14/index.html">Opening, Reading and Writing</a></li><li><a href="../ch14/01.html">Processing Text Files</a></li><li><a href="../ch14/02.html">When Files Go Wrong</a></li><li><a href="../ch14/03.html">CSV Files</a></li><li><a href="../ch14/04.html">JSON Files</a></li><li><a href="../ch14/05.html">Binary Files</a></li><li><a href="../ch14/06.html">Files and Folders with pathlib</a></li><li><a href="../ch14/07.html">Putting It Together: An Expense Diary</a></li><li><a href="../ch14/08.html">Common Mistakes</a></li><li><a href="../ch14/09.html">Chapter Summary</a></li><li><a href="../ch14/10.html">Quick Check</a></li><li><a href="../ch14/11.html">Practice Problems</a></li><li><a href="../ch14/12.html">Exam-Style Questions</a></li><li><a href="../ch14/13.html">Further Reading</a></li></ol></details></li><li><details><summary>15. Regular Expressions and Data Processing</summary><ol><li><a href="../ch15/index.html">Regular Expressions</a></li><li><a href="../ch15/01.html">The collections Module</a></li><li><a href="../ch15/02.html">itertools and functools</a></li><li><a href="../ch15/03.html">Putting It Together</a></li><li><a href="../ch15/04.html">Common Mistakes</a></li><li><a href="../ch15/05.html">Chapter Summary</a></li><li><a href="../ch15/06.html">Quick Check</a></li><li><a href="../ch15/07.html">Practice Problems</a></li><li><a href="../ch15/08.html">Exam-Style Questions</a></li><li><a href="../ch15/09.html">Further Reading</a></li></ol></details></li><li><details><summary>16. Databases with SQLite</summary><ol><li><a href="../ch16/index.html">Relational Databases in Brief</a></li><li><a href="../ch16/01.html">A First Database Program</a></li><li><a href="../ch16/02.html">Create, Read, Update, Delete</a></li><li><a href="../ch16/03.html">Never Build SQL from Strings</a></li><li><a href="../ch16/04.html">Asking Questions with SELECT</a></li><li><a href="../ch16/05.html">Several Tables and Joins</a></li><li><a href="../ch16/06.html">Transactions</a></li><li><a href="../ch16/07.html">Putting It Together</a></li><li><a href="../ch16/08.html">Common Mistakes</a></li><li><a href="../ch16/09.html">Chapter Summary</a></li><li><a href="../ch16/10.html">Quick Check</a></li><li><a href="../ch16/11.html">Practice Problems</a></li><li><a href="../ch16/12.html">Exam-Style Questions</a></li><li><a href="../ch16/13.html">Further Reading</a></li></ol></details></li><li><details><summary>17. Software Development Practice</summary><ol><li><a href="../ch17/index.html">The Software Development Life Cycle</a></li><li><a href="../ch17/01.html">Debugging</a></li><li><a href="../ch17/02.html">Testing</a></li><li><a href="../ch17/03.html">Logging</a></li><li><a href="../ch17/04.html">Writing Readable Code</a></li><li><a href="../ch17/05.html">Managing a Project</a></li><li><a href="../ch17/06.html">Common Mistakes</a></li><li><a href="../ch17/07.html">Chapter Summary</a></li><li><a href="../ch17/08.html">Quick Check</a></li><li><a href="../ch17/09.html">Practice Problems</a></li><li><a href="../ch17/10.html">Exam-Style Questions</a></li><li><a href="../ch17/11.html">Further Reading</a></li></ol></details></li><li class="part">Part V: Data Structures and Algorithms</li><li><details><summary>18. Algorithm Analysis and Recursion</summary><ol><li><a href="../ch18/index.html">What Is an Algorithm?</a></li><li><a href="../ch18/01.html">Measuring Efficiency</a></li><li><a href="../ch18/02.html">Big-O Notation</a></li><li><a href="../ch18/03.html">Thinking Recursively</a></li><li><a href="../ch18/04.html">Classic Recursive Problems</a></li><li><a href="../ch18/05.html">Recursion or Iteration?</a></li><li><a href="../ch18/06.html">Common Mistakes</a></li><li><a href="../ch18/07.html">Chapter Summary</a></li><li><a href="../ch18/08.html">Quick Check</a></li><li><a href="../ch18/09.html">Practice Problems</a></li><li><a href="../ch18/10.html">Exam-Style Questions</a></li><li><a href="../ch18/11.html">Further Reading</a></li></ol></details></li><li><details><summary>19. Searching and Sorting</summary><ol><li><a href="../ch19/index.html">Linear Search</a></li><li><a href="../ch19/01.html">Binary Search</a></li><li><a href="../ch19/02.html">Simple Sorting Algorithms</a></li><li><a href="../ch19/03.html">Divide and Conquer: Merge Sort</a></li><li><a href="../ch19/04.html">Quick Sort</a></li><li><a href="../ch19/05.html">Comparing the Algorithms</a></li><li><a href="../ch19/06.html">Common Mistakes</a></li><li><a href="../ch19/07.html">Chapter Summary</a></li><li><a href="../ch19/08.html">Quick Check</a></li><li><a href="../ch19/09.html">Practice Problems</a></li><li><a href="../ch19/10.html">Exam-Style Questions</a></li><li><a href="../ch19/11.html">Further Reading</a></li></ol></details></li><li><details><summary>20. Stacks and Queues</summary><ol><li><a href="../ch20/index.html">Abstract Data Types</a></li><li><a href="../ch20/01.html">Stacks</a></li><li><a href="../ch20/02.html">Arithmetic Expressions</a></li><li><a href="../ch20/03.html">Queues</a></li><li><a href="../ch20/04.html">Priority Queues</a></li><li><a href="../ch20/05.html">Putting It Together: Simulating a Counter</a></li><li><a href="../ch20/06.html">Choosing an Implementation</a></li><li><a href="../ch20/07.html">Common Mistakes</a></li><li><a href="../ch20/08.html">Chapter Summary</a></li><li><a href="../ch20/09.html">Quick Check</a></li><li><a href="../ch20/10.html">Practice Problems</a></li><li><a href="../ch20/11.html">Exam-Style Questions</a></li><li><a href="../ch20/12.html">Further Reading</a></li></ol></details></li><li><details><summary>21. Linked Lists</summary><ol><li><a href="../ch21/index.html">Nodes and References</a></li><li><a href="../ch21/01.html">A Linked List Class</a></li><li><a href="../ch21/02.html">Doubly Linked Lists</a></li><li><a href="../ch21/03.html">Circular Linked Lists</a></li><li><a href="../ch21/04.html">An Application: Polynomials</a></li><li><a href="../ch21/05.html">Linked Lists or Python Lists?</a></li><li><a href="../ch21/06.html">Common Mistakes</a></li><li><a href="../ch21/07.html">Chapter Summary</a></li><li><a href="../ch21/08.html">Quick Check</a></li><li><a href="../ch21/09.html">Practice Problems</a></li><li><a href="../ch21/10.html">Exam-Style Questions</a></li><li><a href="../ch21/11.html">Further Reading</a></li></ol></details></li><li><details><summary>22. Trees and Binary Search Trees</summary><ol><li><a href="../ch22/index.html">Tree Terminology</a></li><li><a href="../ch22/01.html">Binary Trees in Python</a></li><li><a href="../ch22/02.html">Expression Trees</a></li><li><a href="../ch22/03.html">Binary Search Trees</a></li><li><a href="../ch22/04.html">Heaps</a></li><li><a href="../ch22/05.html">Common Mistakes</a></li><li><a href="../ch22/06.html">Chapter Summary</a></li><li><a href="../ch22/07.html">Quick Check</a></li><li><a href="../ch22/08.html">Practice Problems</a></li><li><a href="../ch22/09.html">Exam-Style Questions</a></li><li><a href="../ch22/10.html">Further Reading</a></li><li><a href="../ch22/11.html">Where Next?</a></li></ol></details></li></ol>
+    
+  </nav>
+  <div class="scrim" hidden></div>
+  <main class="content">
+    <p class="crumb">Chapter 5 &middot; Loops</p><h1>Chapter 5: Loops</h1>
+<p>Suppose you had to print the numbers from 1 to 100. With what you know so far, that means writing one hundred <code>print</code> statements. Now suppose it is 1 to a number the user types. You cannot write the program at all, because you do not know in advance how many statements to write.</p>
+<p>Computers are good at doing the same thing many times without getting bored or careless, and a <strong>loop</strong> is how you ask for it. A loop runs a block of statements repeatedly, either while a condition stays true or once for each item in a sequence. Python has exactly two loop statements, <code>while</code> and <code>for</code>, and three statements that adjust their behaviour: <code>break</code>, <code>continue</code> and <code>pass</code>. With these, and the decisions of Chapter 4, you can write any algorithm there is.</p>
+<h2 id="the-while-loop">The <code>while</code> Loop</h2>
+<p>A <code>while</code> loop repeats its body for as long as a condition is true:</p>
+<figure class="code python"><button class="copy" type="button">Copy</button><pre><code>while condition:
+    statements</code></pre></figure>
+<p>Python tests the condition. If it is true, the body runs, and then Python goes back and tests the condition again. When the condition is found to be false, the loop ends and the program continues after it. Each run of the body is called an <strong>iteration</strong>. If the condition is false the very first time, the body never runs at all.</p>
+<figure class="code python"><div class="code-cap">Listing 5.1: <code>countdown.py</code>: a <code>while</code> loop</div><button class="copy" type="button">Copy</button><pre><code>n = 5
+while n &gt; 0:
+    print(n, end=&quot; &quot;)
+    n -= 1
+print(&quot;Lift-off!&quot;)</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>5 4 3 2 1 Lift-off!</code></pre></figure>
+<p>Almost every <code>while</code> loop has the three parts visible here:</p>
+<ol>
+<li><p><strong>initialisation</strong> before the loop: <code>n = 5</code>;</p></li>
+<li><p>a <strong>test</strong> that decides whether to go round again: <code>n &gt; 0</code>;</p></li>
+<li><p>an <strong>update</strong> inside the body that moves towards the end: <code>n -= 1</code>.</p></li>
+</ol>
+<p>Leave out the update and the condition never changes. If it starts true, it stays true, and the loop runs for ever: an <strong>infinite loop</strong>. Your program then appears to hang, printing endlessly or doing nothing visible. Press <code>Ctrl+C</code> to stop it (in IDLE, use <em>Shell</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> <em>Interrupt Execution</em>), then find the missing update.</p>
+<h3 id="loops-that-stop-on-a-signal">Loops That Stop on a Signal</h3>
+<p><code>while</code> is the natural loop when you do not know in advance how many times to go round. A common pattern reads values until the user enters a special <strong>sentinel</strong> value that means “stop”, here 0:</p>
+<figure class="code python"><div class="code-cap">Listing 5.2: <code>sum_until.py</code>: a sentinel-controlled loop</div><button class="copy" type="button">Copy</button><pre><code># sum_until.py -- add numbers until the user enters 0
+total = 0
+count = 0
+number = float(input(&quot;Number (0 to stop): &quot;))
+while number != 0:
+    total += number
+    count += 1
+    number = float(input(&quot;Number (0 to stop): &quot;))
+
+print(&quot;Numbers entered:&quot;, count)
+print(&quot;Total:&quot;, total)
+if count &gt; 0:
+    print(&quot;Average:&quot;, total / count)</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>Number (0 to stop): <strong class="typed">45</strong>
+Number (0 to stop): <strong class="typed">30</strong>
+Number (0 to stop): <strong class="typed">72.5</strong>
+Number (0 to stop): <strong class="typed">0</strong>
+Numbers entered: 3
+Total: 147.5
+Average: 49.166666666666664</code></pre></figure>
+<p>Notice the shape: one <code>input</code> before the loop, to get the first value, and another at the <em>end</em> of the body, to get the next. The test then examines each new value before it is used. The <code>if count &gt; 0</code> at the end protects against dividing by zero when the very first number entered is 0.</p>
+<h3 id="taking-a-number-apart">Taking a Number Apart</h3>
+<p>Combined with <code>// 10</code> and <code>% 10</code> from Chapter 3, a <code>while</code> loop can process the digits of a number of any length, one at a time from the right:</p>
+<figure class="code python"><div class="code-cap">Listing 5.3: <code>reverse.py</code>: reversing the digits of a number</div><button class="copy" type="button">Copy</button><pre><code># reverse.py -- reverse the digits of a number and add them up
+n = int(input(&quot;Enter a positive whole number: &quot;))
+original = n
+reversed_n = 0
+digit_sum = 0
+while n &gt; 0:
+    digit = n % 10
+    reversed_n = reversed_n * 10 + digit
+    digit_sum += digit
+    n //= 10
+print(&quot;Reversed:&quot;, reversed_n)
+print(&quot;Sum of digits:&quot;, digit_sum)
+print(&quot;Palindrome:&quot;, original == reversed_n)</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>Enter a positive whole number: <strong class="typed">12321</strong>
+Reversed: 12321
+Sum of digits: 9
+Palindrome: True</code></pre></figure>
+<p>A <strong>trace table</strong>, which records the value of each variable after every iteration, is the best way to understand a loop like this, and examiners love asking for one. Here is the trace for the input 1234:</p>
+<div class="table-wrap"><table>
+<caption>Table 5.1: Trace of <code>reverse.py</code> for the input 1234</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Iteration</strong></th>
+<th style="text-align: center;"><strong><code>digit</code></strong></th>
+<th style="text-align: center;"><strong><code>reversed_n</code></strong></th>
+<th style="text-align: center;"><strong><code>digit_sum</code></strong></th>
+<th style="text-align: center;"><strong><code>n</code> after <code>//= 10</code></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">before</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1234</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">123</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">43</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">432</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4321</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>After the fourth iteration <code>n</code> is 0, the test <code>n &gt; 0</code> is false, and the loop ends with <code>reversed_n</code> equal to 4321.</p>
+<h3 id="euclids-algorithm">Euclid’s Algorithm</h3>
+<p>One of the oldest algorithms in the world, recorded by Euclid more than two thousand years ago, finds the greatest common divisor (GCD) of two numbers. It rests on one fact: the GCD of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is the same as the GCD of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> and the remainder <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>y</mi></mrow></mrow><annotation encoding="application/x-tex">x \bmod y</annotation></semantics></math>. Repeating that step until the remainder is zero leaves the answer:</p>
+<figure class="code python"><div class="code-cap">Listing 5.4: <code>gcd.py</code>: Euclid’s algorithm</div><button class="copy" type="button">Copy</button><pre><code># gcd.py -- Euclid&#39;s algorithm
+a = int(input(&quot;a: &quot;))
+b = int(input(&quot;b: &quot;))
+x, y = a, b
+while y != 0:
+    x, y = y, x % y
+print(f&quot;GCD of {a} and {b} is {x}&quot;)
+print(f&quot;LCM of {a} and {b} is {a * b // x}&quot;)</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>a: <strong class="typed">84</strong>
+b: <strong class="typed">36</strong>
+GCD of 84 and 36 is 12
+LCM of 84 and 36 is 252</code></pre></figure>
+<p>For 84 and 36 the pairs are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>84</mn><mo>,</mo><mn>36</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>36</mn><mo>,</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(84, 36) \rightarrow (36, 12) \rightarrow (12, 0)</annotation></semantics></math>, so the GCD is 12 after just two iterations. The simultaneous assignment <code>x, y = y, x % y</code> from Chapter 2 makes the step a single line. The LCM then follows from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">LCM</mtext><mo>×</mo><mtext mathvariant="normal">GCD</mtext><mo>=</mo><mi>a</mi><mo>×</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\text{LCM} \times \text{GCD} = a \times b</annotation></semantics></math>.</p>
+<nav class="pager"><a class="prev" href="../ch04/12.html">&larr; Chapter 4</a><a class="next" href="01.html">The for Loop &rarr;</a></nav>
+    <footer class="site-footer">
+  <nav aria-label="Site information">
+    <a href="../../about.html">About</a>
+    <a href="../../contact.html">Contact</a>
+    <a href="../../privacy.html">Privacy Policy</a>
+    <a href="../../terms.html">Terms &amp; Disclaimer</a>
+  </nav>
+  <p>&copy; 2026 Akshaya Kumar Dash. All rights reserved. Code examples are available under the
+  <a href="../../terms.html#code">MIT License</a>.
+  &ldquo;Python&rdquo; is a registered trademark of the Python Software Foundation; this site is not
+  affiliated with the PSF.</p>
+</footer>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
