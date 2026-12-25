@@ -145,3 +145,5 @@ a.zoom { display: block; cursor: zoom-in; }
 .contact-card { font-size: 1.1rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--code-bg); overflow-wrap: anywhere; }
 .licence { font-size: .72rem; white-space: pre-wrap; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: .7rem .8rem; }
 .typed { color: var(--accent); font-weight: 700; }
+/* long inline formulas: scroll within the line instead of widening the page */
+math:not([display="block"]) { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
