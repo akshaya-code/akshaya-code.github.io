@@ -74,3 +74,19 @@
     code.innerHTML = out + esc(src.slice(last));
   });
 })();
+
+// Inline formulas flow with the text. Only a formula too wide for the screen (a long
+// equation on a phone) gets a horizontal scroll box, so ordinary formulas never show
+// scroll arrows next to them.
+(function () {
+  function fit() {
+    document.querySelectorAll('math:not([display="block"])').forEach(function (m) {
+      m.classList.remove('wide');
+      var box = m.closest('td, th, li, p, main') || document.body;
+      if (m.getBoundingClientRect().width > box.clientWidth) m.classList.add('wide');
+    });
+  }
+  fit();
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+})();

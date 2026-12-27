@@ -147,7 +147,7 @@ a.zoom { display: block; cursor: zoom-in; }
 .licence { font-size: .72rem; white-space: pre-wrap; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: .7rem .8rem; }
 .typed { color: var(--accent); font-weight: 700; }
 /* long inline formulas: scroll within the line instead of widening the page */
-math:not([display="block"]) { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+math:not([display="block"]).wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .3em 0; vertical-align: middle; }
 
 /* part headings in the chapter menu (Python book) */
 .chapters li.part { list-style: none; margin: 1rem 0 .3rem; font-size: .72rem; font-weight: 700;
