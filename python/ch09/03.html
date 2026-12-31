@@ -31,7 +31,7 @@
   <main class="content">
     <p class="crumb">Chapter 9 &middot; Functions</p><h2 id="scope-where-a-name-can-be-seen">Scope: Where a Name Can Be Seen</h2>
 <p>A variable created inside a function, including a parameter, is <strong>local</strong> to that function. It comes into existence when the function is called and disappears when the function returns, and no code outside the function can see it. A variable created at the top level of a file is <strong>global</strong>, and can be read anywhere in that file.</p>
-<figure class="code python"><div class="code-cap">Listing 9.6: <code>scope.py</code>: local and global variables</div><button class="copy" type="button">Copy</button><pre><code>count = 0          # a global variable
+<figure class="code python"><div class="code-cap">Listing 9.7: <code>scope.py</code>: local and global variables</div><button class="copy" type="button">Copy</button><pre><code>count = 0          # a global variable
 
 
 def show():
@@ -104,7 +104,7 @@ UnboundLocalError: cannot access local variable &#39;total&#39; where it is not 
 </dd>
 </dl>
 <p>The last rule explains why naming a variable <code>list</code> or <code>sum</code> causes odd errors later: your global variable is found before the built-in function. To assign to a variable of an enclosing function, use <code>nonlocal</code>, the counterpart of <code>global</code>:</p>
-<figure class="code python"><div class="code-cap">Listing 9.7: <code>nonlocal_demo.py</code>: a function that remembers</div><button class="copy" type="button">Copy</button><pre><code>def make_counter():
+<figure class="code python"><div class="code-cap">Listing 9.8: <code>nonlocal_demo.py</code>: a function that remembers</div><button class="copy" type="button">Copy</button><pre><code>def make_counter():
     count = 0
 
     def tick():

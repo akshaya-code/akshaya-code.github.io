@@ -29,7 +29,7 @@
   <main class="content">
     <p class="crumb">Chapter 7 &middot; Methods in Java</p><h2 id="variable-length-arguments-varargs">Variable-Length Arguments (Varargs)</h2>
 <p>Java allows a method to accept a variable number of arguments using the ellipsis (<code>...</code>) notation.</p>
-<figure class="code java"><div class="code-cap">Listing 7.21: A Varargs Method</div><button class="copy" type="button">Copy</button><pre><code>class VarargsDemo {
+<figure class="code java"><div class="code-cap">Listing 7.23: A Varargs Method</div><button class="copy" type="button">Copy</button><pre><code>class VarargsDemo {
     static int sum(int... numbers) {
         int total = 0;
         for (int n : numbers) {
@@ -56,7 +56,7 @@
 <li><p>Zero or more arguments can be passed.</p></li>
 </ul>
 <p>A fixed parameter may appear before the varargs parameter:</p>
-<figure class="code java"><div class="code-cap">Listing 7.22: Fixed Parameter Before Varargs</div><button class="copy" type="button">Copy</button><pre><code>static void display(String name, int... marks) {
+<figure class="code java"><div class="code-cap">Listing 7.24: Fixed Parameter Before Varargs</div><button class="copy" type="button">Copy</button><pre><code>static void display(String name, int... marks) {
     System.out.println(name);
 }
 // Valid calls:
@@ -64,7 +64,7 @@ display(&quot;Rahul&quot;, 80, 90, 85);
 display(&quot;Amit&quot;, 75, 88);
 display(&quot;Ravi&quot;);</code></pre></figure>
 <p>The earlier <code>sum</code> method can also be called with no arguments or with an array:</p>
-<figure class="code java"><div class="code-cap">Listing 7.23: Zero Arguments and an Array Argument</div><button class="copy" type="button">Copy</button><pre><code>sum();                      // 0: zero arguments are allowed
+<figure class="code java"><div class="code-cap">Listing 7.25: Zero Arguments and an Array Argument</div><button class="copy" type="button">Copy</button><pre><code>sum();                      // 0: zero arguments are allowed
 sum(new int[] {1, 2, 3});   // 6: an array may be passed directly</code></pre></figure>
 <nav class="pager"><a class="prev" href="08.html">&larr; Method Overloading and Type Promotion</a><a class="next" href="10.html">Recursion (Optional) &rarr;</a></nav>
     <footer class="site-footer">

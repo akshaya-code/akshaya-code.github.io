@@ -51,6 +51,68 @@
     if (n &gt; 0)
         return 1;
 }   // compile-time error: missing return statement</code></pre></figure>
+<h3 id="what-happens-during-a-method-call-the-call-stack">What Happens During a Method Call: The Call Stack</h3>
+<p>So far we have said that a call “jumps” to the method and a <code>return</code> “comes back”. But how does Java remember <em>where</em> to come back to, and how does each method keep its own variables apart from everyone else’s? The answer is a region of memory called the <strong>call stack</strong>.</p>
+<p>Every time a method is called, the JVM creates a <strong>stack frame</strong> (also called an <em>activation record</em>) for that call and places it on top of the call stack. The frame holds three things:</p>
+<ul>
+<li><p>the method’s <strong>parameters</strong>, already holding the values of the arguments;</p></li>
+<li><p>the method’s <strong>local variables</strong>;</p></li>
+<li><p>the <strong>return point</strong>: the place in the caller where execution must continue afterwards.</p></li>
+</ul>
+<p>Only the frame on the top of the stack is running. Every frame below it is paused, waiting for the call it made to finish. When the method returns, its frame is removed (<em>popped</em>) and all its parameters and local variables disappear with it. The returned value is handed to the caller, whose frame is now on top again, and the caller carries on from its return point.</p>
+<p>The following program prints a message each time a method starts and each time it returns, so we can watch this happen. The indentation shows how deep the stack is.</p>
+<figure class="code java"><div class="code-cap">Listing 7.14: Watching the Call Stack</div><button class="copy" type="button">Copy</button><pre><code>class CallStackDemo {
+    static int square(int x) {
+        System.out.println(&quot;    square(&quot; + x + &quot;) starts&quot;);
+        int result = x * x;
+        System.out.println(&quot;    square(&quot; + x + &quot;) returns &quot; + result);
+        return result;
+    }
+
+    static int sumSquares(int a, int b) {
+        System.out.println(&quot;  sumSquares(&quot; + a + &quot;,&quot; + b + &quot;) starts&quot;);
+        int sa = square(a);
+        int sb = square(b);
+        System.out.println(&quot;  sumSquares returns &quot; + (sa + sb));
+        return sa + sb;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(&quot;main starts&quot;);
+        int total = sumSquares(3, 4);
+        System.out.println(&quot;main receives &quot; + total);
+    }
+}</code></pre></figure>
+<figure class="code output"><div class="code-cap out">Output of <code>CallStackDemo</code></div><button class="copy" type="button">Copy</button><pre><code>main starts
+  sumSquares(3,4) starts
+    square(3) starts
+    square(3) returns 9
+    square(4) starts
+    square(4) returns 16
+  sumSquares returns 25
+main receives 25</code></pre></figure>
+<p>Figure 7.1 shows the stack at seven moments of this run. The frame that is running at each moment is shaded orange.</p>
+<figure>
+<a class="zoom" href="fig1.svg" target="_blank"><img src="fig1.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
+<figcaption>The call stack while <code>CallStackDemo</code> runs. A frame is pushed when a method is called and popped when it returns; the orange frame is the one running.</figcaption>
+</figure>
+<p>Follow the figure step by step.</p>
+<ol>
+<li><p>The JVM calls <code>main</code>. Its frame is the only one on the stack. <code>total</code> has no value yet.</p></li>
+<li><p><code>main</code> calls <code>sumSquares(3, 4)</code>. A new frame is pushed with <code>a = 3</code> and <code>b = 4</code>. <code>main</code> is now paused in the middle of the statement <code>int total = sumSquares(3, 4);</code>.</p></li>
+<li><p><code>sumSquares</code> calls <code>square(a)</code>. A third frame is pushed with <code>x = 3</code>. Notice that <code>x</code> receives a <em>copy</em> of the value of <code>a</code>; this is pass by value (Section 7.13) seen from the inside.</p></li>
+<li><p><code>square</code> returns <code>9</code>. Its frame is popped, so <code>x</code> and <code>result</code> no longer exist. <code>sumSquares</code> is on top again and stores <code>9</code> in <code>sa</code>.</p></li>
+<li><p><code>square(b)</code> is called. A <em>fresh</em> frame is pushed, this time with <code>x = 4</code>. It has nothing to do with the earlier <code>square</code> frame, which is already gone.</p></li>
+<li><p><code>square</code> returns <code>16</code> and its frame is popped; <code>sb</code> becomes <code>16</code>.</p></li>
+<li><p><code>sumSquares</code> returns <code>25</code>. Its frame is popped and <code>main</code> finishes its assignment: <code>total = 25</code>. When <code>main</code> itself ends, its frame is popped, the stack is empty, and the program stops.</p></li>
+</ol>
+<p>The last frame pushed is always the first one popped. This is the <strong>last-in, first-out</strong> (LIFO) order of a stack, the same data structure you will build yourself in Chapter 24. A method can therefore never return before the methods it called have returned.</p>
+<p>The call stack explains several things you will meet again:</p>
+<ul>
+<li><p><strong>Local variables are private to a call.</strong> Each call has its own frame, so two calls to the same method never share their local variables (see Section 7.14).</p></li>
+<li><p><strong>Stack traces.</strong> When an exception is not handled, Java prints the frames that were on the stack at that moment, the top frame first. That list is the <em>stack trace</em> (Chapter 19).</p></li>
+<li><p><strong>Recursion.</strong> A recursive method pushes a new frame for every call. If the calls never stop, the stack fills up and the JVM throws a <code>StackOverflowError</code>. Section 23.2 traces this for recursive calls.</p></li>
+</ul>
 <nav class="pager"><a class="prev" href="05.html">&larr; Static Methods</a><a class="next" href="07.html">Method Overloading &rarr;</a></nav>
     <footer class="site-footer">
   <nav aria-label="Site information">

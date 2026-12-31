@@ -30,7 +30,7 @@
     <p class="crumb">Chapter 7 &middot; Methods in Java</p><h2 id="method-overloading">Method Overloading</h2>
 <p><strong>Method overloading</strong> means defining multiple methods with the same name but different parameter lists within the same class. The parameter lists may differ in the number, types or order of parameter types.</p>
 <h3 id="different-number-of-parameters">Different Number of Parameters</h3>
-<figure class="code java"><div class="code-cap">Listing 7.14: Overloading by Number of Parameters</div><button class="copy" type="button">Copy</button><pre><code>static int add(int a, int b) {
+<figure class="code java"><div class="code-cap">Listing 7.16: Overloading by Number of Parameters</div><button class="copy" type="button">Copy</button><pre><code>static int add(int a, int b) {
     return a + b;
 }
 static int add(int a, int b, int c) {
@@ -39,7 +39,7 @@ static int add(int a, int b, int c) {
 System.out.println(add(10, 20));
 System.out.println(add(10, 20, 30));</code></pre></figure>
 <h3 id="different-data-types">Different Data Types</h3>
-<figure class="code java"><div class="code-cap">Listing 7.15: Overloading by Parameter Types</div><button class="copy" type="button">Copy</button><pre><code>static int add(int a, int b) {
+<figure class="code java"><div class="code-cap">Listing 7.17: Overloading by Parameter Types</div><button class="copy" type="button">Copy</button><pre><code>static int add(int a, int b) {
     return a + b;
 }
 static double add(double a, double b) {
@@ -48,7 +48,7 @@ static double add(double a, double b) {
 System.out.println(add(10, 20));
 System.out.println(add(10.5, 20.5));</code></pre></figure>
 <h3 id="different-order-of-parameters">Different Order of Parameters</h3>
-<figure class="code java"><div class="code-cap">Listing 7.16: Overloading by Parameter Order</div><button class="copy" type="button">Copy</button><pre><code>static void display(int a, double b) {
+<figure class="code java"><div class="code-cap">Listing 7.18: Overloading by Parameter Order</div><button class="copy" type="button">Copy</button><pre><code>static void display(int a, double b) {
     System.out.println(&quot;Integer first&quot;);
 }
 static void display(double a, int b) {
@@ -65,7 +65,7 @@ display(10.5, 20);</code></pre></figure>
 <li><p>Changing only parameter variable names does not constitute overloading.</p></li>
 </ul>
 <p>The following pair is invalid because the parameter lists are identical:</p>
-<figure class="code java"><div class="code-cap">Listing 7.17: Invalid Overloading</div><button class="copy" type="button">Copy</button><pre><code>static int calculate(int a, int b) {
+<figure class="code java"><div class="code-cap">Listing 7.19: Invalid Overloading</div><button class="copy" type="button">Copy</button><pre><code>static int calculate(int a, int b) {
     return a + b;
 }
 static double calculate(int x, int y) {

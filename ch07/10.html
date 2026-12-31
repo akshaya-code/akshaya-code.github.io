@@ -32,7 +32,7 @@
 <p><strong>Recursion</strong> is a programming technique in which a method calls itself. Every recursive method should have a <strong>base condition</strong> that terminates recursion and a recursive call that solves a smaller or simpler problem.</p>
 <h3 id="example-factorial-of-a-number">Example: Factorial of a Number</h3>
 <p>For a non-negative integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, factorial is defined as <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>=</mo><mi>n</mi><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mi>!</mi><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n! = n \times (n-1)!, \qquad 0! = 1.</annotation></semantics></math></p>
-<figure class="code java"><div class="code-cap">Listing 7.24: Recursive Factorial</div><button class="copy" type="button">Copy</button><pre><code>class Factorial {
+<figure class="code java"><div class="code-cap">Listing 7.26: Recursive Factorial</div><button class="copy" type="button">Copy</button><pre><code>class Factorial {
     static int factorial(int n) {
         if (n == 0 || n == 1)
             return 1;
@@ -45,16 +45,16 @@
     }
 }
 // Output: 120</code></pre></figure>
-<p>Figure 7.1 shows how the calls proceed. The calls go <em>down</em> until the base condition is reached; the results then come back <em>up</em>, each caller multiplying the value returned by the call it made.</p>
+<p>Figure 7.2 shows how the calls proceed. The calls go <em>down</em> until the base condition is reached; the results then come back <em>up</em>, each caller multiplying the value returned by the call it made.</p>
 <figure>
-<a class="zoom" href="fig1.svg" target="_blank"><img src="fig1.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
-<figcaption>Recursive evaluation of <code>factorial(5)</code>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">5\times4\times3\times2\times1=120</annotation></semantics></math>.</figcaption>
+<a class="zoom" href="fig2.svg" target="_blank"><img src="fig2.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
+<figcaption>Figure 7.2: Recursive evaluation of <code>factorial(5)</code>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">5\times4\times3\times2\times1=120</annotation></semantics></math>.</figcaption>
 </figure>
 <aside class="callout"><div class="callout-title">Limits of Recursion</div>
 <p>Every call needs memory for its own parameters and local variables. If the base condition is missing, or is never reached, the calls continue until the program runs out of stack space and throws a <code>StackOverflowError</code>. Recursive results can also overflow: <code>factorial(12)</code> is <code>479001600</code>, but with an <code>int</code> result <code>factorial(13)</code> silently gives the wrong value <code>1932053504</code>. Declaring the result <code>long</code> extends the correct range to <code>20!</code>; <code>21!</code> overflows even a <code>long</code>.</p>
 </aside>
 <h3 id="another-example-sum-of-natural-numbers">Another Example: Sum of Natural Numbers</h3>
-<figure class="code java"><div class="code-cap">Listing 7.25: Recursive Sum</div><button class="copy" type="button">Copy</button><pre><code>static int sum(int n) {
+<figure class="code java"><div class="code-cap">Listing 7.27: Recursive Sum</div><button class="copy" type="button">Copy</button><pre><code>static int sum(int n) {
     if (n == 0)
         return 0;
     return n + sum(n - 1);

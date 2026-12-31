@@ -31,7 +31,7 @@
   <main class="content">
     <p class="crumb">Chapter 9 &middot; Functions</p><h2 id="putting-it-together">Putting It Together</h2>
 <h3 id="gcd-and-lcm">GCD and LCM</h3>
-<figure class="code python"><div class="code-cap">Listing 9.12: <code>gcd_lcm.py</code>: functions that use each other</div><button class="copy" type="button">Copy</button><pre><code>def gcd(a, b):
+<figure class="code python"><div class="code-cap">Listing 9.13: <code>gcd_lcm.py</code>: functions that use each other</div><button class="copy" type="button">Copy</button><pre><code>def gcd(a, b):
     while b != 0:
         a, b = b, a % b
     return a
@@ -50,7 +50,7 @@ print(gcd(84, 36), lcm(84, 36), gcd_rec(84, 36))</code></pre></figure>
 <p><code>lcm</code> is built on <code>gcd</code>, using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>b</mi><mi>/</mi><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{lcm}(a, b) = ab /
 \gcd(a, b)</annotation></semantics></math>. <code>gcd_rec</code> is Euclid’s algorithm written recursively, using the conditional expression of Section 4.6; compare it with the loop version above it.</p>
 <h3 id="a-small-statistics-library">A Small Statistics Library</h3>
-<figure class="code python"><div class="code-cap">Listing 9.13: <code>stats_funcs.py</code>: mean, median, mode and standard deviation</div><button class="copy" type="button">Copy</button><pre><code>def mean(values):
+<figure class="code python"><div class="code-cap">Listing 9.14: <code>stats_funcs.py</code>: mean, median, mode and standard deviation</div><button class="copy" type="button">Copy</button><pre><code>def mean(values):
     return sum(values) / len(values)
 
 
@@ -87,7 +87,7 @@ Std. dev.: 11.14</code></pre></figure>
 <p>Each function is a few lines long and named after the statistic it computes. <code>std_dev</code> calls <code>mean</code> rather than repeating its code. The expression inside <code>sum(...)</code> on line 23 is a <strong>generator expression</strong>: a list comprehension without the square brackets, which produces its values one at a time instead of building a list first. Python’s own <code>statistics</code> module provides all four functions, but writing them yourself is the best way to learn what they mean.</p>
 <h3 id="a-calculator-with-a-dispatch-table">A Calculator with a Dispatch Table</h3>
 <p>Because functions are values, they can be stored in a dictionary. This calculator looks up the operator symbol to find the function to call, instead of using an <code>if</code>–<code>elif</code> chain:</p>
-<figure class="code python"><div class="code-cap">Listing 9.14: <code>calculator.py</code>: functions stored in a dictionary</div><button class="copy" type="button">Copy</button><pre><code>def add(a, b):
+<figure class="code python"><div class="code-cap">Listing 9.15: <code>calculator.py</code>: functions stored in a dictionary</div><button class="copy" type="button">Copy</button><pre><code>def add(a, b):
     return a + b
 
 

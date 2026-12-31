@@ -31,7 +31,7 @@
 <p>Java can widen a primitive argument when an exact matching overloaded method is unavailable. For example, an <code>int</code> value can be widened to a <code>long</code>, <code>float</code> or <code>double</code> where applicable.</p>
 <p>Common widening conversions include: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚋𝚢𝚝𝚎</mtext><mo>→</mo><mtext mathvariant="monospace">𝚜𝚑𝚘𝚛𝚝</mtext><mo>→</mo><mtext mathvariant="monospace">𝚒𝚗𝚝</mtext><mo>→</mo><mtext mathvariant="monospace">𝚕𝚘𝚗𝚐</mtext><mo>→</mo><mtext mathvariant="monospace">𝚏𝚕𝚘𝚊𝚝</mtext><mo>→</mo><mtext mathvariant="monospace">𝚍𝚘𝚞𝚋𝚕𝚎</mtext></mrow><annotation encoding="application/x-tex">\texttt{byte} \rightarrow \texttt{short} \rightarrow \texttt{int}
 \rightarrow \texttt{long} \rightarrow \texttt{float} \rightarrow \texttt{double}</annotation></semantics></math> A <code>char</code> can widen to <code>int</code>, <code>long</code>, <code>float</code> or <code>double</code>.</p>
-<figure class="code java"><div class="code-cap">Listing 7.18: Type Promotion in Overload Resolution</div><button class="copy" type="button">Copy</button><pre><code>class PromotionDemo {
+<figure class="code java"><div class="code-cap">Listing 7.20: Type Promotion in Overload Resolution</div><button class="copy" type="button">Copy</button><pre><code>class PromotionDemo {
     static void display(double n) {
         System.out.println(&quot;Double method&quot;);
     }
@@ -45,13 +45,13 @@
 <p>Java selects the most specific applicable overload according to its method-invocation rules. Overload resolution is not based on the return type.</p>
 <h3 id="which-overload-is-chosen">Which Overload Is Chosen?</h3>
 <p>When several overloads could accept a call, Java works in three phases: first it looks for a match using only identity and widening conversions; only if none exists does it allow boxing (for example <code>int</code> to <code>Integer</code>); and only then does it consider varargs methods. Within a phase, the most specific method wins.</p>
-<figure class="code java"><div class="code-cap">Listing 7.19: Choosing Among Overloads</div><button class="copy" type="button">Copy</button><pre><code>static void show(double n) { System.out.println(&quot;double&quot;); }
+<figure class="code java"><div class="code-cap">Listing 7.21: Choosing Among Overloads</div><button class="copy" type="button">Copy</button><pre><code>static void show(double n) { System.out.println(&quot;double&quot;); }
 static void show(long n)   { System.out.println(&quot;long&quot;); }
 
 show(10);    // long   (int widens to long or double; long is more specific)
 show(&#39;A&#39;);   // long   (char widens to long or double)
 show(2.5f);  // double (float widens only to double)</code></pre></figure>
-<figure class="code java"><div class="code-cap">Listing 7.20: Widening, Boxing and Varargs</div><button class="copy" type="button">Copy</button><pre><code>static void pick(int n)     { System.out.println(&quot;int&quot;); }
+<figure class="code java"><div class="code-cap">Listing 7.22: Widening, Boxing and Varargs</div><button class="copy" type="button">Copy</button><pre><code>static void pick(int n)     { System.out.println(&quot;int&quot;); }
 static void pick(Integer n) { System.out.println(&quot;Integer&quot;); }
 static void pick(int... n)  { System.out.println(&quot;varargs&quot;); }
 

@@ -31,7 +31,7 @@
   <main class="content">
     <p class="crumb">Chapter 9 &middot; Functions</p><h2 id="recursion">Recursion</h2>
 <p>A function may call itself. This is called <strong>recursion</strong>, and it is the natural way to express a problem that contains a smaller copy of itself. The factorial is the classic example: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>=</mo><mi>n</mi><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow><annotation encoding="application/x-tex">n! = n \times (n-1)!</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>!</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0! = 1</annotation></semantics></math>.</p>
-<figure class="code python"><div class="code-cap">Listing 9.9: <code>factorial_rec.py</code>: a recursive function</div><button class="copy" type="button">Copy</button><pre><code>def factorial(n):
+<figure class="code python"><div class="code-cap">Listing 9.10: <code>factorial_rec.py</code>: a recursive function</div><button class="copy" type="button">Copy</button><pre><code>def factorial(n):
     if n == 0:          # base case: stops the recursion
         return 1
     return n * factorial(n - 1)   # recursive case
@@ -53,7 +53,7 @@ print(&quot;20! =&quot;, factorial(20))</code></pre></figure>
 <li><p>a <strong>recursive case</strong>, which calls the function on a <em>smaller</em> problem, one step closer to the base case.</p></li>
 </ul>
 <p>To see what happens at run time, this version prints a line on entry and exit, indented by the depth of the call:</p>
-<figure class="code python"><div class="code-cap">Listing 9.10: <code>trace_rec.py</code>: watching the calls</div><button class="copy" type="button">Copy</button><pre><code>def factorial(n, depth=0):
+<figure class="code python"><div class="code-cap">Listing 9.11: <code>trace_rec.py</code>: watching the calls</div><button class="copy" type="button">Copy</button><pre><code>def factorial(n, depth=0):
     pad = &quot;    &quot; * depth
     print(f&quot;{pad}factorial({n}) called&quot;)
     if n == 0:
@@ -73,10 +73,10 @@ factorial(3)</code></pre></figure>
         returns 1
     returns 2
 returns 6</code></pre></figure>
-<p>Each call waits for the one it made to return before it can finish its own multiplication. Python keeps track of the waiting calls on the <strong>call stack</strong>, shown in Figure 9.2: each call gets a fresh <strong>frame</strong> holding its own local variables, so the four <code>n</code>s do not interfere with each other.</p>
+<p>Each call waits for the one it made to return before it can finish its own multiplication. Python keeps track of the waiting calls on the call stack (Section 9.2.4), shown in Figure 9.3: each call gets a fresh <strong>frame</strong> holding its own local variables, so the four <code>n</code>s do not interfere with each other.</p>
 <figure>
-<a class="zoom" href="fig2.svg" target="_blank"><img src="fig2.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
-<figcaption>Figure 9.2: The call stack at the deepest point of <code>factorial(3)</code>.</figcaption>
+<a class="zoom" href="fig3.svg" target="_blank"><img src="fig3.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
+<figcaption>Figure 9.3: The call stack at the deepest point of <code>factorial(3)</code>.</figcaption>
 </figure>
 <p>A recursive function without a reachable base case calls itself until the stack runs out of room:</p>
 <figure class="code output"><div class="code-cap out">Output</div><button class="copy" type="button">Copy</button><pre><code>&gt;&gt;&gt; <strong class="typed">def forever(n):</strong>

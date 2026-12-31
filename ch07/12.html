@@ -29,7 +29,7 @@
   <main class="content">
     <p class="crumb">Chapter 7 &middot; Methods in Java</p><h2 id="pass-by-value-in-java">Pass by Value in Java</h2>
 <p>Java is strictly a <strong>pass-by-value</strong> language. When a primitive variable is passed to a method, a copy of its value is passed.</p>
-<figure class="code java"><div class="code-cap">Listing 7.27: Passing a Primitive Value</div><button class="copy" type="button">Copy</button><pre><code>class PassValue {
+<figure class="code java"><div class="code-cap">Listing 7.29: Passing a Primitive Value</div><button class="copy" type="button">Copy</button><pre><code>class PassValue {
     static void change(int x) {
         x = 100;
     }
@@ -45,7 +45,7 @@
 <h3 id="passing-objects-to-methods-optional">Passing Objects to Methods (Optional)</h3>
 <p><em>This subsection is optional on a first reading: it uses objects, which are introduced in Chapter 14.</em></p>
 <p>When an object is passed, a copy of the reference value is passed. The method can modify the object’s state through that reference. However, reassigning the copied reference does not change the caller’s reference.</p>
-<figure class="code java"><div class="code-cap">Listing 7.28: Passing a Reference by Value</div><button class="copy" type="button">Copy</button><pre><code>class PassReference {
+<figure class="code java"><div class="code-cap">Listing 7.30: Passing a Reference by Value</div><button class="copy" type="button">Copy</button><pre><code>class PassReference {
     static void modify(int[] arr)   { arr[0] = 99; }
     static void reassign(int[] arr) { arr = new int[] {7, 7, 7}; }
     static void swap(int a, int b)  { int t = a; a = b; b = t; }

@@ -28,7 +28,7 @@
   <div class="scrim" hidden></div>
   <main class="content">
     <p class="crumb">Chapter 23 &middot; Recursion</p><h2 id="how-recursion-works">How Recursion Works</h2>
-<p>Each call of a method, recursive or not, gets its own <strong>activation record</strong> (or <em>frame</em>) on the JVM’s <strong>call stack</strong>, holding its parameters, local variables and the place to return to. When <code>factorial(3)</code> calls <code>factorial(2)</code>, a new frame with its own <code>n = 2</code> is placed on top; the frame of <code>factorial(3)</code> waits below it until the inner call returns (Figure 23.1). There is no confusion between the different <code>n</code>s: each frame has its own.</p>
+<p>Each call of a method, recursive or not, gets its own <strong>activation record</strong> (or <em>frame</em>) on the JVM’s <strong>call stack</strong>, holding its parameters, local variables and the place to return to (Section 7.7.2 traces this for ordinary calls). When <code>factorial(3)</code> calls <code>factorial(2)</code>, a new frame with its own <code>n = 2</code> is placed on top; the frame of <code>factorial(3)</code> waits below it until the inner call returns (Figure 23.1). There is no confusion between the different <code>n</code>s: each frame has its own.</p>
 <figure>
 <a class="zoom" href="fig1.svg" target="_blank"><img src="fig1.svg" /><span class="zoom-hint">Tap to enlarge</span></a>
 <figcaption>Figure 23.1: Recursion trace of <code>factorial(3)</code>. Solid arrows are calls; dashed arrows are returns with their values. All four frames are on the call stack at the moment <code>factorial(0)</code> runs.</figcaption>

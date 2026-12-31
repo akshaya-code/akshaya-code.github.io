@@ -31,7 +31,7 @@
   <main class="content">
     <p class="crumb">Chapter 9 &middot; Functions</p><h2 id="passing-mutable-objects">Passing Mutable Objects</h2>
 <p>When a function is called, each parameter becomes a new name for the argument object, exactly as <code>b = a</code> makes a new name for an object (Section 7.6). Nothing is copied. What happens next depends on whether the object can change:</p>
-<figure class="code python"><div class="code-cap">Listing 9.8: <code>mutate.py</code>: what a function can and cannot change</div><button class="copy" type="button">Copy</button><pre><code>def double_all(nums):
+<figure class="code python"><div class="code-cap">Listing 9.9: <code>mutate.py</code>: what a function can and cannot change</div><button class="copy" type="button">Copy</button><pre><code>def double_all(nums):
     for i in range(len(nums)):
         nums[i] *= 2
 
